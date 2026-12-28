@@ -2,7 +2,7 @@
 
 Un camino que no se detiene.
 
-La página empieza con ocho preguntas de afinidad que sugieren cinco autores cercanos y uno que discute con ellos. Después se explora todo: el mapa de conexiones, el globo, las proposiciones y el catálogo.
+La página empieza con ocho preguntas de afinidad que proponen seis lecturas: cinco autores que aportan desde argumentos cercanos y uno que amplía la mirada. Después se explora todo: el mapa de conexiones, el globo, las proposiciones y el catálogo.
 
 ## Cómo funciona la afinidad
 

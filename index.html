@@ -4,7 +4,7 @@
 <title>Umbral</title>
 <meta name="description" content="Umbral: un camino que no se detiene. Ocho preguntas, ocho notas y un mapa de más de trescientas miradas sobre la consciencia.">
 <meta property="og:title" content="Umbral">
-<meta property="og:description" content="Ocho preguntas. Seis voces de distintos lugares del mundo. Una de ellas no va a estar de acuerdo contigo.">
+<meta property="og:description" content="Ocho preguntas, seis lecturas y un mapa con el conocimiento de quienes ya se hicieron las preguntas grandes.">
 <meta property="og:url" content="https://andrezconz.github.io/atlas-consciencia/">
 <meta property="og:image" content="https://andrezconz.github.io/atlas-consciencia/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
@@ -41,11 +41,12 @@ body.entra>:not(#entrada):not(script):not(style):not(dialog){display:none}body:n
 #c-salta{position:absolute;right:max(3vw,16px);bottom:24px;min-height:44px;padding:8px 20px;border:1px solid #ffffff40;border-radius:99px;background:none;color:#eef2ff;display:none}
 #entrada.pre #c-salta{display:block}#entrada.pre #c-paso{visibility:hidden}#c-paso{transition:opacity .9s}#entrada.pre #c-paso,#entrada.cruza #c-paso{opacity:0}
 #c-antes{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(24px,5vw,44px);border:1px solid #ffffff2b;border-radius:26px;background:#111937;color:#eef2ff;color-scheme:dark;font-size:17px}#c-antes::backdrop{background:#050812cc}#c-antes[open]{animation:sube .45s}@keyframes sube{from{opacity:0;transform:translateY(14px)}}
-#c-antes h2{font-size:clamp(32px,6vw,44px);margin-bottom:14px;outline:none}#c-antes ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}#c-antes li{padding-left:26px;position:relative}#c-antes li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffdf9a;box-shadow:0 0 14px #ffcf86}#c-antes b{display:block;font:400 21px/1.25 Jost,Futura,sans-serif}#c-antes .nota{color:#b9c3e3;margin:0 0 22px}#c-antes .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}#c-antes .btn{background:#ffdf9a;color:#1b2140;min-height:50px;padding:8px 30px}#c-antes .enl{min-height:44px}
+#c-antes h2{font-size:clamp(32px,6vw,44px);margin-bottom:14px;outline:none}#c-antes ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}#c-antes li{padding-left:26px;position:relative}#c-antes li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffdf9a;box-shadow:0 0 14px #ffcf86}#c-antes b{display:block;font:400 21px/1.25 Jost,Futura,sans-serif}#c-antes .nota{color:#b9c3e3;margin:0 0 22px}#c-antes .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}@media(max-height:860px),(max-width:620px){#c-antes{padding-bottom:0}#c-antes .ac{position:sticky;bottom:0;background:#111937;padding:12px 0 20px}#c-antes .nota{margin-bottom:8px}}#c-antes .btn{background:#ffdf9a;color:#1b2140;min-height:50px;padding:8px 30px}#c-antes .enl{min-height:44px}
 .sil{min-height:50px;padding:8px 24px;border:1px solid #ffffff59;border-radius:99px;background:none}
 .mus{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 28px;align-items:center;background:var(--bg);border-radius:24px;padding:24px 28px;margin:0 0 14px}.mus button{width:68px;height:68px;border:0;border-radius:50%;background:var(--act);color:var(--bg);display:grid;place-items:center}.mus svg{width:26px;height:26px;fill:currentColor}.mus small{color:var(--soft);font-size:14px}.mus h3{font:400 27px/1.15 Jost,Futura,sans-serif;margin:2px 0 4px}.mus p{font-size:16px}.esca{display:flex;align-items:flex-end;gap:7px;height:88px}.esca i{width:20px;border-radius:6px 6px 0 0;background:var(--sol);font:500 13px/1 Figtree,sans-serif;text-align:center;padding-top:6px;color:var(--ink);transition:background .25s}.esca i.on{background:#ffdf9a;color:#2b3550}
 @media(max-width:760px){.mus{grid-template-columns:auto minmax(0,1fr);padding:20px}.esca{grid-column:1/-1;height:70px}.esca i{flex:1}}
-.inv{margin-top:28px;padding:clamp(24px,3.4vw,44px);border-radius:24px;background:var(--bg)}.inv h2{font-size:clamp(26px,3.2vw,42px)!important;margin:0 0 10px!important;max-width:24ch}@media(min-width:900px){.inv{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}}.inv .ac{margin:22px 0 0!important}.tus.dos-c{grid-template-columns:repeat(2,minmax(0,1fr))}.tus .pz{margin-top:auto;padding-top:16px;font:400 20px/1.3 Jost,Futura,sans-serif;color:var(--act)}@media(max-width:620px){.tus.dos-c{grid-template-columns:minmax(0,1fr)}}
+.inv{margin-top:28px;padding:clamp(24px,3.4vw,44px);border-radius:24px;background:var(--bg)}.inv h2{font-size:clamp(26px,3.2vw,42px)!important;margin:0 0 10px!important;max-width:24ch}@media(min-width:900px){.inv{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}}.inv .ac{margin:22px 0 0!important}.tus.dos-c{grid-template-columns:repeat(2,minmax(0,1fr))}.leer{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px!important;font-size:16px;line-height:1.35}.leer small{display:block;font-size:14px;color:var(--soft)}.leer em{display:block;margin:2px 0 6px}.leer a{color:var(--act);font-size:15px;display:inline-block;padding:4px 0}.tus article>p:not(.n){flex:none}
+.tus .pz{margin-top:auto;padding-top:16px;font:400 20px/1.3 Jost,Futura,sans-serif;color:var(--act)}@media(max-width:620px){.tus.dos-c{grid-template-columns:minmax(0,1fr)}}
 .pie-p{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}.pie-p button{min-height:44px}
 #entrada.fin{color-scheme:inherit;background:var(--pale);animation:alba .9s;grid-template-columns:minmax(0,1240px);justify-content:center;align-items:start;padding-block:clamp(32px,6vw,72px)}#entrada.fin #c-puerta{display:none}@keyframes alba{from{opacity:.2}}
 .perfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.perfil span{background:var(--bg);border-radius:99px;padding:8px 16px;font-size:15px}
@@ -59,9 +60,10 @@ body.entra>:not(#entrada):not(script):not(style):not(dialog){display:none}body:n
 <div class="ac"><button class="btn" id="c-emp">Cruzar con música</button><button class="sil" id="c-mud">Cruzar en silencio</button><button class="enl" id="c-sal">Caminar sin preguntas</button></div>
 <p class="nota">Las respuestas no se guardan ni se envían a ninguna parte.</p></div><div id="c-puerta" aria-hidden="true"></div></main>
 <dialog id="c-antes" aria-labelledby="c-antes-t"><h2 id="c-antes-t" tabindex="-1">Antes de cruzar</h2>
-<p>¿Quiénes somos? ¿Por qué sentimos? Umbral reúne más de trescientas respuestas, de científicos, filósofos, místicos y pueblos de todo el mundo. Casi ninguna coincide con las demás.</p>
-<ol><li><b>Respondes ocho preguntas</b>Son dos minutos. No hay respuestas buenas ni malas, y no hace falta saber de filosofía.</li><li><b>Conoces seis voces</b>Cinco piensan parecido a ti. La sexta te lleva la contraria.</li><li><b>Sigues tu propio camino</b>Se abre un mapa para explorar todas las demás, con una pieza musical según lo que respondiste.</li></ol>
-<p class="nota">No es un test psicológico ni te pone una etiqueta. Tus respuestas no se guardan ni se envían.</p>
+<p>Umbral comparte el conocimiento de quienes ya se hicieron las preguntas grandes: quiénes somos, por qué sentimos, qué nos une. Son más de trescientos aportes de científicos, filósofos, místicos y pueblos de todo el mundo.</p>
+<ol><li><b>Respondes ocho preguntas</b>Son dos minutos. No hay respuestas buenas ni malas, y no hace falta saber de filosofía.</li><li><b>Encuentras seis lecturas</b>Cinco autores que han aportado desde argumentos cercanos a los tuyos, y uno que amplía la mirada. De cada uno, por dónde empezar a leerlo.</li><li><b>Sigues tu propio camino</b>Se abre un mapa para revisar todos los demás, con una pieza musical según lo que respondiste.</li></ol>
+<p>Hoy la información y la energía están unificadas: lo que se lee y se comparte también transforma.</p>
+<p class="nota" style="margin-top:14px">No es un test psicológico. Tus respuestas no se guardan ni se envían.</p>
 <div class="ac"><button class="btn" id="c-emp2">Empezar</button><button class="enl" id="c-aun">Todavía no</button></div></dialog>
 
 
@@ -563,6 +565,341 @@ descola|Más allá de naturaleza y cultura|Philippe Descola|2005|EU|Separar natu
 kohn|Cómo piensan los bosques|Eduardo Kohn|2013|NA|Pensar es usar signos, y todos los seres vivos lo hacen: el bosque del Alto Amazonas también interpreta.|>peirce >descola ~kawsaksacha
 `};
 
+
+/* Una obra para empezar a leer cada postura */
+window.OBRAS = {
+"gwt": "A Cognitive Theory of Consciousness",
+"gnw": "La conciencia en el cerebro (Dehaene)",
+"iit": "Phi: un viaje del cerebro al alma",
+"rpt": "The distinct modes of vision offered by feedforward and recurrent processing",
+"crick": "La búsqueda científica del alma",
+"nucleo": "El universo de la conciencia",
+"darwinismo": "Neural Darwinism",
+"damasio": "La sensación de lo que ocurre",
+"seth": "La creación del yo (Being You)",
+"solms": "El manantial oculto (The Hidden Spring)",
+"merker": "Consciousness without a cerebral cortex",
+"panksepp": "Affective Neuroscience",
+"ledoux": "A higher-order theory of emotional consciousness",
+"esquema": "Consciousness and the Social Brain",
+"craig": "How Do You Feel?",
+"dmn": "A default mode of brain function",
+"entropico": "The entropic brain",
+"llinas": "El cerebro y el mito del yo",
+"interprete": "¿Quién manda aquí?",
+"sperry": "Hemisphere deconnection and unity in conscious awareness",
+"libet": "Mind Time",
+"visionciega": "Blindsight: A Case Study and Implications",
+"hobson": "The Dreaming Brain",
+"penfield": "El misterio de la mente",
+"moruzzi": "Brain stem reticular formation and activation of the EEG",
+"northoff": "The Spontaneous Brain",
+"aprendizaje": "The Evolution of the Sensitive Soul",
+"feinberg": "The Ancient Origins of Consciousness",
+"zeki": "The disunity of consciousness",
+"cambridge": "The Cambridge Declaration on Consciousness",
+"pribram": "Languages of the Brain",
+"ryle": "El concepto de lo mental",
+"identidad": "Sensations and Brain Processes",
+"funcionalismo": "La naturaleza de los estados mentales",
+"armstrong": "A Materialist Theory of the Mind",
+"anomalo": "Mental Events",
+"kripke": "El nombrar y la necesidad",
+"nagel": "¿Cómo es ser un murciélago?",
+"jackson": "Epiphenomenal Qualia",
+"levine": "Materialism and Qualia: The Explanatory Gap",
+"misterianismo": "Can We Solve the Mind-Body Problem?",
+"chalmers": "Facing Up to the Problem of Consciousness",
+"zombis": "La mente consciente",
+"metaproblema": "The Meta-Problem of Consciousness",
+"borradores": "La conciencia explicada",
+"dennett": "The Self as a Center of Narrative Gravity",
+"cuartochino": "Mentes, cerebros y programas",
+"searlebio": "El redescubrimiento de la mente",
+"block": "On a Confusion about a Function of Consciousness",
+"hot": "Two Concepts of Consciousness",
+"hop": "Consciousness and Experience",
+"representacionalismo": "Naturalizing the Mind (Dretske)",
+"autorrep": "Subjective Consciousness",
+"eliminativismo": "Eliminative Materialism and the Propositional Attitudes",
+"ilusionismo": "Illusionism as a Theory of Consciousness",
+"panpsi": "Realistic Monism: Why Physicalism Entails Panpsychism",
+"cosmopsi": "Consciousness and Fundamental Reality",
+"russell": "Análisis de la materia",
+"epifenomenalismo": "On the Hypothesis that Animals Are Automata",
+"emergentismo": "The Mind and Its Place in Nature",
+"morgan": "Emergent Evolution",
+"kim": "Mind in a Physical World",
+"parfit": "Razones y personas",
+"metzinger": "El túnel del yo",
+"bucle": "Gödel, Escher, Bach",
+"privado": "Investigaciones filosóficas",
+"sellars": "Empiricism and the Philosophy of Mind",
+"conceptosfen": "Phenomenal States",
+"kastrup": "The Idea of the World",
+"interaccionismo": "El yo y su cerebro",
+"introspeccion": "Perplexities of Consciousness",
+"mcculloch": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+"cibernetica": "Cibernética",
+"turing": "Computing Machinery and Intelligence",
+"newell": "Computer Science as Empirical Inquiry",
+"fodor": "El lenguaje del pensamiento",
+"modularidad": "La modularidad de la mente",
+"conexionismo": "Parallel Distributed Processing",
+"minsky": "La sociedad de la mente",
+"energia": "The free-energy principle: a unified brain theory?",
+"predictivo": "The Predictive Mind (Hohwy)",
+"blum": "A theory of consciousness from a theoretical computer science perspective",
+"indicadores": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+"simulacion": "Are You Living in a Computer Simulation?",
+"perceptronio": "Consciousness as a State of Matter",
+"orchor": "Las sombras de la mente",
+"wigner": "Remarks on the Mind-Body Question",
+"stapp": "Mind, Matter and Quantum Mechanics",
+"wheeler": "Information, Physics, Quantum: The Search for Links",
+"bohm": "La totalidad y el orden implicado",
+"schrodinger": "Mente y materia",
+"interfaz": "The Case Against Reality",
+"noosfera": "El fenómeno humano",
+"bateson": "Pasos hacia una ecología de la mente",
+"gaia": "Gaia: una nueva visión de la vida sobre la Tierra",
+"coordinacion": "Dynamic Patterns",
+"levin": "Technological Approach to Mind Everywhere",
+"whitehead": "Proceso y realidad",
+"sheldrake": "Una nueva ciencia de la vida",
+"holones": "El espíritu en la máquina",
+"brentano": "Psicología desde el punto de vista empírico",
+"husserl": "Ideas relativas a una fenomenología pura",
+"heidegger": "Ser y tiempo",
+"stein": "Sobre el problema de la empatía",
+"scheler": "El puesto del hombre en el cosmos",
+"sartre": "El ser y la nada",
+"merleau": "Fenomenología de la percepción",
+"gurwitsch": "El campo de la conciencia",
+"henry": "La esencia de la manifestación",
+"levinas": "Totalidad e infinito",
+"umwelt": "Andanzas por los mundos circundantes de los animales y los hombres",
+"jonas": "El principio vida",
+"autopoiesis": "De máquinas y seres vivos",
+"enactivismo": "De cuerpo presente",
+"neurofenomenologia": "Neurophenomenology: A Methodological Remedy for the Hard Problem",
+"vidamente": "Mind in Life",
+"sensoriomotor": "A sensorimotor account of vision and visual consciousness",
+"gibson": "The Ecological Approach to Visual Perception",
+"encarnada": "Philosophy in the Flesh",
+"extendida": "The Extended Mind",
+"radical": "Radicalizing Enactivism",
+"gallagher": "How the Body Shapes the Mind",
+"zahavi": "Subjectivity and Selfhood",
+"dreyfus": "What Computers Can't Do",
+"gendlin": "Focusing",
+"nishida": "Indagación del bien",
+"weil": "La gravedad y la gracia",
+"zambrano": "Claros del bosque",
+"helmholtz": "Handbuch der physiologischen Optik",
+"wundt": "Fundamentos de psicología fisiológica",
+"fechner": "Elemente der Psychophysik",
+"janet": "El automatismo psicológico",
+"james": "Principios de psicología",
+"titchener": "The Postulates of a Structural Psychology",
+"freud": "La interpretación de los sueños",
+"myers": "Human Personality and Its Survival of Bodily Death",
+"bucke": "Conciencia cósmica",
+"gestalt": "Principios de psicología de la forma (Koffka)",
+"conductismo": "Psychology as the Behaviorist Views It",
+"jung": "Arquetipos e inconsciente colectivo",
+"vygotsky": "Pensamiento y lenguaje",
+"piaget": "El nacimiento de la inteligencia en el niño",
+"frankl": "El hombre en busca de sentido",
+"lacan": "El estadio del espejo (Escritos)",
+"winnicott": "Realidad y juego",
+"laing": "El yo dividido",
+"rogers": "El proceso de convertirse en persona",
+"psicosintesis": "Psicosíntesis",
+"maslow": "El hombre autorrealizado",
+"tart": "Altered States of Consciousness",
+"gallup": "Chimpanzees: Self-Recognition",
+"grof": "Realms of the Human Unconscious",
+"jaynes": "El origen de la conciencia en la ruptura de la mente bicameral",
+"loevinger": "Ego Development",
+"espectro": "El espectro de la conciencia",
+"teoriamente": "Does the chimpanzee have a theory of mind?",
+"mindfulness": "Vivir con plenitud las crisis",
+"tulving": "Memory and Consciousness",
+"stern": "El mundo interpersonal del infante",
+"flow": "Fluir",
+"narrativo": "Actos de significado",
+"mentalizacion": "Affect Regulation, Mentalization, and the Development of the Self",
+"kahneman": "Pensar rápido, pensar despacio",
+"gebser": "Origen y presente",
+"kegan": "The Evolving Self",
+"huxley": "Las puertas de la percepción",
+"watts": "El libro del tabú",
+"lewin": "Principios de psicología topológica",
+"fromm": "El miedo a la libertad",
+"erikson": "Infancia y sociedad",
+"moscovici": "El psicoanálisis, su imagen y su público",
+"devereux": "De la ansiedad al método en las ciencias del comportamiento",
+"bronfenbrenner": "La ecología del desarrollo humano",
+"markus": "Culture and the Self",
+"heraclito": "Fragmentos",
+"parmenides": "Poema",
+"anaxagoras": "Fragmentos",
+"platon": "Fedro",
+"aristoteles": "Acerca del alma",
+"epicuro": "Carta a Heródoto",
+"plotino": "Enéadas",
+"agustin": "Confesiones",
+"avicena": "Libro de la curación, sobre el alma",
+"averroes": "Gran comentario al De anima",
+"suhrawardi": "La filosofía de la iluminación",
+"tomas": "Suma teológica, primera parte",
+"sadra": "Los cuatro viajes",
+"descartes": "Meditaciones metafísicas",
+"cavendish": "Observations upon Experimental Philosophy",
+"spinoza": "Ética",
+"locke": "Ensayo sobre el entendimiento humano",
+"conway": "Principios de la filosofía más antigua y moderna",
+"sorjuana": "Primero sueño",
+"leibniz": "Monadología",
+"berkeley": "Tratado sobre los principios del conocimiento humano",
+"hume": "Tratado de la naturaleza humana",
+"lamettrie": "El hombre máquina",
+"condillac": "Tratado de las sensaciones",
+"kant": "Crítica de la razón pura",
+"fichte": "Fundamento de toda la doctrina de la ciencia",
+"schelling": "Sistema del idealismo trascendental",
+"biran": "Ensayo sobre los fundamentos de la psicología",
+"hegel": "Fenomenología del espíritu",
+"schopenhauer": "El mundo como voluntad y representación",
+"kierkegaard": "La enfermedad mortal",
+"nietzsche": "La gaya ciencia",
+"vitalismo": "The Science and Philosophy of the Organism",
+"bergson": "Ensayo sobre los datos inmediatos de la conciencia",
+"peirce": "Some Consequences of Four Incapacities",
+"dewey": "Experiencia y naturaleza",
+"buenaventura": "Breviloquio",
+"cusa": "La docta ignorancia",
+"unamuno": "Del sentimiento trágico de la vida",
+"fernandogonzalez": "Viaje a pie",
+"thoreau": "Walden",
+"upanishads": "Upanishads",
+"anatman": "Anattalakkhana Sutta",
+"pratitya": "Mahanidana Sutta",
+"satipatthana": "Satipatthana Sutta",
+"samkhya": "Samkhyakarika",
+"yoga": "Yogasutras",
+"nyaya": "Nyaya Sutras",
+"madhyamaka": "Fundamentos de la vía media",
+"yogacara": "Treinta versos (Vasubandhu)",
+"dignaga": "Pramanasamuccaya",
+"gaudapada": "Mandukya Karika",
+"advaita": "Upadesasahasri",
+"ramanuja": "Sri Bhasya",
+"shivaismo": "Tantraloka",
+"taoismo": "Zhuangzi",
+"wuwei": "Tao Te King",
+"mencio": "Mencio",
+"zhuxi": "Reflexiones de cosas al alcance",
+"wangyangming": "Instrucciones para la vida práctica",
+"huayan": "Tratado del león de oro",
+"zen": "Sutra del estrado",
+"dogen": "Shobogenzo",
+"gnosticismo": "Evangelio de la verdad",
+"ibnarabi": "Los engarces de la sabiduría",
+"cabala": "Zóhar",
+"eckhart": "Tratados y sermones",
+"hesicasmo": "Las tríadas (En defensa de los santos hesicastas)",
+"loyola": "Ejercicios espirituales",
+"teresa": "Las moradas del castillo interior",
+"aurobindo": "La vida divina",
+"ramana": "¿Quién soy yo?",
+"krishnamurti": "La libertad primera y última",
+"viaje": "Viaje desde la ciencia a la consciencia",
+"hildegarda": "Scivias",
+"ghazali": "El salvador del error",
+"rumi": "Mathnawi",
+"juancruz": "Noche oscura",
+"nubedelnosaber": "La nube del no saber",
+"shantideva": "Bodhicaryavatara",
+"thich": "El milagro de mindfulness",
+"hermetismo": "Corpus Hermeticum",
+"esmeralda": "Tabla de esmeralda",
+"ficino": "Teología platónica",
+"pico": "Discurso sobre la dignidad del hombre",
+"agripa": "Filosofía oculta",
+"paracelso": "Astronomia Magna",
+"dee": "La mónada jeroglífica",
+"bruno": "Sobre el infinito universo y los mundos",
+"rosacruz": "Fama Fraternitatis",
+"boehme": "Aurora",
+"swedenborg": "Del cielo y del infierno",
+"levi": "Dogma y ritual de la alta magia",
+"blavatsky": "La doctrina secreta",
+"mathers": "La cábala desvelada",
+"waite": "La clave ilustrada del tarot",
+"yeats": "Una visión",
+"crowley": "El libro de la ley",
+"steiner": "¿Cómo se alcanza el conocimiento de los mundos superiores?",
+"spare": "El libro del placer",
+"gurdjieff": "Encuentros con hombres notables",
+"hall": "Las enseñanzas secretas de todas las épocas",
+"fortune": "La cábala mística",
+"bardon": "Iniciación al hermetismo",
+"qhipnayra": "Sociología de la imagen",
+"tojolabal": "Los hombres verdaderos: voces y testimonios tojolabales",
+"utupe": "La caída del cielo (Kopenawa y Albert)",
+"perspectivismo": "Metafísicas caníbales",
+"animismo": "Ojibwa Ontology, Behavior, and World View",
+"akan": "An Essay on African Philosophical Thought",
+"egipto": "Libro de los muertos",
+"nadabrahma": "Rig Veda",
+"nezahualcoyotl": "Trece poetas del mundo azteca (León-Portilla)",
+"castaneda": "Las enseñanzas de don Juan",
+"marx": "La ideología alemana",
+"durkheim": "La división del trabajo social",
+"dubois": "Las almas del pueblo negro",
+"lukacs": "Historia y conciencia de clase",
+"buber": "Yo y tú",
+"halbwachs": "Los marcos sociales de la memoria",
+"bajtin": "Problemas de la poética de Dostoievski",
+"mead": "Espíritu, persona y sociedad",
+"beauvoir": "El segundo sexo",
+"fanon": "Piel negra, máscaras blancas",
+"kusch": "América profunda",
+"construccion": "La construcción social de la realidad",
+"foucault": "Tecnologías del yo",
+"freire": "Pedagogía del oprimido",
+"sentipensar": "Historia doble de la Costa",
+"anzaldua": "Borderlands / La Frontera",
+"butler": "El género en disputa",
+"ricoeur": "Sí mismo como otro",
+"donald": "Origins of the Modern Mind",
+"hutchins": "Cognition in the Wild",
+"dunbar": "The social brain hypothesis",
+"tomasello": "Los orígenes culturales de la cognición humana",
+"ingold": "The Perception of the Environment",
+"heyes": "Cognitive Gadgets",
+"escobar": "Sentipensar con la tierra",
+"martinbaro": "Hacia una psicología de la liberación",
+"arendt": "La vida del espíritu",
+"haraway": "Situated Knowledges",
+"simmel": "La metrópolis y la vida mental",
+"vangennep": "Los ritos de paso",
+"benedict": "El hombre y la cultura (Patterns of Culture)",
+"margaretmead": "Sexo y temperamento",
+"mauss": "Sobre una categoría del espíritu humano: la noción de persona",
+"elias": "El proceso de la civilización",
+"goffman": "La presentación de la persona en la vida cotidiana",
+"levistrauss": "El pensamiento salvaje",
+"levybruhl": "Las funciones mentales en las sociedades inferiores",
+"gutierrezpineda": "Familia y cultura en Colombia",
+"turner": "El proceso ritual",
+"bourdieu": "Esquisse d'une théorie de la pratique",
+"geertz": "La interpretación de las culturas",
+"descola": "Más allá de naturaleza y cultura",
+"kohn": "Cómo piensan los bosques"
+};
 /* La síntesis: cada proposición se apoya en teorías y conserva la objeción más fuerte */
 window.SINTESIS = [
  {t:'Sentir es el dato de partida',
@@ -808,6 +1145,7 @@ const N=[],T={},E=[];
 for(const f in TEORIAS)for(const l of TEORIAS[f].trim().split('\n')){const[id,n,a,y,r,d,c]=l.split('|');N.push(T[id]={id,n,a,y:y?+y:null,r,d,c,f,v:[]})}
 for(const s of N)for(const k of s.c.split(' ').filter(Boolean)){const t=T[k.slice(1)],e={s,t,k:k[0]};E.push(e);s.v.push({o:t,k:k[0],sale:1});t.v.push({o:s,k:k[0]})}
 const L=LUGARES.trim().split('\n').map((x,i)=>{const[n,la,lo,ids]=x.split('|'),l={i,n,la:+la,lo:+lo};l.t=ids.split(' ').map(k=>{T[k].l=l;return T[k]});return l});
+const leer=t=>{const o=OBRAS[t.id],q=encodeURIComponent((o?o.replace(/ \(.*\)/,''):t.n.split(',')[0])+' '+t.a.split(/[,;]/)[0]);return`<p class="leer">${o?`<small>Para leer</small><em>${o}</em>`:'<small>Para seguir leyendo</small>'}<a href="https://www.google.com/search?tbm=bks&q=${q}" target="_blank" rel="noopener">${o?'Buscar la obra':'Buscar lecturas'}</a></p>`};
 const fecha=t=>t.y===null?'tradición viva':t.y<0?`c. ${-t.y} a. C.`:t.y<1500?`c. ${t.y}`:''+t.y;
 const chip=t=>`<button class="t" data-id="${t.id}" style="--c:${F[t.f][1]}"><i></i>${t.n}</button>`;
 const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -885,7 +1223,7 @@ $('c-aviso').onclick=e=>{if(e.target.id==='c-quita'){limpia();pinta()}};
 const marcaF=()=>{for(const b of $('c-fams').children)b.setAttribute('aria-pressed',b.dataset.f===fam)};
 const limpia=()=>{foco=fam=ruta=null;sel=null;aviso('');marcaF()};
 const ficha=t=>{const g3=[['Hereda de',v=>v.k==='>'&&v.sale],['Influye en',v=>v.k==='>'&&!v.sale],['Discute con',v=>v.k==='!'],['Resuena con',v=>v.k==='~']];
- $('c-ficha').innerHTML=`<div class="fam"><span class="dot" style="--c:${F[t.f][1]}"></span>${F[t.f][0]}</div><h2>${t.n}</h2><p class="aut">${t.a}<br>${fecha(t)}, <button class="enl" data-l="${t.l.i}">${t.l.n}</button></p><p class="tesis">${t.d}</p>`+g3.map(([l,q])=>{const v=t.v.filter(q);return v.length?`<h3>${l}</h3><div class="ts">${v.map(x=>chip(x.o)).join('')}</div>`:''}).join('');$('c-ficha').scrollTop=0};
+ $('c-ficha').innerHTML=`<div class="fam"><span class="dot" style="--c:${F[t.f][1]}"></span>${F[t.f][0]}</div><h2>${t.n}</h2><p class="aut">${t.a}<br>${fecha(t)}, <button class="enl" data-l="${t.l.i}">${t.l.n}</button></p><p class="tesis">${t.d}</p>${leer(t)}`+g3.map(([l,q])=>{const v=t.v.filter(q);return v.length?`<h3>${l}</h3><div class="ts">${v.map(x=>chip(x.o)).join('')}</div>`:''}).join('');$('c-ficha').scrollTop=0};
 const elige=(id,h=1)=>{limpia();sel=T[id];ficha(sel);if(h)try{history.replaceState(null,'','#'+id)}catch{}
  const x=X+sel.x*K,y=Y+sel.y2*K;if(x<20||x>W-20||y<70||y>H-20){X+=W/2-x;Y+=H/2-y}pinta()};
 const alMapa=()=>$('mapa').scrollIntoView();
@@ -992,7 +1330,7 @@ const puntaje=u=>N.map(t=>[t,V.get(t).reduce((s,x,d)=>s+x*u[d],0)]);
 const afines=u=>{const P=puntaje(u).sort((a,b)=>b[1]-a[1]),el=[];
  while(el.length<5){let b=null,bs=-9;for(const[t,p]of P){if(el.some(e=>e===t||e.a===t.a)||el.filter(e=>e.f===t.f).length>1)continue;const w=el.length?Math.max(...el.map(e=>V.get(e).reduce((s,x,d)=>s+x*V.get(t)[d],0))):0,m=p-.28*w;if(m>bs){bs=m;b=t}}el.push(b)}
  const pm=new Map(P);let c=null;for(const e of el)for(const v of e.v)if(v.k==='!'&&!el.includes(v.o)&&(!c||pm.get(v.o)<pm.get(c.t)))c={t:v.o,e};if(!c||pm.get(c.t)>.35){const x=P.slice(-25).sort((a,b)=>b[0].v.length-a[0].v.length)[0][0];c={t:x,e:null}}return{el,c}};
-const motivo=(t,u)=>{const q=DK.map((k,d)=>[k,u[d]*V.get(t)[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.05).slice(0,2).map(x=>DM[x[0]]);return q.length?(q.length>1?'Te acercan ':'Te acerca ')+q.join(' y '):'Amplía lo que elegiste'};
+const motivo=(t,u)=>{const q=DK.map((k,d)=>[k,u[d]*V.get(t)[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.05).slice(0,2).map(x=>DM[x[0]]);return q.length?'Aporta desde '+q.join(' y '):'Amplía lo que respondiste'};
 const INI=$('c-paso').innerHTML,en=$('entrada');
 /* escena de la entrada: noche, mundo y puerta, en un solo lienzo */
 const pu=$('c-puerta'),nc=$('c-noche'),h=nc.getContext('2d'),QM=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1064,16 +1402,16 @@ const suena=()=>{prende();if(!AC)return;calla(.2);const{P,tb}=pieza(),t0=AC.curr
 const tarjeta=()=>{const{P,k}=pieza();return`<div class="mus"><button id="c-toca" data-q="toca"></button><div><small>Tu paso de la séptima a la octava</small><h3>${P.n}</h3><p>${P.a}. ${P.p}</p></div><div class="esca" aria-hidden="true">${['do','re','mi','fa','sol','la','si','do'].map((x,i)=>`<i style="height:${30+i*10}%">${x}</i>`).join('')}</div></div>`};
 /* pasos */
 let pend=null;
-const explora=(f)=>{if(sus)calla();document.body.className='';scrollTo({top:0,behavior:'instant'});if(f){limpia();foco={a:f.el.map(t=>t.id),o:[f.c.t,...(f.ot||[])].map(t=>t.id)};ficha(f.el[0]);aviso(f.ot?.length?'Tus autores y las otras posturas':'Tus cinco autores y quien les discute');requestAnimationFrame(()=>requestAnimationFrame(()=>{encaja();pinta()}))}};
+const explora=(f)=>{if(sus)calla();document.body.className='';scrollTo({top:0,behavior:'instant'});if(f){limpia();foco={a:f.el.map(t=>t.id),o:[f.c.t,...(f.ot||[])].map(t=>t.id)};ficha(f.el[0]);aviso(f.ot?.length?'Tus lecturas y las otras posturas':'Tus seis lecturas en el mapa');requestAnimationFrame(()=>requestAnimationFrame(()=>{encaja();pinta()}))}};
 const paso_=()=>{en.className='q';const[t,o]=PR[np];$('c-paso').innerHTML=`<p class="nota">Pregunta ${np+1} de ${PR.length}</p><h2 tabindex="-1">${t}</h2><div class="ops">${o.map((x,i)=>`<button data-o="${i}" aria-pressed="${RS[np]===i}">${x[0]}</button>`).join('')}</div><div class="pie-p"><button class="enl" data-q="atras">Atrás</button><button class="enl" data-q="salta">No sé, pasar</button><button class="enl" data-q="todo">Explorar todo</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
 const final=()=>{const u=perfil();if(!u)return explora();const f=pend=Object.assign(afines(u),{ot:pend?.ot,oida:pend?.oida}),top=DK.map((k,d)=>[k,u[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.12).slice(0,3);en.className='fin';
- const car=(t,q,pq,c)=>`<article class="${c}"><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${q}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pq">${pq}</p></article>`;
- $('c-paso').innerHTML=`<h2 tabindex="-1">Por aquí sigue tu camino</h2><p>Hoy te mueven sobre todo:</p><div class="perfil">${top.map(x=>`<span>${DM[x[0]][0].toUpperCase()+DM[x[0]].slice(1)}</span>`).join('')}</div>${tarjeta()}<div class="tus">${f.el.map(t=>car(t,F[t.f][0],motivo(t,u)+'.','')).join('')}${car(f.c.t,'Para llevarte la contraria',f.c.e?`Está en desacuerdo con ${f.c.e.a}.`:'Mira justo desde el otro lado.','con')}</div><div class="inv"><h2>¿Quieres aprender otras posturas e incrementar tu discernimiento?</h2><div><p>Lo afín acompaña; lo distinto ayuda a distinguir. Te mostramos cuatro miradas que tus respuestas dejaron de lado.</p><div class="ac"><button class="btn" data-q="disc">Sí, muéstrame otras posturas</button><button class="enl" data-q="ver">Por ahora no, seguir a Umbral</button></div></div></div><div class="pie-p"><button class="enl" data-q="otra">Volver a cruzar la puerta</button></div><p class="nota">La música es un arreglo breve, sintetizado en tu navegador, de una obra de dominio público. La nota séptima deja una tensión que solo la octava resuelve. Gurdjieff veía en ese paso de si a do un punto donde todo camino se frena y pide un impulso para seguir.</p><p class="nota">Es una cercanía calculada entre tus respuestas y las fichas. Mañana puedes cruzar de nuevo y salir por otro lado.</p>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0);boton(0);if(son&&!f.oida){f.oida=1;suena()}};
+ const car=(t,q,pq,c)=>`<article class="${c}"><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${q}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pq">${pq}</p>${leer(t)}</article>`;
+ $('c-paso').innerHTML=`<h2 tabindex="-1">Por aquí sigue tu camino</h2><p>Hoy te mueven sobre todo:</p><div class="perfil">${top.map(x=>`<span>${DM[x[0]][0].toUpperCase()+DM[x[0]].slice(1)}</span>`).join('')}</div>${tarjeta()}<div class="tus">${f.el.map(t=>car(t,F[t.f][0],motivo(t,u)+'.','')).join('')}${car(f.c.t,'Para ampliar la mirada',f.c.e?`Responde con otro argumento a ${f.c.e.a}.`:'Parte de un argumento distinto.','con')}</div><div class="inv"><h2>¿Quieres aprender otras posturas e incrementar tu discernimiento?</h2><div><p>Lo afín acompaña; lo distinto ayuda a distinguir. Te mostramos cuatro miradas que tus respuestas dejaron de lado.</p><div class="ac"><button class="btn" data-q="disc">Sí, muéstrame otras posturas</button><button class="enl" data-q="ver">Por ahora no, seguir a Umbral</button></div></div></div><div class="pie-p"><button class="enl" data-q="otra">Volver a cruzar la puerta</button></div><p class="nota">La música es un arreglo breve, sintetizado en tu navegador, de una obra de dominio público. La nota séptima deja una tensión que solo la octava resuelve. Gurdjieff veía en ese paso de si a do un punto donde todo camino se frena y pide un impulso para seguir.</p><p class="nota">Es una cercanía calculada entre tus respuestas y las fichas. Mañana puedes cruzar de nuevo y salir por otro lado.</p>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0);boton(0);if(son&&!f.oida){f.oida=1;suena()}};
 /* otras posturas: las dimensiones que la persona menos eligió, con su teoría más representativa */
 const PZ={cie:['Desde la evidencia','¿Qué prueba te haría cambiar de opinión?'],raz:['Desde los argumentos','¿Cuál es la mejor razón en contra de lo que crees?'],con:['Desde la práctica interior','¿Qué notarías si te quedaras diez minutos en silencio?'],cue:['Desde el cuerpo','¿Qué sabe tu cuerpo que tus ideas todavía no dicen?'],com:['Desde lo que hacemos con otros','¿De quién aprendiste a pensar así?'],ter:['Desde el territorio','¿Qué cambiaría si el lugar donde vives fuera parte de ti?'],cos:['Desde la unidad de todo','¿Dónde terminas tú y dónde empieza lo demás?'],tec:['Desde la información y las máquinas','¿Qué parte de lo que haces podría hacerla una máquina?'],yo:['Desde la historia de cada quien','¿Qué recuerdo te hizo ser quien eres?'],sim:['Desde los símbolos','¿Qué imagen vuelve a ti una y otra vez?']};
 const otras=(u,ya)=>{const pm=new Map(puntaje(u)),el=[];for(const d of DK.map((k,d)=>d).sort((a,b)=>u[a]-u[b])){if(el.length===4)break;let b=null,bs=-9;for(const t of N){if(ya.has(t)||el.some(e=>e.t.f===t.f||e.t.a===t.a))continue;const p=V.get(t)[d]-.5*pm.get(t);if(p>bs){bs=p;b=t}}if(b)el.push({t:b,k:DK[d]})}return el};
 const discierne=()=>{const u=perfil();if(!u)return explora();const f=pend,ya=new Set([...f.el,f.c.t,...(f.ot||[])]),o=otras(u,ya);f.ot=[...(f.ot||[]),...o.map(x=>x.t)];en.className='fin';
- $('c-paso').innerHTML=`<h2 tabindex="-1">Otras posturas</h2><p style="margin-bottom:26px">No hace falta estar de acuerdo. Lee cada una como si tuviera algo de razón y mira qué cambia en la tuya.</p><div class="tus dos-c">${o.map(({t,k})=>`<article><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${PZ[k][0]}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pz">${PZ[k][1]}</p></article>`).join('')}</div><div class="ac"><button class="btn" data-q="ver">Seguir con todas</button><button class="enl" data-q="disc">Ver otras cuatro</button><button class="enl" data-q="vuelve">Volver a mis autores</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
+ $('c-paso').innerHTML=`<h2 tabindex="-1">Otras posturas</h2><p style="margin-bottom:26px">No hace falta estar de acuerdo. Lee cada una como si tuviera algo de razón y mira qué cambia en la tuya.</p><div class="tus dos-c">${o.map(({t,k})=>`<article><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${PZ[k][0]}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pz">${PZ[k][1]}</p>${leer(t)}</article>`).join('')}</div><div class="ac"><button class="btn" data-q="ver">Seguir con todas</button><button class="enl" data-q="disc">Ver otras cuatro</button><button class="enl" data-q="vuelve">Volver a mis lecturas</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
 let leido=0;const empieza=()=>{np=0;paso_()};$('c-emp2').onclick=()=>{leido=1;$('c-antes').close();empieza()};$('c-aun').onclick=()=>$('c-antes').close();$('c-antes').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
 const inicio=()=>{calla();pend=null;RS.fill(null);np=-1;en.className='';esc_='puerta';cru=0;document.body.className='entra';$('c-paso').innerHTML=INI;abre();scrollTo(0,0)};
 en.addEventListener('click',e=>{const b=e.target.closest('button');if(en.classList.contains('pre'))return titulo();if(!b)return;if(b.id==='c-emp'||b.id==='c-mud'){son=b.id==='c-emp';if(son)prende();if(leido)return empieza();$('c-antes').showModal();$('c-antes-t').focus();return}if(b.dataset.q==='toca')return b.dataset.on==='1'?calla():suena();if(b.id==='c-sal')return explora();
