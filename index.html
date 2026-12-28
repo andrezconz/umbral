@@ -4,7 +4,12 @@
 <title>Umbral</title>
 <meta name="description" content="Umbral: un camino que no se detiene. Ocho preguntas, ocho notas y un mapa de más de trescientas miradas sobre la consciencia.">
 <meta property="og:title" content="Umbral">
-<meta property="og:description" content="Umbral: un camino que no se detiene. Ocho preguntas, ocho notas y un mapa de más de trescientas miradas sobre la consciencia.">
+<meta property="og:description" content="Ocho preguntas. Seis voces de distintos lugares del mundo. Una de ellas no va a estar de acuerdo contigo.">
+<meta property="og:url" content="https://andrezconz.github.io/atlas-consciencia/">
+<meta property="og:image" content="https://andrezconz.github.io/atlas-consciencia/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
@@ -25,7 +30,7 @@ input,select{min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><script>if(!location.hash)document.body.className='entra'</script>
 <style>
-body.entra>:not(#entrada):not(script):not(style){display:none}body:not(.entra)>#entrada{display:none}
+body.entra>:not(#entrada):not(script):not(style):not(dialog){display:none}body:not(.entra)>#entrada{display:none}
 #entrada{position:relative;isolation:isolate;overflow:clip;color-scheme:dark;color:var(--ink);background:#0b1127;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 5vw;padding:32px max(6vw,16px)}
 #entrada h1{font-size:clamp(64px,10vw,140px);letter-spacing:-.035em;line-height:.95}#entrada .lema{font:300 clamp(23px,2.5vw,34px)/1.2 Jost,Futura,sans-serif;margin:10px 0 24px}#entrada .in p{max-width:50ch}#entrada .in .lema{max-width:none}
 #c-puerta{width:100%;height:min(82vh,760px)}#entrada .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:26px 0 18px}#entrada .btn{min-height:50px;padding:8px 30px}
@@ -35,6 +40,8 @@ body.entra>:not(#entrada):not(script):not(style){display:none}body:not(.entra)>#
 #c-voz{position:absolute;left:0;right:0;bottom:15%;margin:0;padding:0 24px;text-align:center;font:300 clamp(26px,3.6vw,50px)/1.2 Jost,Futura,sans-serif;color:#eef2ff;text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}#c-voz.on{opacity:1}
 #c-salta{position:absolute;right:max(3vw,16px);bottom:24px;min-height:44px;padding:8px 20px;border:1px solid #ffffff40;border-radius:99px;background:none;color:#eef2ff;display:none}
 #entrada.pre #c-salta{display:block}#entrada.pre #c-paso{visibility:hidden}#c-paso{transition:opacity .9s}#entrada.pre #c-paso,#entrada.cruza #c-paso{opacity:0}
+#c-antes{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(24px,5vw,44px);border:1px solid #ffffff2b;border-radius:26px;background:#111937;color:#eef2ff;color-scheme:dark;font-size:17px}#c-antes::backdrop{background:#050812cc}#c-antes[open]{animation:sube .45s}@keyframes sube{from{opacity:0;transform:translateY(14px)}}
+#c-antes h2{font-size:clamp(32px,6vw,44px);margin-bottom:14px;outline:none}#c-antes ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}#c-antes li{padding-left:26px;position:relative}#c-antes li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffdf9a;box-shadow:0 0 14px #ffcf86}#c-antes b{display:block;font:400 21px/1.25 Jost,Futura,sans-serif}#c-antes .nota{color:#b9c3e3;margin:0 0 22px}#c-antes .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}#c-antes .btn{background:#ffdf9a;color:#1b2140;min-height:50px;padding:8px 30px}#c-antes .enl{min-height:44px}
 .sil{min-height:50px;padding:8px 24px;border:1px solid #ffffff59;border-radius:99px;background:none}
 .mus{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 28px;align-items:center;background:var(--bg);border-radius:24px;padding:24px 28px;margin:0 0 14px}.mus button{width:68px;height:68px;border:0;border-radius:50%;background:var(--act);color:var(--bg);display:grid;place-items:center}.mus svg{width:26px;height:26px;fill:currentColor}.mus small{color:var(--soft);font-size:14px}.mus h3{font:400 27px/1.15 Jost,Futura,sans-serif;margin:2px 0 4px}.mus p{font-size:16px}.esca{display:flex;align-items:flex-end;gap:7px;height:88px}.esca i{width:20px;border-radius:6px 6px 0 0;background:var(--sol);font:500 13px/1 Figtree,sans-serif;text-align:center;padding-top:6px;color:var(--ink);transition:background .25s}.esca i.on{background:#ffdf9a;color:#2b3550}
 @media(max-width:760px){.mus{grid-template-columns:auto minmax(0,1fr);padding:20px}.esca{grid-column:1/-1;height:70px}.esca i{flex:1}}
@@ -51,6 +58,11 @@ body.entra>:not(#entrada):not(script):not(style){display:none}body:not(.entra)>#
 <p>Ocho preguntas abren la puerta. No hay respuestas correctas ni una sola salida: se puede volver, cruzar otra vez y llegar a un lugar distinto.</p>
 <div class="ac"><button class="btn" id="c-emp">Cruzar con música</button><button class="sil" id="c-mud">Cruzar en silencio</button><button class="enl" id="c-sal">Caminar sin preguntas</button></div>
 <p class="nota">Las respuestas no se guardan ni se envían a ninguna parte.</p></div><div id="c-puerta" aria-hidden="true"></div></main>
+<dialog id="c-antes" aria-labelledby="c-antes-t"><h2 id="c-antes-t" tabindex="-1">Antes de cruzar</h2>
+<p>¿Quiénes somos? ¿Por qué sentimos? Umbral reúne más de trescientas respuestas, de científicos, filósofos, místicos y pueblos de todo el mundo. Casi ninguna coincide con las demás.</p>
+<ol><li><b>Respondes ocho preguntas</b>Son dos minutos. No hay respuestas buenas ni malas, y no hace falta saber de filosofía.</li><li><b>Conoces seis voces</b>Cinco piensan parecido a ti. La sexta te lleva la contraria.</li><li><b>Sigues tu propio camino</b>Se abre un mapa para explorar todas las demás, con una pieza musical según lo que respondiste.</li></ol>
+<p class="nota">No es un test psicológico ni te pone una etiqueta. Tus respuestas no se guardan ni se envían.</p>
+<div class="ac"><button class="btn" id="c-emp2">Empezar</button><button class="enl" id="c-aun">Todavía no</button></div></dialog>
 
 
 <style>
@@ -1062,8 +1074,9 @@ const PZ={cie:['Desde la evidencia','¿Qué prueba te haría cambiar de opinión
 const otras=(u,ya)=>{const pm=new Map(puntaje(u)),el=[];for(const d of DK.map((k,d)=>d).sort((a,b)=>u[a]-u[b])){if(el.length===4)break;let b=null,bs=-9;for(const t of N){if(ya.has(t)||el.some(e=>e.t.f===t.f||e.t.a===t.a))continue;const p=V.get(t)[d]-.5*pm.get(t);if(p>bs){bs=p;b=t}}if(b)el.push({t:b,k:DK[d]})}return el};
 const discierne=()=>{const u=perfil();if(!u)return explora();const f=pend,ya=new Set([...f.el,f.c.t,...(f.ot||[])]),o=otras(u,ya);f.ot=[...(f.ot||[]),...o.map(x=>x.t)];en.className='fin';
  $('c-paso').innerHTML=`<h2 tabindex="-1">Otras posturas</h2><p style="margin-bottom:26px">No hace falta estar de acuerdo. Lee cada una como si tuviera algo de razón y mira qué cambia en la tuya.</p><div class="tus dos-c">${o.map(({t,k})=>`<article><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${PZ[k][0]}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pz">${PZ[k][1]}</p></article>`).join('')}</div><div class="ac"><button class="btn" data-q="ver">Seguir con todas</button><button class="enl" data-q="disc">Ver otras cuatro</button><button class="enl" data-q="vuelve">Volver a mis autores</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
+let leido=0;const empieza=()=>{np=0;paso_()};$('c-emp2').onclick=()=>{leido=1;$('c-antes').close();empieza()};$('c-aun').onclick=()=>$('c-antes').close();$('c-antes').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
 const inicio=()=>{calla();pend=null;RS.fill(null);np=-1;en.className='';esc_='puerta';cru=0;document.body.className='entra';$('c-paso').innerHTML=INI;abre();scrollTo(0,0)};
-en.addEventListener('click',e=>{const b=e.target.closest('button');if(en.classList.contains('pre'))return titulo();if(!b)return;if(b.id==='c-emp'||b.id==='c-mud'){son=b.id==='c-emp';if(son)prende();np=0;return paso_()}if(b.dataset.q==='toca')return b.dataset.on==='1'?calla():suena();if(b.id==='c-sal')return explora();
+en.addEventListener('click',e=>{const b=e.target.closest('button');if(en.classList.contains('pre'))return titulo();if(!b)return;if(b.id==='c-emp'||b.id==='c-mud'){son=b.id==='c-emp';if(son)prende();if(leido)return empieza();$('c-antes').showModal();$('c-antes-t').focus();return}if(b.dataset.q==='toca')return b.dataset.on==='1'?calla():suena();if(b.id==='c-sal')return explora();
  if(b.dataset.o!==undefined){RS[np]=+b.dataset.o;grado(np);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);abre();const yo=np;setTimeout(()=>{if(np!==yo||!en.classList.contains('q'))return;np++;np<PR.length?paso_():cruzar()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:420);return}
  const q=b.dataset.q;if(q==='todo')explora();if(q==='salta'){RS[np]=null;abre();np++;np<PR.length?paso_():cruzar()}if(q==='atras'){if(np){np--;paso_()}else inicio()}if(q==='otra')inicio();if(q==='ver')explora(pend);if(q==='disc')discierne();if(q==='vuelve')final()});
 $('c-otra').onclick=inicio;abre();if(document.body.className==='entra')intro();
