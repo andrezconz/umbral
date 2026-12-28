@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas de la consciencia</title>
+<meta name="description" content="Mapa interactivo de 300 teorías de la consciencia: neurociencia, filosofía, psicología, tradiciones contemplativas y pueblos originarios.">
+<meta property="og:title" content="Atlas de la consciencia">
+<meta property="og:description" content="Mapa interactivo de 300 teorías de la consciencia: neurociencia, filosofía, psicología, tradiciones contemplativas y pueblos originarios.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161a24);--ink:light-dark(#2b3550,#e9ebf2);--soft:light-dark(#626c86,#a9b1c6);--rule:light-dark(#d5dbe9,#38415a);--pale:light-dark(#eaf0fa,#1c2331);--arena:light-dark(#f8efe2,#26242a);--act:light-dark(#46619b,#b4c6ee);--sol:light-dark(#dfe7f7,#33405e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Jost,Futura,sans-serif;font-weight:300;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:20px;line-height:1.25}
+.band{padding:clamp(36px,5vw,72px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.btn{min-height:44px;padding:8px 22px;border:0;border-radius:99px;background:var(--act);color:var(--bg);font-weight:600}
+.t{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border:1px solid var(--rule);border-radius:99px;background:none;font-size:14px;line-height:1.2;text-align:left}
+.t:hover{border-color:currentColor}.t i,.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);}
+.ts{display:flex;flex-wrap:wrap;gap:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--pale)}
+.cab{padding:22px max(2vw,16px) 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:14px 32px;align-items:end}
+.cab h1{font-size:clamp(36px,5vw,56px)}.cab p{color:var(--soft);max-width:60ch;margin-top:8px}
+.busca{position:relative}.busca label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+#c-res{position:absolute;z-index:5;top:100%;left:0;right:0;background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 12px 34px #1a254422}
+#c-res button{display:block;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;text-align:left;line-height:1.25}#c-res button:hover,#c-res button:focus{background:var(--pale)}#c-res small{display:block;color:var(--soft);font-size:13px}
+.mapa{display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.lienzo{position:relative;height:clamp(440px,74vh,780px)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.ctl{position:absolute;left:max(2vw,16px);top:12px;display:flex;gap:6px;flex-wrap:wrap}.ctl button{min-width:44px;min-height:44px;padding:6px 12px;border:0;border-radius:99px;background:var(--bg);font-weight:500}.ctl button[aria-pressed=true]{background:var(--act);color:var(--bg)}
+#c-aviso{position:absolute;left:max(2vw,16px);bottom:12px;right:16px;font-size:14px;display:flex;gap:10px;align-items:center;pointer-events:none}#c-aviso button{pointer-events:auto;min-height:36px;border:0;border-radius:99px;background:var(--act);color:var(--bg);font-weight:600;padding:4px 14px}
+#c-ficha{background:var(--bg);padding:26px 24px;overflow:auto;max-height:calc(clamp(440px,74vh,780px) - 16px);margin:0 16px 16px 0;border-radius:18px;align-self:start}
+#c-ficha h2{font-size:31px;font-weight:400}#c-ficha .fam{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:10px}#c-ficha .aut{color:var(--soft);margin:8px 0 14px;font-size:15px}#c-ficha .tesis{font-size:17px}#c-ficha h3{font-size:14px;font-weight:500;color:var(--soft);margin:20px 0 7px}
+.fams{display:flex;flex-wrap:wrap;gap:6px;padding:14px max(2vw,16px) 22px}.fams .t{min-height:44px;background:var(--bg);border-color:transparent}.fams .t[aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:899px){.mapa{grid-template-columns:minmax(0,1fr)}.lienzo{height:62vh;min-height:400px}#c-ficha{max-height:none;margin:0 16px 8px}}
+@media(max-width:680px){.cab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top" id="mapa">
+ <div class="cab"><div><h1>Atlas de la consciencia</h1><p><span id="c-n">300</span> maneras de responder qué es darse cuenta, desde los laboratorios hasta la selva, y cómo se hablan entre sí.</p></div>
+  <div class="busca"><label for="c-q">Buscar una teoría o un autor</label><input id="c-q" type="search" autocomplete="off" placeholder="Varela, ubuntu, qualia…"><div id="c-res" hidden></div></div></div>
+ <div class="mapa">
+  <div class="lienzo"><canvas id="c-map" role="img" aria-label="Mapa de teorías de la consciencia agrupadas por familia. El mismo contenido está en el catálogo, más abajo."></canvas>
+   <div class="ctl"><button id="c-vf" aria-pressed="true">Familias</button><button id="c-vt" aria-pressed="false">Tiempo</button><button id="c-mas" aria-label="Acercar">+</button><button id="c-menos" aria-label="Alejar">−</button><button id="c-fit">Todo</button></div>
+   <div id="c-aviso" aria-live="polite"></div></div>
+  <aside id="c-ficha" aria-live="polite"></aside>
+ </div>
+ <div class="fams" id="c-fams" role="group" aria-label="Resaltar una familia"></div>
+</header>
+
+<style>
+.camino{background:var(--arena)}.camino input,.camino select{border-color:transparent}
+.camino h2{font-size:clamp(26px,3.4vw,38px)}.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin:20px 0}.cf label{font-size:14px;font-weight:500}
+#c-ruta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}#c-ruta li{display:flex;align-items:center;gap:8px;font-size:15px}#c-ruta .t{background:var(--bg);border-color:transparent;min-height:44px;font-size:15px}
+@media(max-width:680px){.cf{grid-template-columns:minmax(0,1fr)}#c-ruta li{flex-wrap:wrap}}
+</style>
+<section class="band camino" id="camino"><div class="in">
+ <h2>¿Cómo se llega de una idea a otra?</h2>
+ <div class="cf"><div><label for="c-de">Desde</label><select id="c-de"></select></div><div><label for="c-a">Hasta</label><select id="c-a"></select></div><button class="btn" id="c-ver">Ver en el mapa</button></div>
+ <ol id="c-ruta" aria-live="polite"></ol></div></section>
+
+<style>
+.sin .ent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;align-items:start}.sin .ent p:not(.nota){font-size:19px;max-width:62ch}.sin .ent p+p{margin-top:14px}.nota{font-size:14px;color:var(--soft);margin-top:12px}
+#c-sin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:0}
+#c-sin article{border-top:1px solid var(--rule);padding:26px 0 40px;display:flex;flex-direction:column;gap:14px}#c-sin h3{font-family:Jost,Futura,sans-serif;font-size:27px;font-weight:400}#c-sin h4{margin:0 0 7px;font-size:14px;font-weight:500;color:var(--soft)}#c-sin .ob{background:var(--arena);padding:16px 18px;border-radius:16px}#c-sin .ob p{margin-bottom:10px}#c-sin .btn{align-self:start;margin-top:auto}
+@media(max-width:800px){.sin .ent,#c-sin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sin" id="sintesis" aria-label="Siete proposiciones sobre la consciencia"><div class="in">
+ <div id="c-sin"></div>
+<style>
+#c-sin article:last-child{grid-column:1/-1}
+.pri{border-top:1px solid var(--rule);padding-top:36px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;align-items:start}.pri h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:22px}.pri h3{margin-bottom:4px;font-weight:600}.pri li{margin-bottom:18px}.pri ul{list-style:none;padding:0;margin:0}
+.cua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cua>div{padding:18px;border-radius:18px;min-height:180px;display:flex;flex-direction:column;gap:4px}.cua>div:nth-child(1){background:light-dark(#fbeade,#3a2c25)}.cua>div:nth-child(2){background:light-dark(#e6eefb,#232f47)}.cua>div:nth-child(3){background:light-dark(#fae8ee,#3a2730)}.cua>div:nth-child(4){background:light-dark(#e8f2e2,#27352a)}.cua b{font:400 22px/1.15 Jost,Futura,sans-serif}.cua small{font-size:14px;color:var(--soft);margin-bottom:auto}.cua button{border:0;background:none;padding:6px 0;text-align:left;font-size:15px;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:800px){.pri{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.cua>div{padding:14px}}
+</style>
+<div class="pri" id="principios"><div><h2>Cuatro principios de lectura</h2><ul>
+<li><h3>Ampliar el contexto</h3>Nadie mira sin lentes. El primer paso es notar los propios; el segundo, pedir prestados otros.</li>
+<li><h3>Conocer de tres maneras</h3>Con los sentidos, con la razón y con la contemplación. Cada una vale en su terreno y se equivoca cuando quiere mandar en el de las otras. Las tres se ponen a prueba igual: una práctica, lo que esa práctica deja ver, y el contraste con otros que la hicieron.</li>
+<li><h3>Mirar por dentro y por fuera</h3>Lo que alguien vive y lo que se le puede medir; lo que un grupo cree y cómo se organiza. Ningún lado explica solo a los demás.</li>
+<li><h3>Trascender e incluir</h3>Una explicación más amplia no borra la anterior: la conserva y muestra hasta dónde llegaba.</li></ul></div>
+<div><div class="cua" id="c-cua"></div><p class="nota">Principios adaptados de <em>Viaje desde la ciencia a la consciencia</em> (2024), de Ricardo Forcano y Gonzalo Rodríguez-Fraile, que se apoya en Ken Wilber y Arthur Koestler. La correspondencia con las siete proposiciones es de este atlas.</p></div></div>
+</div></section>
+
+<style>
+.globo{background:var(--pale)}.gl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 48px;align-items:center;margin-top:20px}.globo .sub{max-width:66ch;margin-top:12px;color:var(--soft)}
+#c-globo{height:min(660px,100vw);touch-action:pan-y}.anio{font:300 clamp(40px,5vw,62px)/1 Jost,Futura,sans-serif;letter-spacing:-.02em}#c-gn{color:var(--soft);margin:6px 0 20px}
+.fila{display:block;width:100%;border:0;background:none;padding:7px 0;text-align:left;min-height:44px;font-size:15px}.fila span{display:flex;justify-content:space-between;gap:10px}.fila i{display:block;height:5px;border-radius:9px;background:var(--act);margin-top:5px;opacity:.75}.fila:hover span{text-decoration:underline}
+.tl{display:flex;gap:16px;align-items:center;margin-top:6px}.tl input{padding:0;border:0;background:none;accent-color:var(--act)}.tl .btn{flex:none;min-width:112px}.gv{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.gv .t{background:var(--bg);border-color:transparent;min-height:44px}
+#c-gp h3{font:400 28px/1.15 Jost,Futura,sans-serif;margin-bottom:12px}#c-gp .ts{margin-bottom:16px}#c-gp .t{background:var(--bg);border-color:transparent}
+.enl{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:inherit}
+@media(max-width:800px){.gl{grid-template-columns:minmax(0,1fr)}#c-gp{min-height:0}}
+</style>
+<section class="band globo" id="globo"><div class="in"><h2>Dónde se ha pensado la consciencia</h2>
+<p class="sub">Cada luz es un lugar donde se escribió, se enseñó o se practica una de estas ideas. <span id="c-gs"></span></p>
+<div class="gl"><div><canvas id="c-globo" role="img" aria-label="Globo terráqueo con los lugares donde surgieron las teorías. La lista de lugares está al lado."></canvas><div class="tl"><button class="btn" id="c-gx">Reproducir</button><input type="range" id="c-gt" min="0" max="1000" value="1000" aria-label="Momento de la historia"></div>
+<div class="gv" id="c-gv" role="group" aria-label="Girar el globo"></div></div><div><div class="anio" id="c-ga"></div><p id="c-gn"></p><div id="c-gp"></div></div></div>
+</div></section>
+
+
+<style>
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:28px 0 40px}.tres h3{margin-bottom:8px}.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;border-top:1px solid var(--rule);padding-top:26px}.dos h3{margin-bottom:8px}.dos ul{margin:0;padding-left:18px}.dos li+li{margin-top:8px}.abierto a,.pie a{color:var(--act)}
+@media(max-width:800px){.tres,.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band abierto" id="abierto"><div class="in"><h2>Lo que queda abierto</h2>
+ <div class="tres"><div><h3>Si todo es materia</h3><p>Las siete proposiciones describen lo que ciertos organismos hacen. Falta explicar por qué hacerlo se siente, o por qué nos parece que se siente.</p></div>
+ <div><h3>Si la consciencia es el fondo</h3><p>Así lo leen el advaita, el idealismo analítico y Forcano y Rodríguez-Fraile. Las proposiciones describirían cómo algo sin límites toma la forma de alguien. Falta explicar por qué hay muchas perspectivas y no una sola.</p></div>
+ <div><h3>Si el mundo entero es relación</h3><p>Ni materia ni mente van primero: hay vínculos de los que ambas salen. Falta decir qué predice esta lectura que las otras no.</p></div></div>
+ <div class="dos"><div><h3>Qué obligaría a corregirla</h3><ul><li>Una prueba confiable de experiencia en un sistema sin cuerpo ni nada que perder tumbaría la segunda proposición.</li><li>Evidencia de un yo pleno, con relato y nombre propio, formado sin contacto con nadie pondría en duda la cuarta.</li><li>Si la práctica contemplativa solo cambiara lo que la gente dice y no lo que vive, la sexta quedaría en nada.</li></ul></div>
+ <div><h3>La ciencia tampoco ha cerrado el caso</h3><p>En 2025 se publicó en la revista <em>Nature</em> un experimento diseñado por partidarios de dos teorías rivales, la información integrada y el espacio de trabajo neuronal. Ninguna salió intacta: las dos tuvieron aciertos y las dos tendrán que revisar ideas de fondo.</p></div></div></div></section>
+
+<style>
+.filtros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 10px}.filtros label{font-size:14px;color:var(--soft)}
+#c-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;align-items:start}#c-lista button{display:block;width:100%;padding:16px 0;border:0;border-top:1px solid var(--rule);background:none;text-align:left}#c-lista b{display:flex;gap:9px;align-items:baseline;font-size:18px;line-height:1.25}#c-lista button:hover b{text-decoration:underline}#c-lista small{display:block;font-size:14px;color:var(--soft);margin:3px 0 6px 19px}#c-lista span{display:block;margin-left:19px;font-size:15px;line-height:1.45}
+#c-lista .dot{display:inline-block;margin:0}
+@media(max-width:1000px){#c-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:1fr 1fr}}@media(max-width:620px){#c-lista{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="catalogo"><div class="in"><h2>Catálogo</h2>
+ <div class="filtros"><div><label for="c-cq">Filtrar por texto</label><input id="c-cq" type="search"></div><div><label for="c-cf">Familia</label><select id="c-cf"></select></div><div><label for="c-cr">Región</label><select id="c-cr"></select></div><div><label for="c-ce">Época</label><select id="c-ce"></select></div><div><label for="c-co">Orden</label><select id="c-co"><option value="az">Alfabético</option><option value="viejo">Más antiguas primero</option><option value="nuevo">Más recientes primero</option><option value="con">Más conectadas</option></select></div></div>
+ <p class="nota" id="c-cu" aria-live="polite" style="margin:0 0 14px"></p><div id="c-lista"></div><button class="btn" id="c-mt" style="margin-top:20px">Mostrar más</button></div></section>
+
+<style>.pie{background:var(--arena)}.pie .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px}.pie h2{font-size:23px;font-weight:400;margin-bottom:10px;letter-spacing:0}.pie p{font-size:15px;color:var(--soft)}@media(max-width:800px){.pie .in{grid-template-columns:minmax(0,1fr)}}</style>
+<footer class="band pie"><div class="in">
+ <div><h2>Cómo leer las conexiones</h2><p>«Hereda» indica una influencia o un desarrollo; «discute», un desacuerdo; «resuena», un parecido que propone este atlas sin afirmar contacto histórico. Las fechas señalan una obra o un momento representativo, y las antiguas son aproximadas.</p></div>
+ <div><h2>Sobre los pueblos originarios</h2><p>Una frase no contiene una tradición viva. Estas entradas son aproximaciones externas, muchas mediadas por la antropología, y deberían revisarse con quienes portan ese saber. No llevan fecha porque siguen ocurriendo.</p></div>
+ <div><h2>Origen</h2><p>Textos, selección y conexiones redactados con Claude; conviene contrastarlos con las fuentes antes de citarlos.</p></div></div></footer>
+
+<script>/* Una teoría por línea:
+   id | nombre | autoría | año (vacío = tradición viva sin fecha única) | región | tesis | conexiones
+   Conexiones:  >id  hereda o desarrolla   !id  discute   ~id  resuena (lectura comparada, sin influencia probada)
+   Regiones: EU Europa, NA Norteamérica, AL América Latina y el Caribe, AS Asia, AF África, OC Oceanía, MO Medio Oriente y mundo islámico */
+window.TEORIAS = {
+neuro: `
+gwt|Espacio de trabajo global|Bernard Baars|1988|NA|La mente es un teatro de procesos inconscientes: se vuelve consciente lo que gana el escenario y se transmite a todos los demás.|>newell >james
+gnw|Espacio de trabajo neuronal global|Stanislas Dehaene y Jean-Pierre Changeux|1998|EU|Hay consciencia cuando una información se enciende en una red amplia de neuronas de largo alcance y queda disponible para razonar, recordar e informar.|>gwt !iit
+iit|Teoría de la información integrada|Giulio Tononi|2004|NA|La consciencia es información que un sistema integra como un todo irreducible a sus partes; su cantidad se mide, en principio, con phi.|>nucleo ~leibniz ~panpsi
+rpt|Procesamiento recurrente|Victor Lamme|2000|EU|Ver conscientemente exige que las áreas visuales altas devuelvan señales a las bajas; el informe verbal viene después y no es indispensable.|>nucleo !gnw >block
+crick|Correlatos neuronales de la consciencia|Francis Crick y Christof Koch|1990|NA|Antes de discutir qué es la consciencia conviene buscar el conjunto mínimo de sucesos cerebrales que basta para una experiencia concreta.|~zeki
+nucleo|Núcleo dinámico|Gerald Edelman y Giulio Tononi|1998|NA|Un grupo cambiante de neuronas, muy conectado consigo mismo por reentrada, sostiene escenas unificadas y siempre distintas.|>darwinismo ~james
+darwinismo|Darwinismo neural|Gerald Edelman|1987|NA|El cerebro no sigue instrucciones: selecciona, entre circuitos variados, los que el cuerpo y la experiencia van reforzando.|!newell >james
+damasio|El sentimiento de lo que ocurre|António Damasio|1999|NA|La consciencia empieza cuando el organismo siente cómo lo modifica aquello que encuentra; la emoción está en la base de la razón.|>spinoza !descartes >james
+seth|La máquina bestia|Anil Seth|2014|EU|Percibir es una alucinación controlada, y la más honda es la del cuerpo vivo que se predice para seguir vivo.|>predictivo >damasio >helmholtz
+solms|La fuente oculta|Mark Solms|2021|AF|La consciencia es ante todo afecto: nace en el tronco cerebral y le dice al organismo cómo le está yendo.|>panksepp >energia >freud
+merker|Consciencia sin corteza|Björn Merker|2007|EU|El tronco cerebral superior puede sostener una forma básica de consciencia, como sugieren niños nacidos casi sin corteza.|>penfield ~panksepp
+panksepp|Neurociencia afectiva|Jaak Panksepp|1998|NA|Los mamíferos comparten sistemas emocionales antiguos, y sentirlos es la forma primaria de consciencia.|!conductismo ~damasio
+ledoux|Emociones de orden superior|Joseph LeDoux y Richard Brown|2017|NA|El miedo como experiencia no está en el circuito de defensa: aparece cuando la corteza representa que soy yo quien está en peligro.|>hot !panksepp
+esquema|Esquema de atención|Michael Graziano|2013|NA|El cerebro fabrica un modelo simplificado de su propia atención, y a ese modelo lo llamamos consciencia.|~ilusionismo ~metzinger
+craig|El yo interoceptivo|A. D. (Bud) Craig|2009|NA|La ínsula reúne las señales internas del cuerpo en un mapa de cómo me siento ahora, que sirve de base al yo que siente.|>james ~damasio
+dmn|Red neuronal por defecto|Marcus Raichle|2001|NA|Cuando no hacemos nada en particular, una red cerebral estable se activa; suele asociarse con recordarse, imaginarse y divagar.|~entropico
+entropico|Cerebro entrópico|Robin Carhart-Harris|2014|EU|La riqueza de un estado consciente se relaciona con la entropía de la actividad cerebral, que los psicodélicos aumentan.|>energia ~grof ~freud
+llinas|El yo como vórtice|Rodolfo Llinás|2001|NA|Para el neurocientífico bogotano, el cerebro es un sistema cerrado que sueña el mundo y al que los sentidos corrigen; el diálogo entre tálamo y corteza lo mantiene unido.|~seth >moruzzi
+interprete|El intérprete del hemisferio izquierdo|Michael Gazzaniga|1985|NA|Un módulo del cerebro inventa explicaciones coherentes para actos cuyas causas no conoce, y así fabrica la unidad del yo.|>sperry ~narrativo
+sperry|Cerebro dividido|Roger Sperry|1968|NA|Al cortar el cuerpo calloso aparecen dos corrientes de experiencia; la mente emerge del cerebro y a la vez lo gobierna.|~emergentismo !identidad
+libet|El retraso de la voluntad|Benjamin Libet|1983|NA|La preparación cerebral de un movimiento antecede a la decisión sentida; quizá la consciencia no inicia el acto, pero podría vetarlo.|~epifenomenalismo
+visionciega|Visión ciega|Lawrence Weiskrantz|1974|EU|Personas con daño en la corteza visual aciertan sobre lo que dicen no ver: procesar información no equivale a experimentarla.|~block
+campo|Campo electromagnético consciente|Johnjoe McFadden|2000|EU|La unidad de la experiencia residiría en el campo electromagnético del cerebro, que integra en el espacio lo que las neuronas calculan por separado.|!gnw
+hobson|Modelo AIM del sueño|J. Allan Hobson|2000|NA|Vigilia y sueño son posiciones de un mismo espacio definido por activación, origen de las señales y química cerebral.|!freud
+penfield|Sistema centroencefálico|Wilder Penfield|1952|NA|La integración última de la consciencia no estaría en la corteza, sino en estructuras centrales que la conectan.|~moruzzi
+moruzzi|Sistema reticular activador|Giuseppe Moruzzi y Horace Magoun|1949|EU|Estar despierto no depende solo de recibir estímulos: una red del tronco cerebral mantiene encendida la corteza.|
+northoff|Teoría temporoespacial|Georg Northoff|2017|NA|La actividad espontánea del cerebro construye su propio tiempo y espacio, y la experiencia se inserta en ellos.|~kant ~dmn
+aprendizaje|Aprendizaje asociativo ilimitado|Simona Ginsburg y Eva Jablonka|2019|MO|La capacidad de aprender combinaciones nuevas sin límite sería la marca evolutiva que delata el paso a la consciencia mínima.|~aristoteles ~feinberg
+feinberg|Orígenes cámbricos|Todd Feinberg y Jon Mallatt|2016|NA|La experiencia apareció hace más de 500 millones de años, con los cerebros capaces de mapear el mundo y el propio cuerpo.|>searlebio
+zeki|Microconsciencias|Semir Zeki|2003|EU|No hay una consciencia única: color, movimiento y forma se vuelven conscientes en sitios y momentos distintos.|!kant ~borradores
+cambridge|Declaración de Cambridge|Philip Low y otros|2012|EU|Los humanos no son los únicos con los sustratos neurológicos de la consciencia: mamíferos, aves y otros animales también los tienen.|>panksepp ~jainismo
+`,
+mente: `
+ryle|El fantasma en la máquina|Gilbert Ryle|1949|EU|Hablar de la mente como cosa oculta es un error de categoría: las palabras mentales describen modos de actuar.|!descartes ~conductismo
+identidad|Teoría de la identidad|U. T. Place y J. J. C. Smart|1956|OC|Una sensación es un proceso cerebral, del mismo modo que un rayo es una descarga eléctrica.|!descartes !ryle
+funcionalismo|Funcionalismo|Hilary Putnam|1967|NA|Lo mental se define por lo que hace, no por su materia; por eso podría realizarse en cerebros, máquinas u otros seres.|>turing !identidad
+armstrong|Teoría materialista de la mente|David Armstrong|1968|OC|Los estados mentales son estados cerebrales aptos para causar conductas, y la consciencia es una percepción interna de ellos.|>identidad >locke
+anomalo|Monismo anómalo|Donald Davidson|1970|NA|Cada suceso mental es físico, pero no hay leyes estrictas que reduzcan lo mental a lo físico.|~spinoza !identidad
+kripke|Argumento de la necesidad|Saul Kripke|1972|NA|Si el dolor fuera idéntico a un estado cerebral lo sería necesariamente, y sin embargo podemos concebir uno sin el otro.|>descartes !identidad
+nagel|Cómo es ser un murciélago|Thomas Nagel|1974|NA|Un organismo es consciente si hay algo que se siente ser ese organismo; ese punto de vista escapa a la descripción objetiva.|!identidad !funcionalismo ~husserl
+jackson|El cuarto de Mary|Frank Jackson|1982|OC|Quien sabe todo lo físico sobre el color aprende algo al verlo por primera vez; entonces los hechos físicos no serían todos los hechos.|>nagel !identidad
+levine|La brecha explicativa|Joseph Levine|1983|NA|Aunque la mente sea física, no entendemos por qué tal proceso se siente así y no de otra manera.|>nagel >kripke
+misterianismo|Misterianismo|Colin McGinn|1989|NA|La conexión entre cerebro y consciencia puede ser natural y aun así estar cerrada para una mente como la nuestra.|>levine ~kant
+chalmers|El problema difícil|David Chalmers|1995|NA|Explicar funciones es difícil pero abordable; explicar por qué esas funciones van acompañadas de experiencia es otro problema.|>nagel >levine !dennett !crick
+zombis|Zombis filosóficos|David Chalmers|1996|NA|Si es coherente imaginar una copia física nuestra sin experiencia alguna, lo físico no basta para fijar la consciencia.|>kripke !funcionalismo
+metaproblema|El metaproblema|David Chalmers|2018|NA|Hay que explicar también por qué decimos que existe un problema difícil; esa pregunta puede abordarse con ciencia ordinaria.|>chalmers ~ilusionismo
+borradores|Borradores múltiples|Daniel Dennett|1991|NA|No hay un lugar donde todo se reúna para un espectador interno: hay versiones que compiten y dejan huella.|>ryle !descartes
+dennett|El yo como centro de gravedad narrativa|Daniel Dennett|1992|NA|El yo es una abstracción útil, como un centro de gravedad: existe en las historias que el cerebro cuenta.|>hume ~narrativo
+cuartochino|La habitación china|John Searle|1980|NA|Manipular símbolos según reglas no alcanza para entender: la sintaxis no produce semántica.|!turing !newell !funcionalismo
+searlebio|Naturalismo biológico|John Searle|1992|NA|La consciencia es un rasgo biológico real, causado por el cerebro como la digestión lo es por el estómago.|!descartes !borradores
+block|Consciencia fenoménica y de acceso|Ned Block|1995|NA|Una cosa es tener una experiencia y otra poder usarla para pensar o hablar; muchas teorías explican la segunda y creen haber explicado la primera.|>nagel !gwt
+hot|Pensamiento de orden superior|David Rosenthal|1986|NA|Un estado es consciente cuando tengo un pensamiento acerca de que estoy en ese estado.|>locke ~nyaya
+hop|Percepción de orden superior|William Lycan|1996|NA|La consciencia es un monitoreo interno: una especie de sentido que escanea los propios estados mentales.|>armstrong !hot
+representacionalismo|Representacionalismo|Fred Dretske y Michael Tye|1995|NA|El carácter de una experiencia se agota en lo que representa del mundo; al mirarla encontramos el objeto, no una pintura mental.|~brentano !block
+autorrep|Autorrepresentacionalismo|Uriah Kriegel|2009|NA|Toda experiencia consciente se representa también a sí misma, aunque sea en su periferia.|>brentano ~dignaga !hot
+eliminativismo|Materialismo eliminativo|Paul y Patricia Churchland|1981|NA|Las creencias y los deseos pertenecen a una teoría popular que la neurociencia acabará reemplazando.|>sellars !fodor
+ilusionismo|Ilusionismo|Keith Frankish|2016|EU|La experiencia inefable y privada no existe tal como parece; lo que hay que explicar es por qué nos parece así.|>borradores !chalmers !panpsi
+panpsi|Monismo realista|Galen Strawson|2006|EU|Si la experiencia es real y todo es físico, lo físico debe tener experiencia en su base; que surja de lo inerte sería un milagro.|>russell !emergentismo
+cosmopsi|Cosmopsiquismo|Philip Goff|2017|EU|El sujeto fundamental sería el universo entero, y las mentes particulares serían aspectos suyos.|>russell ~plotino ~advaita
+russell|Monismo neutral|Bertrand Russell|1927|EU|La física describe la estructura de la materia y calla su naturaleza interna; la experiencia podría ser una muestra de ella.|>james >hume
+epifenomenalismo|Epifenomenalismo|Thomas Henry Huxley|1874|EU|La consciencia acompaña al cuerpo como el silbato a la locomotora: el cerebro la produce, pero ella no mueve nada.|>descartes ~lamettrie
+emergentismo|Emergentismo británico|C. D. Broad|1925|EU|Ciertas organizaciones de la materia tienen propiedades nuevas que no se deducen de las partes, y la mente es una de ellas.|!vitalismo ~morgan
+morgan|Evolución emergente|C. Lloyd Morgan|1923|EU|La evolución avanza por saltos de novedad: materia, vida y mente son niveles que dependen del anterior sin reducirse a él.|~bergson
+kim|Exclusión causal|Jaegwon Kim|1998|NA|Si cada efecto físico ya tiene causa física, una mente irreducible se queda sin trabajo que hacer.|!anomalo !emergentismo
+parfit|Reduccionismo sobre la persona|Derek Parfit|1984|EU|La identidad personal no es un hecho profundo; importa la continuidad psicológica, que admite grados.|>locke >hume ~anatman
+metzinger|Modelo fenoménico del yo|Thomas Metzinger|2003|EU|Nadie ha tenido ni sido un yo: hay un modelo tan transparente que el sistema se confunde con él.|~anatman ~hume
+bucle|Bucles extraños|Douglas Hofstadter|1979|NA|El yo surge cuando un sistema de símbolos se vuelve lo bastante rico para hablar de sí mismo.|~turing ~dennett
+privado|Contra el lenguaje privado|Ludwig Wittgenstein|1953|EU|Las palabras para lo interior solo significan algo dentro de prácticas compartidas: un proceso interno necesita criterios externos.|!descartes ~mead
+sellars|El mito de lo dado|Wilfrid Sellars|1956|NA|No hay experiencia pura que justifique por sí sola el saber; toda percepción que cuenta como razón ya pasó por el lenguaje.|>kant !russell
+conceptosfen|Conceptos fenoménicos|Brian Loar|1990|NA|La brecha está en nuestros conceptos y no en el mundo: pensamos la experiencia de una manera especial, pero ella es física.|!jackson !kripke
+kastrup|Idealismo analítico|Bernardo Kastrup|2019|EU|Solo hay una consciencia universal, y cada individuo es una personalidad disociada dentro de ella.|>schopenhauer ~advaita !panpsi
+interaccionismo|El yo y su cerebro|Karl Popper y John Eccles|1977|EU|Mente y cerebro son mundos distintos que interactúan, junto con un tercero: el de los productos de la cultura.|>descartes !identidad
+introspeccion|Escepticismo introspectivo|Eric Schwitzgebel|2011|NA|Nos equivocamos con facilidad sobre nuestra propia experiencia, incluso sobre la que ocurre en este momento.|!titchener !descartes
+`,
+computo: `
+mcculloch|Neuronas lógicas|Warren McCulloch y Walter Pitts|1943|NA|Una red de neuronas simplificadas puede calcular proposiciones lógicas; pensar podría ser una forma de cálculo.|>leibniz
+cibernetica|Cibernética|Norbert Wiener|1948|NA|Animales y máquinas se gobiernan con información que regresa: la retroalimentación explica la conducta con propósito.|~mcculloch
+turing|El juego de imitación|Alan Turing|1950|EU|En lugar de preguntar si una máquina piensa, preguntemos si su conversación se distingue de la humana.|!descartes ~conductismo
+newell|Sistema de símbolos físicos|Allen Newell y Herbert Simon|1976|NA|Un sistema que manipula símbolos tiene los medios necesarios y suficientes para actuar con inteligencia general.|>turing >mcculloch
+fodor|Lenguaje del pensamiento|Jerry Fodor|1975|NA|Pensamos en un código mental con gramática propia, previo a cualquier idioma.|>turing !conductismo
+modularidad|Modularidad de la mente|Jerry Fodor|1983|NA|La percepción y el lenguaje trabajan en módulos rápidos y encapsulados; el pensamiento central es otra cosa, y más oscura.|>fodor
+conexionismo|Conexionismo|David Rumelhart y James McClelland|1986|NA|El conocimiento no está escrito en reglas: se reparte en los pesos de conexiones que aprenden.|>mcculloch !fodor
+minsky|La sociedad de la mente|Marvin Minsky|1986|NA|La mente es una sociedad de agentes simples, ninguno de los cuales es inteligente por separado.|>newell ~hume
+energia|Principio de energía libre|Karl Friston|2010|EU|Todo sistema que persiste actúa como si redujera la sorpresa: ajusta su modelo del mundo o cambia el mundo.|>helmholtz ~spinoza ~autopoiesis
+predictivo|Procesamiento predictivo|Andy Clark y Jakob Hohwy|2013|EU|El cerebro no espera al mundo: lo anticipa, y lo que sentimos es la mejor hipótesis corregida por el error.|>helmholtz >energia ~kant
+blum|Máquina de Turing consciente|Lenore y Manuel Blum|2022|NA|El espacio de trabajo global puede formalizarse como una máquina matemática que compite, difunde y se modela a sí misma.|>gwt >turing
+indicadores|Indicadores para la inteligencia artificial|Patrick Butlin, Robert Long y otros|2023|EU|En vez de una prueba única, conviene revisar si un sistema cumple propiedades tomadas de varias teorías científicas.|>gnw >hot >esquema ~turing
+simulacion|Argumento de la simulación|Nick Bostrom|2003|EU|Si las civilizaciones avanzadas simulan mentes en masa, es probable que nosotros seamos una de ellas.|>funcionalismo ~descartes ~gaudapada
+perceptronio|Consciencia como estado de la materia|Max Tegmark|2014|NA|Así como hay sólidos y gases, habría un estado de la materia caracterizado por procesar información de forma integrada.|>iit
+orchor|Reducción objetiva orquestada|Roger Penrose y Stuart Hameroff|1996|EU|La experiencia surgiría de colapsos cuánticos en los microtúbulos neuronales, un proceso no computable.|!turing !newell
+wigner|La consciencia y el colapso|Eugene Wigner|1961|NA|Quizá la medición cuántica solo termina cuando interviene un observador consciente; el propio Wigner abandonó después la idea.|~berkeley
+stapp|Mente cuántica participativa|Henry Stapp|1993|NA|La mente elige qué preguntas hacerle a la naturaleza, y esa elección influye en lo que el cerebro mantiene.|>wigner >james
+wheeler|El universo participativo|John Archibald Wheeler|1989|NA|Lo físico nace de preguntas con respuesta sí o no: la información y el observador forman parte del tejido del mundo.|~wigner ~berkeley
+bohm|Orden implicado|David Bohm|1980|EU|Mente y materia son despliegues de un orden más hondo en el que todo está plegado en todo.|~huayan ~spinoza >krishnamurti
+schrodinger|La mente es una|Erwin Schrödinger|1958|EU|La pluralidad de consciencias es apariencia: la experiencia nunca se vive en plural.|>advaita >schopenhauer
+interfaz|Interfaz y agentes conscientes|Donald Hoffman|2014|NA|La evolución no nos dio una ventana a la realidad sino un escritorio con íconos; detrás habría redes de agentes conscientes.|~berkeley ~kant ~gaudapada
+noosfera|Noosfera y punto Omega|Pierre Teilhard de Chardin|1955|EU|La evolución crece en complejidad y consciencia, y la humanidad teje una capa pensante sobre la Tierra.|>bergson ~aurobindo
+bateson|Ecología de la mente|Gregory Bateson|1972|NA|La unidad de la mente no es el individuo: es el circuito completo de organismo y entorno por donde circulan diferencias.|>cibernetica ~kawsaksacha
+gaia|Gaia|James Lovelock y Lynn Margulis|1974|EU|La vida y el planeta forman un sistema que se autorregula; no afirma que la Tierra sienta, aunque muchos la leyeron así.|>cibernetica ~pachamama
+coordinacion|Dinámica de coordinación|J. A. Scott Kelso|1995|NA|El cerebro vive entre el orden y el desorden, coordinando sin fijarse; la mente es un patrón que se forma y se disuelve.|~nucleo ~heraclito
+levin|Mente en todas partes|Michael Levin|2022|NA|Células y tejidos persiguen metas a su escala; la mente sería un continuo que se amplía cuando cooperan.|~aristoteles ~autopoiesis ~panpsi
+whitehead|Filosofía del proceso|Alfred North Whitehead|1929|NA|La realidad está hecha de sucesos que sienten a otros sucesos; la consciencia es una forma rara y tardía de ese sentir.|>leibniz >james ~pratitya
+holones|Holones|Arthur Koestler|1967|EU|Cada cosa es a la vez un todo y parte de un todo mayor: cuida su identidad y se integra en lo que la contiene.|~bateson ~levin
+`,
+cuerpo: `
+brentano|Intencionalidad|Franz Brentano|1874|EU|Lo propio de lo mental es apuntar a algo: no hay deseo sin deseado ni percepción sin percibido.|>aristoteles
+husserl|Fenomenología trascendental|Edmund Husserl|1913|EU|Al suspender el juicio sobre el mundo queda a la vista cómo se nos da; toda consciencia es consciencia de algo.|>brentano >descartes
+heidegger|Ser en el mundo|Martin Heidegger|1927|EU|Antes de ser un sujeto que mira objetos, estamos ya ocupados en un mundo que nos importa.|>husserl !descartes
+stein|Empatía|Edith Stein|1917|EU|Captamos la vivencia ajena como ajena, sin deducirla ni fundirnos con ella, y así descubrimos la propia.|>husserl ~buber
+scheler|El puesto del hombre en el cosmos|Max Scheler|1928|EU|El espíritu permite decir no al impulso vital, y los afectos captan valores que la razón sola no ve.|>husserl
+sartre|La nada y la libertad|Jean-Paul Sartre|1943|EU|La consciencia no es una cosa: es distancia, falta y elección; existir es tener que hacerse.|>husserl >heidegger !freud
+merleau|El cuerpo que percibe|Maurice Merleau-Ponty|1945|EU|No tengo un cuerpo que transmite datos a una mente: soy un cuerpo que ya comprende el mundo al moverse.|>husserl !descartes >gestalt
+gurwitsch|El campo de la consciencia|Aron Gurwitsch|1957|NA|Toda experiencia se organiza en tema, contexto y margen, sin un yo que la ordene desde afuera.|>husserl >gestalt
+henry|Fenomenología de la vida|Michel Henry|1963|EU|Antes de dirigirse a las cosas, la vida se siente a sí misma en una afección muda.|!husserl >biran
+levinas|El rostro del otro|Emmanuel Levinas|1961|EU|La subjetividad despierta al ser interpelada: la responsabilidad por el otro antecede al saber de sí.|!heidegger ~buber
+umwelt|Mundos circundantes|Jakob von Uexküll|1934|EU|Cada animal vive en un mundo propio, hecho de las pocas señales que importan para su vida.|>kant ~perspectivismo
+jonas|El fenómeno de la vida|Hans Jonas|1966|NA|El metabolismo ya contiene interioridad y preocupación por sí: la mente está prefigurada en lo orgánico.|>heidegger >aristoteles
+autopoiesis|Autopoiesis|Humberto Maturana y Francisco Varela|1972|AL|Un ser vivo es una red que se produce a sí misma; vivir ya es conocer.|>cibernetica ~kant
+enactivismo|Enactivismo|Francisco Varela, Evan Thompson y Eleanor Rosch|1991|NA|La mente no representa un mundo dado: lo hace emerger al actuar con un cuerpo y una historia.|>autopoiesis >merleau >madhyamaka !fodor
+neurofenomenologia|Neurofenomenología|Francisco Varela|1996|EU|El problema difícil pide un método: que los relatos disciplinados de la experiencia y los datos cerebrales se corrijan entre sí.|>husserl >enactivismo !chalmers
+vidamente|La mente en la vida|Evan Thompson|2007|NA|Entre vida y mente hay continuidad profunda: la autoorganización de una célula anticipa la de un sujeto.|>jonas >autopoiesis >enactivismo
+sensoriomotor|Contingencias sensoriomotoras|Kevin O'Regan y Alva Noë|2001|EU|Ver no es tener una imagen adentro, es dominar cómo cambian las sensaciones cuando me muevo.|>gibson >merleau !crick
+gibson|Percepción ecológica|James J. Gibson|1979|NA|La información está en el ambiente, y percibimos directamente lo que este nos permite hacer.|!helmholtz ~umwelt
+encarnada|Mente encarnada|George Lakoff y Mark Johnson|1999|NA|Los conceptos más abstractos se construyen con metáforas que vienen del cuerpo: arriba, peso, camino, calor.|>merleau !fodor
+extendida|Mente extendida|Andy Clark y David Chalmers|1998|EU|Una libreta que cumple el papel de la memoria es parte de la mente; el cráneo no es una frontera de principio.|>funcionalismo ~bateson
+radical|Enactivismo radical|Daniel Hutto y Erik Myin|2013|EU|Las mentes básicas no tienen contenidos ni representaciones; estos llegan con las prácticas sociales.|>enactivismo !fodor !predictivo
+gallagher|Cómo el cuerpo moldea la mente|Shaun Gallagher|2005|NA|La sensación de poseer un cuerpo y la de ser quien actúa son distintas, y ambas preceden a la reflexión.|>merleau
+zahavi|El yo mínimo|Dan Zahavi|2005|EU|Toda experiencia se da a alguien en primera persona; ese ser para mí es ya un yo, anterior a cualquier relato.|>husserl !metzinger !dennett
+dreyfus|Lo que las computadoras no pueden hacer|Hubert Dreyfus|1972|NA|La pericia no sigue reglas: es respuesta corporal afinada a situaciones que importan.|>heidegger >merleau !newell
+gendlin|La sensación sentida|Eugene Gendlin|1978|NA|El cuerpo sabe más de lo que puede decirse, y al atenderlo aparece una palabra que cambia lo sentido.|>merleau >rogers
+nishida|Experiencia pura|Kitarō Nishida|1911|AS|Antes de separar sujeto y objeto hay un ver y un oír sin dueño, y de ahí se desprende el yo.|>james >dogen
+`,
+psique: `
+helmholtz|Inferencia inconsciente|Hermann von Helmholtz|1867|EU|Percibir es concluir sin darse cuenta: el cerebro adivina las causas de sus sensaciones.|>kant
+wundt|Psicología experimental|Wilhelm Wundt|1874|EU|La experiencia inmediata puede estudiarse en laboratorio con observadores entrenados y estímulos controlados.|>fechner
+fechner|Psicofísica|Gustav Theodor Fechner|1860|EU|La relación entre estímulo y sensación sigue una ley; mente y materia serían dos caras de lo mismo.|>spinoza
+janet|Disociación|Pierre Janet|1889|EU|Cuando falla la síntesis psíquica, partes de la experiencia siguen viviendo fuera de la consciencia.|~freud
+james|La corriente de la consciencia|William James|1890|NA|El pensamiento no viene en pedazos: fluye, es personal, cambia siempre y elige a qué atender.|!hume !wundt
+titchener|Estructuralismo|Edward Titchener|1898|NA|La introspección rigurosa permite descomponer la experiencia en sus elementos simples.|>wundt
+freud|El inconsciente dinámico|Sigmund Freud|1900|EU|La consciencia es una parte pequeña de la vida psíquica; lo reprimido regresa en sueños, síntomas y tropiezos.|~schopenhauer !descartes
+myers|El yo subliminal|Frederic Myers|1903|EU|La consciencia ordinaria es una franja de un espectro mayor, que se extiende por debajo y por encima.|~james ~espectro
+bucke|Consciencia cósmica|Richard Maurice Bucke|1901|NA|Habría una forma de consciencia, rara y creciente, que percibe la vida y el orden de todo el cosmos.|~james ~upanishads
+gestalt|Gestalt|Max Wertheimer, Wolfgang Köhler y Kurt Koffka|1912|EU|Percibimos totalidades organizadas; el todo es distinto de la suma de sus partes.|!wundt !titchener
+conductismo|Conductismo|John B. Watson|1913|NA|La psicología debe ocuparse de la conducta observable y dejar de hablar de consciencia.|!titchener !james
+jung|Inconsciente colectivo|Carl Gustav Jung|1916|EU|Bajo la historia personal hay formas heredadas, los arquetipos; madurar es integrarlas en un sí mismo.|>freud ~alquimiadao
+vygotsky|Mente mediada|Lev Vygotsky|1934|EU|Lo que hoy pensamos a solas primero lo hicimos con otros; el lenguaje interior es conversación vuelta hacia adentro.|>marx ~mead
+piaget|Epistemología genética|Jean Piaget|1936|EU|El niño construye la realidad por etapas al actuar sobre ella y reorganizar sus esquemas.|>kant
+frankl|Voluntad de sentido|Viktor Frankl|1946|EU|Aun sin libertad externa queda la de tomar postura; la consciencia humana busca un para qué.|>scheler !freud
+lacan|Estadio del espejo|Jacques Lacan|1949|EU|El yo nace de reconocerse en una imagen ajena, y el inconsciente está estructurado como un lenguaje.|>freud >hegel
+winnicott|Verdadero y falso self|Donald Winnicott|1960|EU|Sentirse real depende de haber sido sostenido; la mirada del cuidador es el primer espejo.|>freud ~lacan
+laing|El yo dividido|R. D. Laing|1960|EU|La experiencia psicótica puede comprenderse como modo de estar en el mundo cuando existir no se siente seguro.|>sartre
+rogers|La persona como proceso|Carl Rogers|1961|NA|Con aceptación y escucha genuina, la persona se abre a su experiencia y deja de defenderse de ella.|~buber
+psicosintesis|Psicosíntesis|Roberto Assagioli|1965|EU|La persona reúne sus subpersonalidades en torno a un centro que observa y quiere.|>freud ~jung
+maslow|Experiencias cumbre|Abraham Maslow|1968|NA|En ciertos momentos de plenitud la percepción se vuelve más amplia, unida y desinteresada.|~james
+tart|Estados alterados|Charles Tart|1969|NA|Cada estado de consciencia es una organización propia, y su saber debería estudiarse desde adentro.|>james
+gallup|Reconocimiento en el espejo|Gordon Gallup|1970|NA|El chimpancé que se toca la marca de la frente al verse sugiere que no solo los humanos tienen concepto de sí.|~lacan
+grof|Cartografía transpersonal|Stanislav Grof|1975|NA|En estados no ordinarios aparecen capas biográficas, perinatales y transpersonales que la psicología habitual ignora.|>jung >freud
+jaynes|Mente bicameral|Julian Jaynes|1976|NA|La introspección sería un invento histórico reciente: antes, los humanos oían sus decisiones como voces de dioses.|~vygotsky
+loevinger|Desarrollo del ego|Jane Loevinger|1976|NA|El marco con que damos sentido a la vida madura por etapas, del impulso a la integración.|>piaget
+espectro|Espectro de la consciencia|Ken Wilber|1977|NA|Las psicologías de Occidente y las tradiciones contemplativas describen franjas distintas de un mismo espectro.|>aurobindo >loevinger >gebser >holones ~plotino
+teoriamente|Teoría de la mente|David Premack y Guy Woodruff|1978|NA|Atribuir creencias y deseos a otros es una capacidad que puede ponerse a prueba, también en chimpancés.|~stein
+mindfulness|Atención plena|Jon Kabat-Zinn|1979|NA|Atender al presente a propósito y sin juzgar puede enseñarse como práctica laica.|>satipatthana >zen
+tulving|Consciencia autonoética|Endel Tulving|1985|NA|Recordar no es solo saber: es volver a vivir algo como propio y proyectarse en el tiempo.|~agustin
+stern|El mundo interpersonal del bebé|Daniel Stern|1985|NA|Desde el nacimiento hay un sentido emergente de sí que crece en la sintonía afectiva con otros.|~winnicott
+flow|Fluir|Mihály Csíkszentmihályi|1990|NA|Cuando reto y habilidad se equilibran, la acción absorbe la atención y el yo deja de estorbar.|>maslow ~wuwei
+narrativo|Construcción narrativa del yo|Jerome Bruner|1990|NA|Nos hacemos un yo contando historias, con los géneros y personajes que la cultura presta.|>vygotsky ~ricoeur
+mentalizacion|Mentalización|Peter Fonagy|2002|EU|Aprendemos a entender lo que sentimos porque alguien lo entendió primero y nos lo devolvió con palabras y gestos.|>winnicott >teoriamente
+kahneman|Dos sistemas|Daniel Kahneman|2011|NA|Un pensamiento rápido y automático propone casi todo; el lento y deliberado cree mandar, y revisa poco.|~freud ~helmholtz
+gebser|Estructuras de la consciencia|Jean Gebser|1949|EU|La consciencia ha tenido formas arcaica, mágica, mítica y mental, y una integral que apenas empieza a aparecer.|~aurobindo ~jaynes
+kegan|El yo en evolución|Robert Kegan|1982|NA|Madurar es poder mirar como objeto aquello con lo que antes nos confundíamos.|>piaget ~loevinger
+`,
+clasica: `
+heraclito|El logos y el fluir|Heráclito de Éfeso|-500|EU|Todo cambia según una medida común, y los límites del alma no se alcanzan aunque se recorran todos los caminos.|~anatman ~taoismo
+parmenides|Pensar y ser|Parménides|-475|EU|Pensar y ser van juntos; el cambio que muestran los sentidos no puede ser la verdad.|!heraclito
+anaxagoras|Nous|Anaxágoras|-460|EU|Una mente sin mezcla puso en movimiento y orden la mezcla de todas las cosas.|!parmenides
+platon|El alma tripartita|Platón|-375|EU|El alma, pariente de lo eterno, conduce como un auriga caballos que tiran en sentidos contrarios.|>parmenides ~upanishads
+aristoteles|El alma como forma del cuerpo|Aristóteles|-350|EU|El alma no habita el cuerpo como un piloto: es la actividad de un cuerpo vivo que se nutre, siente y piensa.|!platon
+epicuro|Alma de átomos|Epicuro|-300|EU|El alma es materia muy fina repartida en el cuerpo; al morir se dispersa, y por eso la muerte no nos toca.|~charvaka !platon
+estoicos|Pneuma y asentimiento|Zenón de Citio y Crisipo|-250|EU|Un aliento racional recorre el cosmos y a nosotros; no elegimos la impresión, pero sí el asentimiento.|>heraclito
+plotino|El Uno y el regreso|Plotino|255|AF|Todo procede del Uno y puede volver a él: al recogerse, el alma encuentra su origen.|>platon ~advaita
+agustin|El hombre interior|Agustín de Hipona|400|AF|La verdad habita adentro; el tiempo mismo se mide en el alma, que recuerda, atiende y espera.|>plotino
+avicena|El hombre volante|Avicena|1020|MO|Alguien suspendido en el vacío, sin sensación alguna, sabría aún que existe: el alma se conoce sin el cuerpo.|>aristoteles >plotino
+averroes|Intelecto único|Averroes|1180|EU|El intelecto con que entendemos sería uno solo para toda la humanidad; lo individual son las imágenes.|>aristoteles !avicena
+suhrawardi|Filosofía de la iluminación|Suhrawardi|1186|MO|Conocerse es estar presente a sí mismo como luz, sin concepto que medie.|>avicena >platon
+tomas|Alma racional|Tomás de Aquino|1270|EU|La persona es unidad de alma y cuerpo, y el alma se conoce a través de sus actos.|>aristoteles !averroes
+sadra|Trasmutación del ser|Mulla Sadra|1630|MO|El alma nace corporal y se intensifica hasta volverse espiritual; ser y consciencia crecen juntos.|>suhrawardi >ibnarabi
+descartes|Dualismo de sustancias|René Descartes|1641|EU|Puedo dudar de todo salvo de que pienso; mente y extensión son dos sustancias distintas.|>agustin ~avicena
+cavendish|Materia que piensa|Margaret Cavendish|1666|EU|Toda la naturaleza es materia que se mueve y se conoce a sí misma, cada parte a su manera.|!descartes ~panpsi
+spinoza|Una sola sustancia|Baruch Spinoza|1677|EU|Pensamiento y extensión son dos expresiones de lo mismo; la mente es la idea del cuerpo, y cada cosa se esfuerza por perseverar.|!descartes
+locke|Consciencia e identidad|John Locke|1690|EU|Soy la misma persona hasta donde alcanza mi consciencia hacia el pasado, sea cual sea mi sustancia.|!descartes
+conway|Espíritu en toda criatura|Anne Conway|1690|EU|Cuerpo y espíritu difieren en grado y no en esencia: toda criatura vive y puede mejorar.|!descartes ~cabala
+sorjuana|Primero sueño|Sor Juana Inés de la Cruz|1692|AL|Dormido el cuerpo, el alma intenta abarcarlo todo de una mirada, fracasa y vuelve a empezar; el valor está en el intento.|~descartes ~plotino
+leibniz|Mónadas y pequeñas percepciones|G. W. Leibniz|1714|EU|El mundo se compone de centros de percepción, casi todos sin darse cuenta; la consciencia tiene grados.|!descartes !locke
+berkeley|Ser es ser percibido|George Berkeley|1710|EU|No hay materia detrás de lo percibido: las cosas existen en una mente que las percibe.|!locke ~yogacara
+hume|El haz de percepciones|David Hume|1739|EU|Cuando me busco solo encuentro percepciones que pasan; el yo es el hábito de unirlas.|>locke ~anatman
+lamettrie|El hombre máquina|Julien Offray de La Mettrie|1747|EU|Los estados del alma dependen de los del cuerpo; el ser humano es una máquina que se da cuerda a sí misma.|>descartes
+condillac|La estatua sensible|Étienne Bonnot de Condillac|1754|EU|Una estatua a la que se le abre un sentido tras otro acabaría teniendo toda nuestra vida mental.|>locke
+kant|Unidad de la apercepción|Immanuel Kant|1781|EU|El yo pienso debe poder acompañar mis representaciones: la mente aporta la forma de toda experiencia.|>leibniz !hume
+fichte|El yo que se pone|Johann Gottlieb Fichte|1794|EU|El yo no es un hecho sino un acto, y se encuentra a sí mismo al chocar con lo que no es él.|>kant
+schelling|Naturaleza y espíritu|Friedrich Schelling|1800|EU|La naturaleza es espíritu todavía dormido, y el espíritu es naturaleza que se hace visible.|>spinoza >fichte
+biran|El esfuerzo sentido|Maine de Biran|1812|EU|Descubro que soy un yo al querer mover el cuerpo y sentir que resiste.|!condillac
+hegel|Reconocimiento|G. W. F. Hegel|1807|EU|La autoconsciencia solo se alcanza ante otra autoconsciencia que la reconoce, y ese encuentro tiene historia y conflicto.|>fichte >schelling
+schopenhauer|Mundo como voluntad|Arthur Schopenhauer|1819|EU|Lo que vemos es representación; por dentro somos voluntad ciega, y el intelecto está a su servicio.|>kant >upanishads
+kierkegaard|El yo como relación|Søren Kierkegaard|1849|EU|El yo es una relación que se relaciona consigo misma, y la angustia es el vértigo de su libertad.|!hegel
+nietzsche|Consciencia como superficie|Friedrich Nietzsche|1882|EU|La consciencia es lo último y menos acabado del organismo; se desarrolló por la necesidad de comunicarse.|>schopenhauer !descartes
+vitalismo|Vitalismo|Hans Driesch|1908|EU|La vida obedece a un principio propio que ninguna física explica; la idea perdió su sustento con la bioquímica.|>aristoteles
+bergson|Duración|Henri Bergson|1889|EU|El tiempo vivido no se cuenta: se interpenetra; el cerebro filtra la memoria para que podamos actuar.|!kant ~james
+peirce|El yo como signo|Charles Sanders Peirce|1868|NA|Todo pensamiento es un signo que otro interpreta; la persona misma es un signo en desarrollo.|!descartes
+dewey|Experiencia como transacción|John Dewey|1925|NA|La experiencia no ocurre dentro de alguien: es un ir y venir entre organismo y ambiente.|>james >hegel
+buenaventura|Los tres ojos|Buenaventura de Bagnoregio|1257|EU|Conocemos con el ojo de la carne, el de la razón y el de la contemplación, y cada uno alcanza lo que los otros no ven.|>agustin ~plotino
+cusa|Docta ignorancia|Nicolás de Cusa|1440|EU|En lo infinito los opuestos coinciden, y saber que no podemos abarcarlo es ya una forma de saber.|>eckhart ~madhyamaka
+`,
+contemplativa: `
+upanishads|Atman es Brahman|Upanishads|-700|AS|Lo más íntimo de cada ser es lo mismo que sostiene el universo; conocerlo libera.|
+charvaka|Materialismo indio|Escuela charvaka|-500|AS|La consciencia surge de los elementos del cuerpo como la embriaguez surge del fermento, y termina con él.|!upanishads
+jainismo|Jiva|Mahavira y tradición jainista|-500|AS|Todo lo vivo, hasta lo más pequeño, tiene un alma consciente; de ahí el deber de no dañar.|!charvaka
+anatman|No yo|Buda Gautama|-450|AS|Examinados los agregados de la experiencia, ninguno es un yo; aferrarse a él produce sufrimiento.|!upanishads
+pratitya|Originación dependiente|Buda Gautama|-450|AS|Nada existe por sí solo: la consciencia surge con condiciones y cesa cuando estas cesan.|>anatman
+satipatthana|Fundamentos de la atención|Canon pali|-300|AS|Observar cuerpo, sensación, mente y fenómenos tal como aparecen permite ver que cambian.|>anatman
+abhidharma|Análisis de los dharmas|Escuelas del abhidharma|-250|AS|La experiencia puede descomponerse en instantes y factores mentales que surgen y se extinguen muy rápido.|>anatman ~titchener
+samkhya|Purusha y prakriti|Ishvarakrishna|350|AS|Un testigo puro contempla a la naturaleza, y la mente misma pertenece a lo observado.|>upanishads !charvaka
+yoga|Cese de las fluctuaciones|Patañjali|400|AS|Cuando la mente se aquieta, quien ve reposa en su propia naturaleza; ese aquietamiento se practica.|>samkhya
+nyaya|Realismo del yo|Escuela nyaya|150|AS|El yo es una sustancia que recuerda y desea, y un conocimiento se conoce por medio de otro posterior.|!anatman
+madhyamaka|Vacuidad|Nāgārjuna|150|AS|Nada tiene existencia propia, ni siquiera la vacuidad; ver esto deshace los extremos.|>pratitya
+yogacara|Solo mente|Asanga y Vasubandhu|350|AS|Lo que tomamos por mundo externo es transformación de la consciencia, con un depósito de semillas en el fondo.|>abhidharma ~husserl
+dignaga|Autoconsciencia reflexiva|Dignāga|500|AS|Cada cognición se ilumina a sí misma mientras ilumina su objeto, como una lámpara.|>yogacara !nyaya
+gaudapada|Maya y los cuatro estados|Gauḍapāda|600|AS|Vigilia, sueño y sueño profundo pasan; hay un cuarto que los presencia sin nacer nunca.|>upanishads >madhyamaka
+advaita|Advaita vedanta|Śaṅkara|800|AS|Solo la consciencia sin segundo es real; la separación es ignorancia superpuesta, como una serpiente vista en una cuerda.|>upanishads >gaudapada !anatman
+ramanuja|Vishishtadvaita|Rāmānuja|1100|AS|Las almas y el mundo son reales y forman el cuerpo de lo divino: hay unidad, pero con diferencias.|>upanishads !advaita
+shivaismo|Reconocimiento de Cachemira|Abhinavagupta|1000|AS|La consciencia es luz que vibra y se sabe a sí misma; liberarse es reconocer que uno ya era eso.|!advaita !dignaga
+taoismo|El sueño de la mariposa|Zhuangzi|-300|AS|Quizá soy una mariposa que sueña ser hombre: los puntos de vista se transforman y ninguno es el centro.|>wuwei
+wuwei|Acción sin forzar|Laozi|-350|AS|Quien se vacía de propósito actúa con el curso de las cosas, y nada queda sin hacerse.|
+mencio|Brotes del corazón|Mencio|-300|AS|Todos nacemos con brotes de compasión y justicia; el corazón que piensa también siente, y se cultiva.|
+zhuxi|Principio y energía|Zhu Xi|1180|AS|La mente reúne principio y energía vital, y al investigar las cosas aclara lo que ya contiene.|>mencio
+wangyangming|Saber y actuar son uno|Wang Yangming|1510|AS|El corazón ya conoce el bien, y saber sin actuar es no saber todavía.|>mencio !zhuxi ~zen
+huayan|Red de Indra|Fazang|690|AS|Cada cosa refleja a todas las demás, como joyas en una red infinita.|>madhyamaka >yogacara
+zen|Ver la propia naturaleza|Huineng|680|AS|El despertar es súbito: la mente ya es clara y basta con no aferrarse a sus pensamientos.|>madhyamaka >taoismo
+dogen|Práctica y despertar|Dōgen|1240|AS|Estudiar el yo es olvidarlo, y sentarse a meditar ya es el despertar.|>zen
+dzogchen|Rigpa|Tradición dzogchen|800|AS|Antes de cualquier pensamiento hay una presencia clara y vacía; se la reconoce y se descansa en ella.|>yogacara ~shivaismo
+gnosticismo|La chispa olvidada|Corrientes gnósticas|150|MO|Una chispa divina duerme en el mundo material, y despierta al recordar de dónde viene.|>platon
+hermetismo|Mente del Todo|Corpus Hermeticum|200|AF|El cosmos es un ser vivo y pensante que el humano puede reflejar en su intelecto.|>platon >egipto
+ibnarabi|Unidad del ser|Ibn Arabí|1230|MO|Lo real es uno y se contempla en infinitas formas; el corazón que las acoge todas es su espejo.|>plotino ~advaita
+sufismo|Fana|Yunayd y tradición sufí|900|MO|El yo se extingue en la presencia divina y regresa a la vida cotidiana transformado.|~anatman
+cabala|Las sefirot y el alma|Zóhar, Moisés de León|1285|EU|El alma tiene niveles que corresponden a las emanaciones de lo infinito, y las acciones humanas las reparan.|>plotino
+eckhart|El fondo del alma|Maestro Eckhart|1310|EU|En un fondo sin imágenes el alma y Dios son uno; se llega soltando hasta la idea de Dios.|>plotino ~zen
+hesicasmo|Oración del corazón|Gregorio Palamas|1340|EU|La mente desciende al corazón por la quietud y la repetición, y allí puede recibir la luz.|~sufismo
+loyola|Discernimiento|Ignacio de Loyola|1548|EU|Los movimientos interiores de consuelo y desolación se examinan a diario para aprender a elegir.|>agustin
+teresa|Las moradas|Teresa de Ávila|1577|EU|El alma es un castillo de muchas estancias, y entrar en sí misma es recorrerlas hasta el centro.|>agustin
+alquimiadao|Alquimia interior|Tradición neidan|1000|AS|El cuerpo es un laboratorio donde esencia, aliento y espíritu se refinan con respiración y atención.|>wuwei
+aurobindo|Yoga integral|Sri Aurobindo|1940|AS|La consciencia se esconde en la materia y evoluciona: lo humano es una etapa de transición.|>upanishads !advaita ~bergson
+ramana|Quién soy yo|Ramana Maharshi|1902|AS|Siguiendo el pensamiento «yo» hasta su origen, el buscador desaparece y queda lo que siempre estuvo.|>advaita
+krishnamurti|Observador y observado|Jiddu Krishnamurti|1954|AS|Quien observa sus pensamientos está hecho de ellos; verlo sin método ni autoridad es ya una libertad.|~anatman
+viaje|La consciencia como fuente|Ricardo Forcano y Gonzalo Rodríguez-Fraile|2024|EU|La consciencia precede al cerebro y a la materia; crecer es pasar de la intención egoísta a la de servicio.|>espectro >buenaventura !gnw !iit ~kastrup
+`,
+territorio: `
+aluna|Aluna|Pueblo kogui, Sierra Nevada de Santa Marta||AL|Antes de existir en lo material, todo fue pensado en aluna; cuidar el pensamiento es cuidar el mundo.|~yogacara ~platon
+fihizca|Fihizca, aliento|Pueblo muisca, altiplano cundiboyacense||AL|Los vocabularios coloniales registran una misma palabra para ánima y aliento: lo que anima es lo que respira.|~estoicos ~ajayu
+umakiwe|Uma Kiwe|Pueblo nasa, Cauca||AL|La Tierra es madre y sujeto; la persona piensa con el corazón y se equilibra con el territorio.|~pachamama
+misak|El pasado va adelante|Pueblo misak, Cauca||AL|Lo vivido se ve porque ya ocurrió y va delante; el futuro viene de atrás, y el territorio guarda la memoria.|~qhipnayra
+lapu|Lapü, el sueño que ordena|Pueblo wayuu, La Guajira||AL|El sueño habla y pide; soñar es una vía de conocimiento que compromete a la familia y se atiende al despertar.|~freud
+yage|Pensamiento de yagé|Pueblos inga, kamëntsá, cofán y siona||AL|La planta es maestra: con guía y disciplina enseña a ver, a curar y a comportarse.|~entropico
+kawsaksacha|Selva viviente|Pueblo kichwa de Sarayaku||AL|El bosque es un ser vivo y consciente, habitado por seres con los que se conversa.|~animismo
+sumak|Sumak kawsay|Pueblos kichwa y quechua||AL|Vivir en plenitud es estar en relación justa con la comunidad y la naturaleza: el bienestar no cabe en un individuo.|~pachamama ~ubuntu
+pachamama|Pachamama y crianza mutua|Pueblos quechua y aymara||AL|La persona cría la chacra y la chacra la cría: humanos, cerros y agua se sostienen conversando.|
+ajayu|Ajayu|Pueblo aymara||AL|La fuerza que anima puede salir del cuerpo por un susto, y la comunidad ayuda a llamarla de regreso.|~tonalli
+qhipnayra|Qhipnayra|Pueblo aymara; Silvia Rivera Cusicanqui||AL|Se camina mirando el pasado como futuro: la consciencia del tiempo se orienta por lo que está a la vista.|~halbwachs
+tonalli|Tonalli, teyolía e ihíyotl|Pueblos nahuas||AL|La persona reúne varias fuerzas anímicas, en la cabeza, el corazón y el hígado, cada una con su destino.|~egipto ~platon
+chulel|Ch'ulel|Pueblos tsotsil y tseltal||AL|Todo tiene ch'ulel; llegar a ser persona es que ese espíritu vaya llegando con la edad y la palabra.|~tonalli
+tojolabal|Nosotros, tik|Pueblo tojolabal; Carlos Lenkersdorf||AL|La lengua enseña un mundo de sujetos sin objetos: escuchar es la primera forma de saber.|~buber ~ubuntu
+nee|Ñe'ẽ, palabra-alma|Pueblos guaraníes||AL|El alma es palabra: nacer es que una palabra tome asiento en un cuerpo, y enfermar es perderla.|~nadabrahma
+pullu|Püllü y am|Pueblo mapuche||AL|La persona tiene un espíritu ligado a su tierra, y conocerse es conocer el lugar de donde se viene.|~umakiwe
+utupe|Utupë, la imagen interior|Pueblo yanomami; Davi Kopenawa||AL|Los seres guardan una imagen esencial que los chamanes ven y hacen danzar; quien solo sueña consigo no la alcanza.|~animismo
+perspectivismo|Perspectivismo amerindio|Pueblos amazónicos; Eduardo Viveiros de Castro y Tânia Stolze Lima||AL|Muchos seres se ven a sí mismos como personas: comparten espíritu y difieren en el cuerpo desde el que miran.|~nietzsche ~taoismo
+vudu|Gwo bon anj y ti bon anj|Vudú haitiano||AL|Una parte del alma anima y otra guarda la persona; en la posesión, un lwa ocupa por un rato ese lugar.|>vodun
+mitakuye|Todos somos parientes|Pueblos lakota y dakota||NA|La expresión mitákuye oyásʼiŋ nombra un parentesco que incluye animales, piedras y ríos.|~sumak
+hozho|Hózhó|Pueblo diné (navajo)||NA|Vivir y pensar en belleza es mantener el equilibrio; cuando se rompe, la ceremonia lo restablece.|~estoicos
+animismo|Personas no humanas|Pueblo anishinaabe; A. Irving Hallowell||NA|Hay personas que no son humanas, y saber vivir es aprender a relacionarse con ellas.|~buber
+sila|Sila|Pueblos inuit||NA|Una misma palabra reúne clima, mundo exterior e inteligencia: el aire que rodea es también el que hace pensar.|~estoicos
+jukurrpa|El Soñar|Pueblos aborígenes de Australia||OC|Los ancestros dieron forma al país y siguen presentes en él; recorrerlo y cantarlo es recordar quién se es.|~misak
+mauri|Mauri y whakapapa|Pueblo maorí||OC|Todo tiene fuerza vital, y ser alguien es poder recitar los lazos que lo unen a ancestros, montaña y río.|~mitakuye
+ubuntu|Ubuntu|Pueblos bantúes del sur de África||AF|Una persona es persona a través de otras personas.|~mead ~hegel
+ori|Orí|Pueblo yoruba||AF|Cada quien eligió antes de nacer una cabeza interior, guía de su destino, a la que se honra y se consulta.|~platon
+akan|Okra y sunsum|Pueblo akan; Kwame Gyekye||AF|La persona une una chispa de vida que viene de lo divino, un carácter activo y un cuerpo heredado.|~tomas
+dogon|Nyama y palabra|Pueblo dogón||AF|La palabra lleva fuerza vital, y decir es sembrar en quien escucha.|~nee
+vodun|Vodún|Pueblos fon y ewé||AF|El mundo está habitado por fuerzas con nombre y voz, y la persona es cruce de varias de ellas.|~ori
+egipto|Ka, ba y aj|Antiguo Egipto|-2400|AF|La persona es un conjunto: fuerza vital, movilidad, nombre, sombra y corazón, que deben reunirse tras la muerte.|
+nadabrahma|Vāc, la palabra creadora|Himnos védicos|-1200|AS|La palabra habita en los seres y abre el mundo; casi toda ella permanece oculta.|
+chamanismo|Vuelo chamánico|Pueblos de Siberia y Asia interior||AS|Un especialista viaja en trance entre planos del mundo para traer de vuelta lo que la comunidad perdió.|~ajayu
+`,
+sociedad: `
+marx|El ser social determina la consciencia|Karl Marx y Friedrich Engels|1846|EU|No es la consciencia la que determina la vida: son las condiciones de vida las que dan forma a la consciencia.|>hegel
+durkheim|Consciencia colectiva|Émile Durkheim|1893|EU|Las creencias compartidas forman un sistema con vida propia que antecede a cada individuo y lo obliga.|
+dubois|Doble consciencia|W. E. B. Du Bois|1903|NA|Quien vive bajo el racismo se mira también con los ojos de quien lo desprecia: dos almas en un solo cuerpo.|>hegel >james
+lukacs|Consciencia de clase|György Lukács|1923|EU|Una clase puede llegar a saberse sujeto de la historia si rompe la apariencia de cosa que toman las relaciones.|>marx
+buber|Yo y tú|Martin Buber|1923|EU|No hay un yo aislado: está el que trata a otro como cosa y el que se vuelve yo al decir tú.|~hegel
+halbwachs|Memoria colectiva|Maurice Halbwachs|1925|EU|Recordamos dentro de marcos que nos dan los grupos; a solas, la memoria se deshilacha.|>durkheim !bergson
+bajtin|Yo dialógico|Mijaíl Bajtín|1929|EU|La consciencia está hecha de voces ajenas, y ser es estar en conversación.|~buber ~vygotsky
+mead|El yo social|George Herbert Mead|1934|NA|Me vuelvo objeto para mí mismo al tomar la actitud de los demás hacia mí.|>james >dewey
+beauvoir|Llegar a ser mujer|Simone de Beauvoir|1949|EU|La subjetividad se forma en una situación, y a la mujer se le ha asignado ser lo Otro.|>sartre >hegel
+fanon|Piel y máscara|Frantz Fanon|1952|AL|La mirada colonial encierra al colonizado en su piel; liberarse exige transformar a la vez la psique y el mundo.|>sartre >hegel ~dubois
+kusch|Ser y estar|Rodolfo Kusch|1962|AL|Frente al afán de ser alguien, América conserva el mero estar: habitar un suelo antes de definirse.|!heidegger ~pachamama
+construccion|Construcción social de la realidad|Peter Berger y Thomas Luckmann|1966|NA|Hacemos instituciones, olvidamos que las hicimos y ellas nos hacen a nosotros.|>mead >husserl
+foucault|Tecnologías del yo|Michel Foucault|1982|EU|El sujeto no es un origen: es resultado de saberes, poderes y prácticas con que nos trabajamos a nosotros mismos.|>nietzsche !sartre
+freire|Concientización|Paulo Freire|1968|AL|Nadie libera a nadie ni se libera solo: al leer juntos el mundo, las personas descubren que pueden cambiarlo.|>marx >hegel ~buber
+sentipensar|Sentipensar|Orlando Fals Borda|1979|AL|Tomado de la gente ribereña del Caribe colombiano: pensar con el corazón y sentir con la cabeza, investigando con y no sobre.|~freire !descartes
+anzaldua|Consciencia mestiza|Gloria Anzaldúa|1987|NA|Vivir en la frontera enseña a sostener contradicciones y a hacer de esa grieta un lugar nuevo.|>dubois ~tonalli
+butler|Performatividad|Judith Butler|1990|NA|El género no expresa una esencia interior: se hace al repetir normas, y por eso puede repetirse distinto.|>foucault >beauvoir
+ricoeur|Identidad narrativa|Paul Ricoeur|1990|EU|El sí mismo no es una cosa que permanece igual: es una promesa mantenida y una historia que se cuenta.|>husserl !parfit
+donald|Orígenes de la mente moderna|Merlin Donald|1991|NA|La mente humana cambió con el gesto, el relato y la escritura: parte de ella está ahora fuera del cerebro.|~vygotsky ~extendida
+hutchins|Cognición distribuida|Edwin Hutchins|1995|NA|Un barco no lo navega una cabeza: el saber está repartido entre personas, instrumentos y costumbres.|>vygotsky ~bateson
+dunbar|Cerebro social|Robin Dunbar|1998|EU|El cerebro de los primates creció para seguir las relaciones de grupos cada vez más grandes.|~teoriamente
+tomasello|Intencionalidad compartida|Michael Tomasello|1999|EU|Lo que distingue a los humanos es poder atender juntos y querer algo en común.|>vygotsky ~mead
+ingold|Habitar|Tim Ingold|2000|EU|Las personas y los lugares se hacen a la vez, a lo largo de caminos; conocer es aprender a prestar atención.|>gibson >heidegger >bateson
+heyes|Artefactos cognitivos|Cecilia Heyes|2018|EU|Leer mentes o imitar no vendrían de fábrica: serían herramientas que la cultura instala.|!teoriamente >vygotsky
+escobar|Pensar con la tierra|Arturo Escobar|2014|AL|Las luchas territoriales defienden mundos enteros: maneras de ser en las que humano y no humano no se separan.|>sentipensar >enactivismo ~kawsaksacha
+martinbaro|Psicología de la liberación|Ignacio Martín-Baró|1986|AL|El sufrimiento psíquico también está en las relaciones sociales: la psicología debe mirar desde las mayorías que lo viven.|>freire ~fanon
+`};
+
+/* La síntesis: cada proposición se apoya en teorías y conserva la objeción más fuerte */
+window.SINTESIS = [
+ {t:'Sentir es el dato de partida',
+  d:'Antes de cualquier teoría hay alguien a quien algo le ocurre. No hace falta decidir de qué está hecho ese sentir para tomarlo en serio: basta con no empezar negándolo.',
+  a:['nagel','husserl','avicena','agustin','james','zahavi','dignaga','block','upanishads','nishida'],
+  o:['ilusionismo','introspeccion','sellars'], ot:'Podemos equivocarnos sobre lo que sentimos. El dato de partida es corregible, no infalible.'},
+ {t:'Un cuerpo que se cuida le da un para qué',
+  d:'Lo vivo tiene algo que perder. Desde ahí, unas cosas importan más que otras: el hambre, el miedo y el alivio son las primeras noticias del mundo.',
+  a:['damasio','spinoza','aristoteles','autopoiesis','jonas','solms','seth','panksepp','merleau','vidamente','fihizca','mencio'],
+  o:['funcionalismo','newell','simulacion'], ot:'Si lo que cuenta es la organización, una máquina sin metabolismo también podría sentir. No está demostrado que sea imposible.'},
+ {t:'La experiencia se arma: integra, anticipa y elige',
+  d:'De miles de procesos simultáneos resulta una escena. El cerebro compite, predice y reúne; todavía no sabemos cuál de esas operaciones basta. Y lo que vemos pasa siempre por lo que ya creíamos: ampliar ese contexto cambia la escena.',
+  a:['gnw','gwt','iit','rpt','predictivo','energia','helmholtz','kant','nucleo','abhidharma','llinas','interfaz'],
+  o:['chalmers','levine','zeki'], ot:'Explicar cómo se arma la escena no explica todavía por qué se siente.'},
+ {t:'El yo llega por medio de otros',
+  d:'Aprendimos a decir «yo» porque alguien nos dijo «tú». El reconocimiento, la lengua y también el desprecio entran en la consciencia y la forman.',
+  a:['ubuntu','mead','vygotsky','hegel','buber','fanon','dubois','winnicott','beauvoir','tojolabal','bajtin','freire','mentalizacion'],
+  o:['zahavi','henry','avicena'], ot:'Quizá haya un yo mínimo anterior a toda relación. Lo social explicaría a la persona, no al sujeto que siente.'},
+ {t:'También se piensa con el lugar',
+  d:'Una libreta, un río o un camino pueden formar parte de cómo alguien recuerda y decide. Perder el territorio puede ser perder una manera de darse cuenta.',
+  a:['extendida','bateson','ingold','gibson','umakiwe','aluna','kawsaksacha','misak','jukurrpa','sentipensar','escobar','umwelt','kusch'],
+  o:['searlebio','crick'], ot:'Que el lugar participe del pensamiento no prueba que el lugar sienta. Las tradiciones que sí lo afirman dicen algo más fuerte, y no conviene reducirlas a metáfora.'},
+ {t:'Se puede ejercitar',
+  d:'La atención cambia con la práctica, el relato y la conversación. Si la consciencia es en parte algo que se hace, también es algo que se puede hacer de otra manera.',
+  a:['satipatthana','yoga','loyola','teresa','dogen','neurofenomenologia','gendlin','freire','foucault','wangyangming','mindfulness','sorjuana'],
+  o:['libet','nietzsche','kahneman'], ot:'La voluntad consciente llega tarde y manda menos de lo que cree. El margen existe, pero es estrecho.'},
+ {t:'Puede madurar hacia el servicio',
+  d:'La intención se puede ensanchar: de uno mismo a los propios, y de los propios a cualquiera. Esa apertura no llega solo por saber más; se nota en a quién se cuida.',
+  a:['viaje','kegan','loevinger','frankl','levinas','mencio','freire','ubuntu','sumak','loyola','espectro','gebser'],
+  o:['animismo','kusch','foucault'], ot:'Ordenar personas y culturas por niveles puede disfrazar una jerarquía de madurez. Aquí la apertura es un movimiento posible para cualquiera, no una escala de pueblos.'}
+];
+</script><script>/* Un lugar por línea: nombre | latitud | longitud | teorías que se escribieron, enseñaron o practican allí */
+window.LUGARES = `
+Boston y Cambridge (Massachusetts)|42.37|-71.1|hobson funcionalismo levine borradores dennett block cibernetica fodor modularidad minsky perceptronio levin whitehead gurwitsch james maslow peirce kegan
+Nueva York|40.75|-73.97|darwinismo ledoux llinas interprete feinberg metaproblema hot jonas stern narrativo dewey construccion
+Princeton|40.35|-74.66|esquema anomalo kripke nagel wigner wheeler jaynes kahneman
+Berkeley|37.87|-122.26|gwt cuartochino searlebio stapp enactivismo encarnada dreyfus
+San Diego y La Jolla|32.85|-117.25|crick nucleo conexionismo hutchins
+Chicago|41.85|-87.65|moruzzi mcculloch gendlin flow mead
+Madison|43.07|-89.4|iit rogers
+Iowa City|41.66|-91.53|damasio
+Bowling Green (Ohio)|41.38|-83.65|panksepp
+Phoenix|33.45|-112.07|craig
+San Luis (Misuri)|38.63|-90.2|dmn extendida loevinger
+Pasadena|34.14|-118.13|sperry
+San Francisco|37.77|-122.45|libet
+Montreal|45.5|-73.57|penfield
+Ottawa|45.42|-75.7|northoff
+Santa Cruz (California)|36.97|-122.03|chalmers zombis
+Chapel Hill|35.91|-79.05|hop
+Palo Alto y Stanford|37.43|-122.17|representacionalismo bateson
+Tucson|32.23|-110.95|autorrep
+Winnipeg|49.9|-97.14|eliminativismo
+Providence|41.82|-71.4|kim
+Bloomington (Indiana)|39.17|-86.53|bucle
+Mineápolis|44.98|-93.27|sellars
+Los Ángeles|34.02|-118.29|conceptosfen
+Riverside e Irvine|33.8|-117.6|introspeccion interfaz
+Pittsburgh|40.44|-79.95|newell blum
+Boca Ratón|26.37|-80.1|coordinacion
+Toronto|43.66|-79.39|vidamente tulving
+Ithaca|42.45|-76.48|gibson titchener
+Búfalo|42.9|-78.85|gallagher
+London (Ontario)|42.98|-81.25|bucke
+Kingston (Ontario)|44.23|-76.49|donald
+Baltimore|39.3|-76.61|conductismo grof butler
+Davis|38.54|-121.74|tart
+Nueva Orleans|29.95|-90.07|gallup
+Lincoln (Nebraska)|40.81|-96.7|espectro
+Filadelfia|39.95|-75.17|teoriamente
+Worcester (Massachusetts)|42.26|-71.8|mindfulness
+Atlanta|33.75|-84.39|dubois
+Valle del Río Grande|26.3|-98.2|anzaldua
+París|48.85|2.35|gnw neurofenomenologia sensoriomotor sartre merleau levinas noosfera janet lacan tomas condillac bergson beauvoir foucault ricoeur buenaventura
+Londres|51.51|-0.13|entropico zeki russell epifenomenalismo interaccionismo energia bohm winnicott laing mentalizacion cavendish locke holones
+Oxford|51.75|-1.26|visionciega ryle misterianismo parfit indicadores simulacion orchor heyes
+Cambridge (Inglaterra)|52.2|0.12|cambridge emergentismo privado myers
+Ámsterdam|52.37|4.9|rpt
+Brighton|50.83|-0.14|seth
+Estocolmo|59.33|18.06|merker
+Guildford|51.24|-0.57|campo
+Sheffield|53.38|-1.47|ilusionismo
+Reading|51.45|-0.97|panpsi
+Budapest|47.5|19.05|cosmopsi
+Bristol|51.45|-2.59|morgan
+Maguncia|50|8.27|metzinger
+Eindhoven|51.44|5.47|kastrup
+Mánchester|53.47|-2.24|turing ingold
+Edimburgo|55.95|-3.19|predictivo
+Dublín|53.34|-6.26|schrodinger berkeley
+Salisbury|51.07|-1.8|gaia
+Viena|48.21|16.37|brentano freud frankl lukacs
+Gotinga|51.53|9.93|husserl
+Marburgo|50.8|8.77|heidegger
+Friburgo de Brisgovia|48|7.85|stein
+Colonia|50.94|6.96|scheler eckhart
+Montpellier|43.61|3.88|henry
+Hamburgo|53.55|9.99|umwelt
+Hatfield|51.76|-0.24|radical
+Copenhague|55.68|12.57|zahavi kierkegaard
+Heidelberg|49.41|8.71|helmholtz vitalismo
+Leipzig|51.34|12.37|wundt fechner tomasello
+Fráncfort|50.11|8.68|gestalt
+Zúrich|47.37|8.54|jung
+Moscú|55.75|37.62|vygotsky
+Ginebra|46.2|6.14|piaget
+Florencia|43.77|11.25|psicosintesis
+Atenas|37.98|23.73|anaxagoras platon aristoteles epicuro estoicos
+Elea|40.16|15.15|parmenides
+Éfeso|37.94|27.34|heraclito
+Roma|41.9|12.48|plotino
+Córdoba|37.88|-4.78|averroes
+Leiden|52.16|4.49|descartes lamettrie
+La Haya|52.08|4.31|spinoza
+Ragley Hall (Warwickshire)|52.2|-1.9|conway
+Hannover|52.37|9.73|leibniz
+La Flèche|47.7|-0.07|hume
+Königsberg (hoy Kaliningrado)|54.71|20.51|kant
+Jena|50.93|11.59|fichte schelling hegel
+Bergerac|44.85|.48|biran
+Dresde|51.05|13.74|schopenhauer
+Sils Maria|46.43|9.76|nietzsche
+Guadalajara (España)|40.63|-3.17|cabala
+Monte Athos|40.16|24.33|hesicasmo
+Manresa|41.73|1.83|loyola
+Ávila|40.66|-4.7|teresa
+Bruselas|50.85|4.35|marx
+Burdeos|44.84|-.58|durkheim
+Heppenheim|49.64|8.64|buber
+Estrasburgo|48.58|7.75|halbwachs
+San Petersburgo|59.94|30.31|bajtin
+Lyon|45.76|4.84|fanon
+Liverpool|53.41|-2.98|dunbar
+Hipona (hoy Annaba)|36.88|7.75|agustin
+Alejandría|31.2|29.92|gnosticismo hermetismo
+Saqqara|29.87|31.22|egipto
+Ciudad del Cabo|-33.93|18.42|solms
+Tel Aviv|32.08|34.78|aprendizaje
+Hamadán|34.8|48.52|avicena
+Alepo|36.2|37.16|suhrawardi
+Shiraz|29.6|52.53|sadra
+Damasco|33.51|36.3|ibnarabi
+Bagdad|33.31|44.37|sufismo
+Adelaida|-34.93|138.6|identidad
+Sídney|-33.87|151.2|armstrong
+Melbourne|-37.81|144.96|jackson
+Kioto|35.01|135.77|nishida dogen
+Llanura del Ganges|25.6|82.5|charvaka samkhya yoga
+Mithila|26.4|86|upanishads nyaya
+Magadha (Bihar)|25|85.3|jainismo satipatthana dignaga
+Sarnath|25.38|83.02|anatman
+Bodh Gaya|24.7|84.99|pratitya
+Cachemira|34.08|74.8|abhidharma shivaismo
+Nagarjunakonda|16.52|79.24|madhyamaka
+Gandhara (Peshawar)|34.01|71.58|yogacara
+Bengala|24|88.5|gaudapada
+Sringeri|13.42|75.25|advaita
+Srirangam|10.86|78.69|ramanuja
+Pondicherry|11.93|79.83|aurobindo
+Tiruvannamalai|12.23|79.07|ramana
+Chennai|13.08|80.27|krishnamurti
+Punyab|31|74|nadabrahma
+Shangqiu|34.4|115.65|taoismo
+Luoyang|34.62|112.45|wuwei
+Zoucheng|35.4|117|mencio
+Montes Wuyi|27.7|118|zhuxi
+Longchang (Guizhou)|26.85|106.6|wangyangming
+Chang'an (hoy Xi'an)|34.27|108.95|huayan
+Caoxi (Shaoguan)|24.7|113.6|zen
+Tiantai|29.14|121.03|alquimiadao
+Samye (Tíbet)|29.33|91.5|dzogchen
+Santiago de Chile|-33.45|-70.67|autopoiesis freire
+Ciudad de México y valle de México|19.43|-99.13|sorjuana tonalli
+Buenos Aires|-34.6|-58.38|kusch
+Mompox y el Bajo Magdalena|9.24|-74.42|sentipensar
+Cali|3.45|-76.53|escobar
+San Salvador|13.69|-89.22|martinbaro
+Sierra Nevada de Santa Marta|10.87|-73.72|aluna
+Altiplano cundiboyacense|5.3|-73.8|fihizca
+Tierradentro (Cauca)|2.58|-76.03|umakiwe
+Guambía, Silvia (Cauca)|2.61|-76.38|misak
+La Guajira|11.9|-71.9|lapu
+Valle de Sibundoy y Putumayo|1.2|-76.9|yage
+Sarayaku|-1.73|-77.48|kawsaksacha
+Andes de Ecuador|-1.67|-78.65|sumak
+Cuenca del Titicaca|-15.8|-69.9|pachamama
+La Paz|-16.5|-68.15|ajayu qhipnayra
+Altos de Chiapas|16.8|-92.6|chulel
+Las Margaritas (Chiapas)|16.31|-91.98|tojolabal
+Paraguay oriental|-25|-56|nee
+Araucanía|-38.74|-72.6|pullu
+Territorio yanomami|2.5|-63.5|utupe
+Cuenca del Xingú|-10|-52.7|perspectivismo
+Puerto Príncipe|18.55|-72.33|vudu
+Grandes Llanuras (Dakota)|43.5|-102|mitakuye
+Diné Bikéyah (Four Corners)|36.2|-109.5|hozho
+Río Berens (Manitoba)|52.35|-96.9|animismo
+Nunavut|66|-88|sila
+Desierto de Tanami|-22|131.5|jukurrpa
+Aotearoa|-38.5|176|mauri
+Sudáfrica|-28.5|30.3|ubuntu
+Ifé|7.48|4.56|ori
+Kumasi|6.69|-1.62|akan
+Acantilado de Bandiagara|14.35|-3.6|dogon
+Ouidah|6.36|2.09|vodun
+Baikal y Siberia|54|108|chamanismo
+Bernkastel-Kues|49.92|7.07|cusa
+Berna|46.95|7.45|gebser
+España|40.42|-3.7|viaje
+`;
+/* Tierra firme (Natural Earth) como puntos: latitud y longitud por 10, en pares */
+window.TIERRA = [834,-272,824,-396,821,-720,816,-520,813,-844,811,-319,809,-644,804,-443,804,932,802,-768,800,-242,798,-567,795,-892,794,-366,792,159,789,-1016,788,-490,785,-815,784,-290,782,-614,779,-414,775,-213,773,-538,771,-862,770,-337,770,1038,769,-1187,768,-662,765,-461,762,-260,762,1115,760,-585,758,-910,757,-384,757,991,753,-508,751,1392,751,-833,750,-308,750,1067,746,-432,745,943,743,-231,741,-556,739,-355,739,1020,738,-1205,736,-1004,735,-479,734,896,734,1421,733,-804,732,-279,732,1096,729,-928,728,-403,728,973,726,1173,725,-527,724,849,723,-851,722,-326,722,1049,722,-1176,720,725,720,1250,719,-975,718,-450,718,925,717,1450,717,-775,716,-249,716,1126,716,-1099,715,801,714,1326,713,-899,713,-373,712,1002,712,-1223,711,677,710,1202,709,-497,709,878,708,1403,708,-822,707,553,707,-297,707,1078,706,-1147,705,754,705,1279,704,-946,704,-421,703,954,702,1480,702,-745,702,-1595,701,1155,701,-1070,700,-545,700,830,699,1356,698,-344,698,1031,697,1556,697,706,696,-1518,696,1232,696,-993,695,1757,695,-468,695,907,694,-1318,694,1432,693,-267,693,1108,692,-1117,692,258,692,1633,691,783,691,-1442,691,1308,690,-917,690,-391,689,984,689,-1241,689,1509,688,-716,688,659,688,-1566,687,1184,687,334,687,1710,686,-515,686,860,686,-1365,685,1385,685,-840,685,535,684,-315,684,1060,684,-1165,684,210,684,1586,683,736,683,-1489,682,1261,682,-964,682,1786,681,-439,681,936,681,-1289,680,1462,680,-763,680,612,680,-1613,679,1137,679,287,679,1662,678,812,678,-1413,677,1338,677,-887,676,-362,676,1013,676,-1212,676,163,676,1538,675,-687,675,688,675,-1537,674,1214,674,-1011,674,364,674,1739,673,-486,673,889,673,-1336,673,1414,672,564,671,1090,671,-1135,671,240,671,1615,670,765,670,-1460,670,1290,669,-935,669,-1785,669,-409,668,966,668,-1259,668,1491,667,641,667,-1584,667,1166,666,-1059,666,316,666,1691,666,-533,666,842,665,-1383,665,1367,664,517,664,1042,664,-1183,663,192,663,1567,663,-657,662,-1507,662,1243,662,-982,662,393,661,1768,661,-457,661,918,661,-1307,660,1443,660,594,660,-1631,659,1119,659,-1106,659,269,659,1644,658,794,658,-1431,658,1319,657,-905,657,470,657,-1755,656,995,656,-1230,656,145,656,1520,656,-705,655,670,655,-1555,655,-180,655,1195,655,-1029,654,346,654,1721,654,-504,654,871,653,-1354,653,1396,653,546,652,1071,652,-1153,651,1597,651,747,651,-1478,650,1272,650,-953,650,422,650,1797,649,-428,649,947,649,-1277,649,1473,648,-752,648,623,648,-1602,648,-227,648,1148,647,-1077,647,298,647,1673,647,823,646,-1401,646,1349,646,499,645,-1726,645,1024,645,-1201,645,174,644,1549,644,-676,644,700,644,-1525,644,-150,643,1225,643,-1000,643,375,643,1750,642,-475,642,900,642,-1325,642,1425,641,576,641,1101,640,-1124,640,251,640,1626,640,776,639,-1449,639,1301,639,-924,639,452,638,977,638,-1248,638,127,637,1502,637,652,637,-1573,637,-198,636,1177,636,-1048,636,328,636,1703,635,853,635,-1372,635,1378,635,-847,634,528,634,-1697,634,1053,634,-1172,633,1579,633,729,633,-1496,632,1254,632,-971,632,404,632,1779,632,-446,631,929,631,-1296,631,80,631,1455,630,605,630,-1620,630,1130,630,-1095,629,280,629,1655,629,805,629,-1420,628,1331,628,481,627,1006,627,-1219,627,156,627,1531,627,-694,626,681,626,-1544,626,1207,626,-1018,625,357,625,1732,625,-493,625,882,625,-1343,624,1407,624,557,623,1083,623,-1142,623,233,623,1608,622,758,622,-1467,622,1283,622,-942,621,433,621,959,621,-1266,620,109,620,1484,620,-741,620,634,620,-1591,619,1159,619,-1066,619,309,619,1685,618,835,618,-1390,618,1360,617,510,617,1035,617,-1190,616,1561,616,711,616,-1514,615,1236,615,-989,615,386,615,-464,614,911,614,-1314,614,61,614,1437,614,587,613,-1638,613,1112,613,-1113,613,262,612,787,612,-1438,612,1313,611,463,611,988,610,-1237,610,138,610,1513,610,-712,610,663,610,-1562,609,1189,609,-1036,609,339,609,1714,608,864,608,-1361,608,1389,607,539,607,1065,607,-1160,606,740,606,-1485,605,1265,605,-960,605,415,605,-435,604,941,604,-1284,604,91,604,1466,604,-759,604,616,603,-1609,603,1141,603,-1084,603,291,603,1666,602,817,602,-1408,602,1342,601,492,601,1017,601,-1208,600,167,600,1542,600,693,600,-1532,599,1218,599,-1007,599,368,598,893,598,-1332,598,1418,598,569,597,1094,597,-1131,597,1619,596,769,596,1294,595,445,595,970,595,-1255,594,120,594,-730,594,645,594,-1580,593,1170,593,-1054,593,321,593,846,592,-1379,592,1371,592,521,591,1046,591,-1178,590,-653,590,722,590,1247,590,-978,589,397,589,922,589,-1302,589,73,588,-777,588,598,588,1123,587,-1102,587,273,587,798,586,1324,586,474,585,999,585,-1226,585,149,585,-701,585,674,584,-1550,584,1200,584,-1025,584,350,583,875,583,-1350,583,1400,582,551,582,1076,582,-1149,581,1601,581,751,581,1276,580,-949,580,427,580,952,580,-1273,579,-748,579,627,578,1152,578,-1073,578,303,578,828,577,1353,577,503,576,1028,576,-1197,576,-671,575,704,575,1229,575,-996,575,379,574,904,574,-1321,573,580,573,1105,573,-1120,572,255,572,1630,572,780,571,1306,571,-919,571,456,571,981,571,-1244,570,131,570,-719,570,656,570,-1569,569,1182,569,-1043,569,332,569,857,568,1382,568,532,567,1058,567,-1167,567,1583,567,-642,566,733,566,1258,566,-967,566,408,565,934,565,-1291,565,84,565,-766,564,609,564,1134,564,-1091,564,284,563,810,563,-40,563,1335,562,-890,562,485,562,1010,562,-1215,561,-689,561,686,561,1211,560,-1014,560,361,560,886,559,562,559,1087,558,-1138,558,237,558,1612,558,-613,558,762,557,1288,557,-937,557,438,557,963,556,-1262,556,113,556,-737,556,638,555,1164,555,-1061,555,314,554,839,554,-861,554,514,553,1040,553,-1185,553,1565,553,-660,552,715,552,1240,552,-985,552,390,551,916,551,-1309,551,-784,550,591,550,-1634,550,1116,550,-1109,550,266,549,-584,549,792,549,1317,549,-908,548,467,548,992,548,-1233,547,-708,547,668,547,1193,547,-1032,546,343,546,868,545,-831,545,544,545,1069,545,-1156,545,219,544,1594,544,-631,544,744,544,1269,543,-955,543,420,543,945,543,-1280,543,95,542,-755,542,620,542,1145,541,-1079,541,296,541,821,541,-29,540,1346,540,-879,540,496,540,1021,540,-1203,539,172,539,-678,539,697,538,1222,538,-1003,538,372,538,897,538,-1327,537,573,537,1098,536,-1127,536,248,536,-602,536,773,536,-76,535,1299,535,-926,535,449,535,974,534,-1251,534,124,534,-726,534,649,533,1175,533,-1050,533,325,533,850,532,0,532,1375,532,-850,532,525,532,1051,531,-1174,531,201,531,1576,531,-649,531,726,530,1251,530,-974,530,402,530,927,529,77,529,-773,529,602,528,1127,528,-1098,528,278,528,-572,528,803,527,1328,527,-897,527,478,527,1003,526,-1222,526,154,526,-696,526,679,525,1204,525,-1021,525,354,525,879,524,1405,524,-820,524,555,524,1080,523,-1145,523,230,523,-620,523,755,523,-94,522,1281,522,-944,522,431,522,956,521,-1269,521,106,521,-744,521,631,520,1157,520,-1068,520,307,520,832,519,-18,519,1357,519,-868,519,507,519,1033,518,-1192,518,183,518,-667,518,708,517,1233,517,-992,517,383,517,909,516,59,516,584,516,1109,516,-1116,515,259,515,-590,515,785,515,1310,514,-915,514,460,514,985,514,-1240,514,135,513,-714,513,661,513,1186,513,-1039,512,336,512,861,512,11,512,1387,511,-838,511,537,511,1062,511,-1163,511,212,510,-638,510,737,510,1263,510,-962,509,413,509,938,509,88,508,-762,508,613,508,1139,508,-1086,508,289,507,-561,507,814,507,-36,507,1339,507,-886,507,489,506,1015,506,-1210,506,165,506,-685,505,690,505,1215,505,-1010,505,365,504,891,504,41,504,-809,504,566,503,1091,503,-1134,503,241,503,-609,503,767,502,1292,502,-933,502,442,501,967,501,-1258,501,117,501,-733,501,643,500,1168,500,-1057,500,318,500,843,499,1368,499,-857,499,519,499,1044,498,-1181,498,194,498,719,497,1244,497,-980,497,395,497,920,496,70,496,-780,496,595,496,1120,496,-1104,495,271,495,-579,495,796,495,1321,494,-904,494,471,494,996,494,-1228,494,147,493,-703,493,672,493,1197,493,-1028,493,347,492,872,492,23,492,1398,492,-827,491,548,491,1073,491,-1152,491,223,490,748,490,1274,490,-951,490,424,489,949,489,99,489,-751,489,624,488,1150,488,-1075,488,300,488,-550,488,825,487,-25,487,1350,487,-875,487,500,487,1026,486,-1199,486,176,486,-674,486,701,485,1226,485,-999,485,376,485,902,485,52,484,1427,484,-798,484,577,484,1102,484,-1123,483,252,483,778,483,1303,483,-922,482,453,482,978,482,-1247,482,129,481,-721,481,654,481,1179,481,-1046,481,329,480,854,480,5,480,1380,480,-845,480,530,479,1055,479,-1170,479,205,479,730,478,1256,478,-969,478,406,478,931,477,81,477,-769,477,606,476,1132,476,-1093,476,282,476,807,475,1332,475,-893,475,482,475,1008,475,-1217,475,158,474,-692,474,683,474,1208,474,-1017,473,358,473,884,473,34,473,-816,472,559,472,1084,472,-1141,472,234,471,760,471,1285,471,-940,471,435,470,960,470,110,470,-739,470,636,469,1161,469,-1064,469,311,469,-539,469,836,468,-14,468,1361,468,-863,468,1037,468,-1188,467,187,467,-663,467,712,467,1238,466,-987,466,388,466,913,466,63,465,-787,465,588,465,1114,465,-1111,465,264,464,789,464,1314,464,-911,464,464,463,990,463,-1235,463,140,463,-710,463,665,462,1190,462,-1035,462,340,462,866,461,16,461,-834,461,541,461,1066,460,-1159,460,216,460,742,460,1267,459,-958,459,417,459,942,459,92,458,-758,458,618,458,1143,458,-1082,458,293,457,818,457,1343,457,-882,456,1019,456,-1206,456,169,456,-681,456,694,455,1219,455,-1006,455,895,454,45,454,1420,454,-805,454,570,454,1095,454,-1130,453,246,453,771,453,1296,453,-929,452,446,452,971,452,122,452,-728,451,647,451,1172,451,-1053,450,847,450,-2,450,-852,450,523,449,1048,449,-1177,449,198,449,-652,449,723,448,1249,448,-976,448,399,448,924,448,74,447,-776,447,599,447,1125,447,-1100,447,275,446,800,446,1325,446,-900,445,1001,445,-1224,445,-699,445,676,444,1201,444,-1024,444,877,443,27,443,-823,443,552,443,1077,442,-1148,442,227,442,753,442,1278,441,-947,441,428,441,953,441,103,441,-746,440,629,440,1154,440,-1071,439,829,439,-870,438,1030,438,-1195,438,180,438,705,437,1231,437,-994,437,906,437,56,436,1431,436,-794,436,581,436,1107,436,-1118,436,257,435,782,435,-68,435,1307,435,-918,435,457,434,983,434,-1242,434,133,434,-717,434,658,433,1183,433,-1042,433,859,432,9,432,-841,432,534,432,1059,432,-1166,432,209,431,735,431,1260,431,-965,431,410,430,935,430,-764,430,611,429,1136,429,-1089,429,811,428,-39,428,-888,428,1012,428,-1213,427,687,427,1212,427,-1012,426,888,426,1413,426,-812,425,563,425,1089,425,-1136,425,239,425,764,424,-86,424,1289,424,-936,424,439,424,965,423,115,423,-735,423,640,423,1165,423,-1060,422,841,422,-9,422,-859,421,1041,421,-1184,421,191,420,717,420,1242,420,-983,420,917,419,-783,419,593,419,1118,418,-1107,418,268,418,793,418,-57,418,-907,417,469,417,994,417,-1231,417,144,417,-706,416,669,416,1194,416,-1031,416,345,416,870,415,20,415,-830,415,545,415,1070,414,-1155,414,221,414,746,414,1271,414,-954,413,421,413,946,413,-753,412,622,412,1147,412,-1078,412,297,412,822,411,-27,411,-877,411,1023,410,-1202,410,698,410,1224,410,-1001,409,374,409,899,409,-801,408,574,408,1100,408,-1125,408,775,407,-75,407,-925,407,450,407,976,406,651,406,1176,406,-1049,405,326,405,852,405,2,405,-848,404,1052,404,-1173,404,202,404,728,403,1253,403,-972,403,403,403,928,402,-771,402,604,402,1129,402,-1096,402,279,401,804,401,-46,401,-895,401,480,400,1005,400,-1220,400,155,400,680,399,-1019,399,356,399,881,398,1406,398,-819,398,556,398,1082,398,-1143,397,757,397,-943,397,432,396,958,396,633,395,1158,395,-1067,395,308,395,834,395,-16,394,-866,394,1034,394,-1191,393,710,393,-990,393,385,392,910,392,-789,392,586,392,1111,391,-1114,391,786,391,-64,391,-913,390,462,390,987,390,662,389,-1037,389,338,389,863,388,-837,388,1063,388,-1161,387,214,387,739,387,1264,387,-961,387,414,386,939,386,-760,386,615,385,1140,385,-1085,385,290,385,816,385,-34,384,-884,384,1016,384,-1209,383,692,383,-1008,383,367,382,892,382,-808,382,568,382,1093,381,-1132,381,768,381,-82,381,-932,380,444,380,969,380,644,379,1169,379,-1056,379,320,379,845,378,-855,378,1045,378,-1180,377,721,377,-979,377,396,376,921,376,-778,376,597,375,1122,375,-1103,375,272,375,797,375,-52,374,-902,374,473,374,998,374,148,373,673,373,-1026,373,349,373,874,372,1399,372,-826,372,549,372,1075,372,-1150,371,225,371,750,371,1275,371,-950,371,425,370,951,370,101,370,626,369,1151,369,-1074,369,301,369,827,369,-23,368,-873,368,502,368,1027,368,-1198,367,703,367,-997,367,378,366,903,366,53,366,-796,366,579,366,1104,365,-1121,365,779,365,-920,364,455,364,980,364,655,363,1181,363,-1044,363,331,363,856,362,6,362,1381,362,-844,362,531,362,1057,362,-1168,361,732,361,-968,361,407,360,933,360,83,360,-767,360,608,360,1133,359,-1092,359,809,359,-891,358,484,358,1009,358,685,357,-1015,357,885,357,35,356,-814,356,561,356,1086,356,-1139,355,761,355,1286,355,-938,355,437,354,962,354,637,354,1162,353,-1062,353,838,353,-12,353,1363,353,-862,353,513,352,1038,352,-1186,352,714,351,-986,351,389,351,914,351,65,350,-785,350,590,350,1115,350,-1110,349,790,349,-59,349,-909,349,466,349,991,348,667,348,1192,348,-1033,347,867,347,17,347,-833,347,543,346,1068,346,-1157,346,743,345,1268,345,-957,345,419,345,944,345,94,344,619,344,1144,344,-1081,343,820,343,-30,343,-880,343,495,343,1020,342,696,342,-1004,342,371,341,896,341,47,341,-803,341,572,340,1097,340,-1128,340,772,339,-927,339,448,339,973,338,648,338,1174,338,-1051,338,849,337,-1,337,-851,337,524,337,1050,337,-1175,336,725,336,-975,336,400,335,926,335,76,335,601,335,1126,334,-1099,334,802,334,-48,334,1327,334,-898,334,477,333,1002,333,678,332,1203,332,-1022,332,353,332,878,332,28,331,-821,331,554,331,1079,331,-1146,330,754,330,-945,330,430,330,955,329,105,329,630,329,1156,329,-1069,328,831,328,-19,328,-869,328,506,327,1032,327,707,326,-993,326,382,326,908,326,58,326,583,325,1108,325,-1117,325,784,324,-66,324,1309,324,-916,324,459,324,984,324,134,323,660,323,1185,323,-1040,323,860,322,10,322,-839,322,536,322,1061,322,-1164,321,211,321,736,321,-963,321,412,320,937,320,87,320,612,319,1137,319,-1087,319,813,319,-37,319,-887,318,488,318,1013,318,689,317,1214,317,-1011,317,364,317,889,317,40,316,565,316,1090,316,-1135,316,240,315,765,315,-84,315,-934,315,441,315,966,314,116,314,641,314,1167,314,-1058,314,317,313,842,313,-8,313,-858,313,517,312,1043,312,718,312,-982,311,394,311,919,311,69,311,594,310,1119,310,-1106,310,270,310,795,310,-55,309,-905,309,470,309,995,309,146,308,671,308,1196,308,-1029,308,346,308,871,307,22,307,-828,307,547,307,1072,307,-1153,307,222,306,747,306,-952,306,423,305,948,305,98,305,623,305,1149,305,-1076,304,299,304,824,304,-26,304,-876,304,499,303,1025,303,175,303,700,302,-1000,302,375,302,901,302,51,301,576,301,1101,301,-1124,301,251,301,777,300,-73,300,-923,300,452,300,977,300,127,299,653,299,1178,299,-1047,299,328,299,853,298,3,298,529,298,1054,298,204,297,729,297,-970,297,405,296,930,296,80,296,605,296,1131,295,-1094,295,281,295,806,295,-44,295,481,294,1007,294,157,294,682,293,1207,293,-1018,293,357,293,883,293,33,293,-817,292,558,292,1083,292,-1142,292,233,292,759,291,-91,291,434,291,959,291,109,290,635,290,1160,290,-1065,290,310,290,835,289,-15,289,511,289,1036,289,186,288,711,288,-988,288,387,287,912,287,62,287,587,287,1112,287,-1112,286,263,286,788,286,-62,286,463,285,988,285,139,285,664,284,1189,284,-1036,284,339,284,864,284,15,283,540,283,1065,283,215,283,740,282,-109,282,416,282,941,282,91,281,616,281,1142,281,-1083,281,292,281,817,280,-33,280,1018,280,168,279,693,279,-1007,279,368,278,894,278,44,278,-806,278,569,278,1094,278,-1131,278,245,277,770,277,-80,277,445,276,970,276,121,276,646,276,1171,276,-1054,275,321,275,846,275,-3,274,1047,274,197,274,722,274,-127,273,-977,273,398,273,923,273,73,273,598,272,1124,272,-1101,272,274,272,799,272,-51,271,474,271,1000,271,150,270,675,270,1200,270,-1025,270,876,269,26,269,551,269,1076,269,226,268,752,268,-98,268,427,268,952,267,102,267,628,267,1153,267,-1072,267,303,266,828,266,-22,266,1029,265,179,265,704,265,-995,265,380,264,905,264,55,264,580,263,1106,263,-1119,263,256,263,781,263,-69,262,456,262,982,262,132,262,657,261,1182,261,-1043,261,332,261,858,261,8,260,1058,260,208,260,734,259,-116,259,409,259,934,259,84,258,610,258,1135,258,-1090,258,285,258,810,257,-40,257,486,257,1011,257,161,256,686,256,-1014,256,887,255,37,255,562,255,1087,255,238,254,763,254,-87,254,438,253,963,253,114,253,639,253,1164,253,-1061,252,314,252,839,252,-10,252,515,251,1040,251,190,251,715,251,-134,251,-984,250,391,250,916,250,66,249,1117,249,-1108,249,267,249,792,249,-58,248,467,248,993,248,143,247,-1032,247,343,247,869,247,19,246,1069,246,219,246,745,245,-105,245,420,245,945,245,96,244,1146,244,296,244,821,243,-28,243,497,243,1022,243,172,242,697,242,-152,242,-1002,242,898,241,48,241,1099,241,249,240,774,240,-76,240,449,239,975,239,125,239,1175,239,-1050,239,325,238,851,238,1,238,526,237,1051,237,201,237,727,237,-123,237,402,236,927,236,77,235,1128,235,-1097,235,278,235,803,235,-47,234,479,234,1004,234,154,233,1205,233,-1020,233,355,233,880,233,30,232,555,232,1081,232,231,232,756,232,-94,231,431,231,957,231,107,230,1157,230,307,230,833,229,-17,229,508,229,1033,229,183,228,709,228,-141,228,-991,227,59,227,585,227,1110,227,260,226,785,226,-65,226,461,226,986,225,136,225,-1039,225,337,224,862,224,12,224,-838,224,537,224,1062,223,213,223,738,223,-112,223,413,222,938,222,89,221,289,221,814,221,-35,221,490,220,1015,220,165,220,-159,220,-1009,219,366,219,41,219,566,218,1092,218,242,218,767,218,-83,217,442,217,968,217,118,216,318,216,844,216,-6,215,519,215,1044,215,194,215,720,215,-130,214,-980,214,395,214,70,214,-779,213,271,213,796,213,-54,212,472,212,997,212,147,211,-1027,211,348,211,23,210,548,210,224,210,749,209,-101,209,424,209,950,209,100,208,300,208,826,207,-24,207,-874,207,501,207,1026,207,176,206,-148,206,-998,205,52,205,578,205,1103,205,253,204,778,204,-72,204,454,204,979,203,129,203,-1045,203,330,202,855,202,5,202,530,202,1055,201,206,201,731,201,-119,201,-969,201,406,200,932,200,82,200,-768,199,282,199,808,199,-42,199,-892,199,483,198,1008,198,158,198,-1016,198,359,197,34,197,560,196,235,196,760,196,-90,196,436,195,961,195,111,194,312,194,837,194,-13,194,512,193,1037,193,188,193,-137,192,-987,192,64,191,264,191,789,191,-60,190,-910,190,465,190,990,190,140,190,-710,189,-1034,189,341,189,16,188,541,188,217,188,742,188,-108,187,-958,187,417,187,943,187,93,186,293,186,819,186,-31,185,-881,185,494,185,1019,185,169,184,-155,184,-1005,184,370,184,45,183,1096,183,246,183,771,182,-79,182,-928,182,447,182,972,182,122,181,323,180,-2,180,523,180,1049,180,199,179,-126,179,-976,179,75,178,-775,178,275,177,801,177,-49,177,-899,177,476,177,1001,177,151,176,352,175,27,175,553,175,228,174,753,174,-97,174,-946,174,429,174,954,173,104,173,305,172,-20,172,505,172,1030,171,181,171,-144,171,-994,171,381,170,57,170,257,169,783,169,-67,169,-917,169,458,169,983,168,133,168,334,167,9,167,1060,166,210,166,735,166,-115,166,-965,165,86,164,287,164,812,164,-38,164,-888,164,487,163,1012,163,163,163,-162,163,1213,163,363,162,39,161,239,161,764,161,-85,161,-935,161,440,160,115,159,316,159,-9,159,-859,159,516,158,1042,158,192,158,-133,158,392,157,68,156,268,156,794,156,-56,156,-906,156,469,155,994,155,144,154,345,154,20,153,1071,153,221,153,746,153,-104,152,97,151,298,151,-27,151,-877,151,498,150,1024,150,174,150,-151,149,374,149,50,148,250,148,776,148,-74,148,-924,147,451,147,126,146,327,146,2,146,-847,145,1053,145,203,145,-122,144,404,144,79,143,280,143,-45,143,-895,142,480,142,1005,142,156,142,-169,141,356,141,32,140,1082,140,232,140,757,140,-92,139,433,139,108,138,309,138,-16,138,-866,137,1035,137,185,137,-140,136,1235,136,386,136,61,135,262,135,787,135,-63,134,462,134,987,134,138,133,338,133,14,133,-836,132,1064,132,214,132,-110,131,415,131,90,130,291,130,-34,129,1017,129,167,128,-158,128,367,128,43,127,243,127,769,127,-81,126,119,125,320,125,-5,125,-854,124,1046,124,196,124,-129,123,1247,123,397,123,72,122,273,122,798,122,-52,121,999,121,149,120,349,120,25,119,1075,119,225,119,-99,118,426,118,101,117,302,117,-23,116,503,116,178,116,-147,115,1228,115,379,115,54,114,255,114,780,114,-70,113,131,113,-719,112,331,112,7,112,-843,111,1057,111,207,111,-117,110,408,110,83,109,284,109,-41,108,484,108,160,108,-690,107,361,107,36,106,237,106,-613,106,762,106,-88,105,437,105,113,105,-737,104,313,104,-11,103,189,103,-661,103,-135,102,390,102,65,101,266,101,791,101,-59,100,466,100,992,100,142,100,-708,99,342,99,18,99,-832,98,218,98,-631,98,-106,97,419,97,94,97,-755,96,295,96,-30,96,496,95,171,95,-679,94,372,94,47,93,248,93,773,93,-77,92,448,92,124,92,-726,91,324,91,0,90,1050,90,200,90,-650,90,-124,90,1251,89,401,89,76,88,277,88,802,88,-48,88,478,87,153,87,-697,86,354,86,29,86,-821,85,230,85,-620,85,-95,85,430,84,106,84,-744,83,306,83,-18,82,182,82,-668,82,1233,82,383,81,58,80,259,80,-66,80,459,79,135,79,-715,78,335,78,11,77,211,77,-638,77,-113,77,1262,77,412,76,88,76,-762,75,288,75,813,75,-36,75,489,74,164,74,-686,74,365,73,40,72,241,72,-609,72,-84,72,441,71,117,71,-733,71,317,70,-7,69,193,69,-656,69,1244,69,394,68,69,68,270,67,-55,67,471,66,146,66,-704,66,347,65,22,65,223,64,-627,64,-102,64,423,63,99,63,-751,63,299,62,-25,62,175,61,-675,61,376,60,51,60,252,59,-598,59,-73,59,453,58,128,58,-722,58,1178,58,329,57,4,57,205,56,-645,56,405,55,81,55,-769,55,281,55,-569,54,-43,54,482,54,1007,54,157,53,-693,53,358,52,234,52,-616,51,-91,51,434,51,960,51,110,50,-740,50,1160,50,310,50,-539,49,-14,49,186,49,-663,48,387,48,62,47,263,47,-587,46,464,46,139,46,-711,45,340,44,216,44,-634,43,416,43,92,43,-758,42,1142,42,292,42,-557,41,1018,41,168,41,-681,40,369,39,245,39,-605,38,446,38,971,38,121,38,-729,37,1171,37,322,37,-528,36,198,36,-652,35,398,34,274,34,-576,33,150,33,-700,32,351,31,227,31,-623,30,428,30,103,30,-747,29,1153,29,304,29,-546,28,1029,28,180,28,-670,27,380,26,256,26,-594,26,457,25,982,25,132,25,-718,24,333,24,-517,23,209,23,-641,23,409,22,-765,22,1135,21,285,21,-564,20,1011,20,161,20,-688,20,362,18,238,18,-612,18,439,17,114,17,-736,17,1165,17,315,16,-535,16,1041,15,191,15,-659,15,391,14,-783,14,1117,14,267,13,-582,13,993,12,143,12,-706,12,344,12,-506,11,220,10,-630,10,421,9,96,9,-754,9,1146,9,297,9,-553,8,1022,8,173,7,-677,7,1223,7,373,6,1099,6,249,6,-601,5,125,4,-725,4,1176,4,326,4,-524,3,202,3,-648,2,403,1,-772,1,1128,1,279,1,-571,0,1004,0,155,0,-695,-1,355,-2,231,-2,-619,-3,107,-3,-743,-4,1158,-4,308,-4,-542,-5,1034,-5,184,-5,-666,-6,384,-6,-790,-7,1110,-7,260,-7,-589,-8,136,-8,-713,-9,337,-9,-513,-10,213,-10,-637,-11,414,-11,89,-11,-761,-12,1140,-12,290,-12,-560,-12,1340,-13,1016,-13,166,-13,-684,-13,1216,-14,366,-14,-483,-14,-808,-15,242,-15,-607,-16,118,-16,-731,-17,319,-17,-531,-18,1045,-18,195,-18,-655,-18,396,-19,-454,-19,-779,-19,1121,-20,272,-20,-578,-20,1322,-21,148,-21,-702,-21,1198,-21,348,-22,-502,-23,224,-23,-626,-24,100,-24,-750,-24,1151,-24,301,-25,-549,-25,1027,-26,177,-26,-673,-26,378,-26,-472,-27,-797,-27,1103,-27,254,-28,-596,-29,130,-29,-720,-29,330,-29,-520,-30,1381,-30,1056,-30,206,-31,-644,-31,-443,-32,-768,-32,283,-32,-567,-33,1333,-33,159,-34,-691,-34,1209,-34,359,-34,-490,-35,1410,-35,235,-36,-614,-36,-414,-36,111,-37,-738,-37,1162,-37,312,-37,-538,-38,1363,-38,1038,-38,188,-39,-662,-39,389,-39,-461,-40,1439,-40,-786,-40,265,-40,-585,-41,-385,-41,141,-42,-709,-42,341,-42,-509,-43,1392,-43,217,-43,-632,-44,-432,-45,-756,-45,294,-45,-556,-46,170,-46,-680,-47,1220,-47,371,-47,-479,-47,1421,-48,-804,-48,247,-48,-603,-49,-403,-49,123,-49,-727,-50,323,-50,-527,-50,1374,-51,1049,-51,199,-51,-651,-52,-450,-52,1450,-52,-775,-53,276,-53,-574,-54,-373,-54,152,-54,-698,-55,1202,-55,353,-55,-497,-55,1403,-56,229,-56,-621,-57,-421,-57,-745,-58,305,-58,-545,-59,181,-59,-669,-60,382,-60,-468,-60,1432,-60,-793,-61,258,-61,-592,-62,-391,-62,134,-62,-716,-63,334,-63,-515,-63,1385,-64,1060,-64,210,-64,-639,-65,-439,-65,1462,-65,-763,-66,287,-66,-563,-67,-362,-67,163,-67,-687,-68,364,-68,-486,-68,1414,-69,1090,-69,240,-69,-610,-70,-410,-70,-734,-71,316,-71,-534,-72,192,-72,-658,-72,393,-73,-457,-73,1443,-73,-782,-73,1119,-74,269,-74,-581,-74,-380,-75,145,-75,-705,-75,346,-76,-504,-76,1396,-77,222,-77,-628,-77,-428,-78,1473,-78,-752,-78,298,-79,-552,-79,-351,-80,174,-80,-676,-80,375,-81,-475,-81,1425,-82,251,-82,-599,-82,-398,-83,-723,-83,1177,-83,327,-84,-522,-84,1378,-85,204,-85,-646,-85,-446,-86,-770,-86,280,-87,-570,-87,-369,-88,156,-88,-694,-88,1207,-88,357,-88,-493,-89,233,-90,-617,-90,-416,-91,1484,-91,-741,-91,309,-91,-540,-92,185,-93,-664,-93,386,-93,-464,-94,262,-95,-588,-95,-387,-96,138,-96,-712,-96,339,-96,-511,-97,215,-98,-635,-98,-435,-99,-759,-99,291,-99,-559,-100,167,-101,-683,-101,368,-101,-482,-102,244,-102,-606,-103,-405,-104,1495,-104,-730,-104,321,-104,-529,-105,197,-106,-653,-106,397,-106,-453,-107,-777,-107,273,-107,-577,-108,-376,-108,149,-109,-701,-109,350,-109,-500,-110,226,-110,-624,-111,-423,-112,-748,-112,302,-112,-547,-113,178,-114,-671,-114,379,-114,-471,-115,255,-115,-595,-116,-394,-117,-719,-117,332,-117,-518,-118,208,-118,-642,-119,-441,-120,-766,-120,284,-120,-565,-121,1335,-121,160,-122,-689,-122,361,-122,-489,-123,237,-123,-613,-124,-412,-125,-737,-125,314,-125,-536,-126,1364,-126,190,-127,-660,-127,390,-127,-460,-128,266,-128,-584,-129,1317,-129,142,-130,-708,-130,343,-130,-507,-131,219,-131,-631,-132,-430,-133,-755,-133,296,-133,-554,-134,1346,-134,496,-134,172,-135,-678,-135,372,-135,-478,-136,1423,-136,248,-136,-602,-137,1299,-137,-401,-138,-726,-138,325,-138,-525,-139,201,-140,-649,-140,401,-140,-448,-141,277,-141,-572,-142,1328,-142,153,-143,-696,-143,354,-143,-496,-144,230,-145,-620,-145,-419,-146,-744,-146,307,-146,-543,-147,183,-148,-667,-148,383,-148,-466,-149,1434,-149,259,-150,-590,-150,1310,-150,-390,-151,135,-151,-714,-151,336,-151,-514,-152,212,-153,-638,-153,1262,-153,-437,-154,289,-155,-561,-155,1339,-155,489,-156,165,-156,-685,-156,365,-157,-485,-157,1416,-158,241,-158,-609,-158,1292,-158,-408,-159,-733,-159,318,-160,-532,-160,1368,-161,194,-161,-656,-161,1244,-161,395,-162,-455,-162,1445,-163,271,-163,-579,-163,1321,-163,471,-164,147,-164,-703,-164,347,-165,-503,-166,223,-166,-627,-166,1274,-167,-426,-168,300,-168,-550,-168,1350,-169,176,-169,-674,-169,1226,-170,376,-170,-473,-170,1427,-171,252,-171,-597,-171,1303,-171,453,-172,-397,-172,128,-173,329,-173,-521,-173,1380,-174,205,-174,-645,-174,1256,-175,-444,-175,1456,-176,282,-176,-568,-176,1332,-177,482,-177,158,-177,-692,-178,358,-178,-491,-178,1409,-179,234,-179,-615,-180,1285,-180,-415,-181,311,-181,-539,-181,1361,-182,187,-182,-663,-183,1237,-183,-462,-183,1438,-184,264,-184,-586,-185,1314,-185,464,-185,140,-186,340,-186,-510,-187,1391,-187,216,-187,-634,-188,1267,-188,-433,-189,293,-189,-557,-190,1343,-190,169,-191,-681,-191,1219,-191,-480,-192,1420,-192,246,-193,-604,-193,1296,-193,446,-193,-404,-194,322,-195,-528,-195,1373,-196,198,-196,-652,-196,1249,-196,-451,-197,1449,-198,275,-198,-575,-198,1325,-198,475,-199,151,-199,-699,-199,1201,-200,-498,-200,1402,-201,227,-201,-622,-201,1278,-202,-422,-202,1479,-203,304,-203,-546,-203,1355,-204,180,-204,-670,-204,1231,-205,-469,-205,1431,-206,257,-206,-593,-206,1307,-207,457,-208,1183,-208,333,-208,-516,-208,1384,-209,209,-209,-640,-210,1260,-210,-440,-210,1460,-211,286,-211,-564,-212,1336,-212,162,-212,-688,-213,1212,-213,-487,-214,1413,-214,239,-214,-611,-215,1289,-215,439,-215,-411,-216,1490,-216,1165,-216,315,-216,-535,-217,1366,-217,191,-218,-659,-218,1242,-218,-458,-219,1442,-219,268,-220,-582,-220,1318,-220,469,-221,144,-221,1194,-221,345,-222,-505,-222,1395,-223,221,-223,-629,-223,1271,-224,-429,-224,1472,-225,1147,-225,297,-225,-553,-225,1348,-226,173,-226,-677,-227,1224,-227,-476,-227,1424,-228,250,-228,-600,-229,1300,-229,450,-229,1501,-230,1176,-230,326,-230,-523,-231,1377,-231,202,-231,-647,-232,1253,-232,-447,-233,1454,-233,279,-233,-571,-234,1330,-234,155,-235,-695,-235,1206,-235,-494,-236,1406,-237,232,-237,-618,-237,1282,-238,1483,-238,1158,-239,308,-239,-542,-239,1359,-240,184,-240,-666,-240,1235,-241,-465,-241,1435,-242,261,-242,-589,-242,1311,-243,462,-243,1512,-244,1187,-244,338,-244,-512,-244,1388,-245,214,-245,-636,-246,1264,-246,1465,-247,1140,-247,290,-247,-560,-248,1341,-248,166,-249,-684,-249,1217,-249,-483,-250,1417,-250,243,-251,-607,-251,1293,-251,443,-252,1494,-252,1169,-252,320,-253,-530,-253,1370,-254,196,-254,-654,-254,1246,-255,1447,-256,272,-256,-578,-256,1323,-257,1523,-257,-702,-258,1199,-258,-501,-258,1399,-259,225,-259,-625,-260,1275,-260,1476,-261,1151,-261,301,-261,-548,-262,1352,-262,177,-263,-672,-263,1228,-264,1429,-265,254,-265,-596,-265,1305,-266,1505,-266,1181,-267,-519,-267,1381,-268,207,-268,-643,-268,1257,-269,1458,-270,283,-270,-567,-271,1334,-271,159,-271,-691,-272,1210,-272,-490,-273,1410,-273,236,-274,-614,-274,1286,-275,1487,-275,1162,-275,313,-276,-537,-276,1363,-277,189,-277,-661,-277,1239,-278,1440,-279,265,-279,-585,-279,1316,-280,1516,-280,-709,-281,1192,-281,-508,-281,1392,-282,218,-282,-632,-283,1268,-284,1469,-284,294,-284,-555,-285,1345,-286,171,-286,-679,-286,1221,-287,1422,-288,247,-288,-603,-288,1298,-289,1498,-290,1174,-290,-526,-290,1374,-291,200,-291,-650,-292,1250,-293,1451,-293,276,-293,-573,-294,1327,-295,1527,-295,-697,-295,1203,-296,1403,-297,229,-297,-621,-297,1280,-298,1480,-299,1156,-299,306,-299,-544,-299,1356,-300,182,-300,-668,-301,1232,-302,1433,-302,258,-302,-592,-303,1309,-304,1509,-304,1185,-305,-515,-305,1385,-306,211,-306,-639,-306,1261,-307,1462,-308,288,-308,-562,-309,1338,-309,-686,-310,1214,-311,1415,-311,240,-312,-610,-312,1291,-313,1491,-313,1167,-314,-533,-314,1367,-315,193,-315,-657,-316,1243,-316,1444,-317,269,-317,-580,-318,1320,-319,1521,-319,-704,-319,1196,-320,1397,-321,222,-321,-628,-321,1273,-322,1473,-323,-551,-323,1349,-324,-675,-325,1225,-326,1426,-326,251,-327,-598,-328,1502,-328,1178,-329,1378,-330,204,-330,-646,-331,1455,-332,-569,-334,-693,-334,1207,-335,1408,-336,233,-336,-617,-337,1484,-338,1160,-338,-540,-339,1360,-339,186,-340,-664,-341,1437,-342,-587,-343,-711,-344,1189,-344,1390,-345,-635,-347,1466,-348,-558,-349,-682,-350,1419,-351,-605,-353,1496,-355,-653,-356,1448,-357,-576,-359,-700,-360,1401,-361,-623,-362,1477,-365,-671,-366,1430,-367,-594,-368,-718,-371,-642,-372,1459,-375,-689,-376,1412,-377,-612,-381,-660,-381,1766,-382,1441,-383,-583,-384,-707,-387,-630,-391,-678,-391,1748,-395,-725,-397,-648,-401,-696,-407,-667,-408,1759,-411,-714,-415,1464,-418,-685,-418,1741,-422,-732,-424,-655,-428,-703,-429,1723,-435,-673,-439,-721,-440,1705,-446,-692,-450,-739,-451,1687,-457,-710,-462,1668,-464,-680,-468,-728,-475,-699,-480,-746,-483,-669,-487,-717,-495,-687,-495,688,-499,-735,-507,-705,-517,-600,-519,-724,-527,-694,-532,-742,-540,-712,-549,-683];
+</script>
+<script>{
+const $=i=>document.getElementById(i),TAU=Math.PI*2;
+const F={neuro:['Neurociencia','light-dark(#d3a53f,#e8c77a)'],mente:['Filosofía de la mente','light-dark(#6b9bd3,#8fbbe8)'],computo:['Cómputo, física y sistemas','light-dark(#9a8fd6,#b5abea)'],cuerpo:['Fenomenología y cuerpo','light-dark(#e0946f,#eda684)'],psique:['Psicología','light-dark(#d690b1,#e8a8c4)'],clasica:['Filosofía clásica y moderna','light-dark(#8893a8,#c3cad8)'],contemplativa:['Tradiciones contemplativas','light-dark(#5bb0a4,#7fcfc3)'],territorio:['Pueblos y territorios','light-dark(#8fb568,#aed186)'],sociedad:['Sociedad y lenguaje','light-dark(#d67b83,#e8929a)']};
+const osc=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const tono=f=>F[f][1].slice(11,-1).split(',')[+osc()];let Q;
+const tinta=()=>Q=osc()?{f:'#1c2331',t:'#e9ebf2',s:'#a9b1c6',r:'#333d55',e:'#7f8db0',d:'#e8929a',v:'#7fcfc3',h:'2e'}:{f:'#eaf0fa',t:'#2b3550',s:'#626c86',r:'#cfd8ea',e:'#8c9cc4',d:'#c9626c',v:'#3d958a',h:'38'};
+const REG={EU:'Europa',NA:'Norteamérica',AL:'América Latina y el Caribe',AS:'Asia',AF:'África',OC:'Oceanía',MO:'Medio Oriente y mundo islámico'};
+const N=[],T={},E=[];
+for(const f in TEORIAS)for(const l of TEORIAS[f].trim().split('\n')){const[id,n,a,y,r,d,c]=l.split('|');N.push(T[id]={id,n,a,y:y?+y:null,r,d,c,f,v:[]})}
+for(const s of N)for(const k of s.c.split(' ').filter(Boolean)){const t=T[k.slice(1)],e={s,t,k:k[0]};E.push(e);s.v.push({o:t,k:k[0],sale:1});t.v.push({o:s,k:k[0]})}
+const L=LUGARES.trim().split('\n').map((x,i)=>{const[n,la,lo,ids]=x.split('|'),l={i,n,la:+la,lo:+lo};l.t=ids.split(' ').map(k=>{T[k].l=l;return T[k]});return l});
+const fecha=t=>t.y===null?'tradición viva':t.y<0?`c. ${-t.y} a. C.`:t.y<1500?`c. ${t.y}`:''+t.y;
+const chip=t=>`<button class="t" data-id="${t.id}" style="--c:${F[t.f][1]}"><i></i>${t.n}</button>`;
+const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+for(const t of N)t.b=nor([t.n,t.a,t.d,F[t.f][0]].join(' '));
+$('c-n').textContent=N.length;
+
+/* disposición */
+const cv=$('c-map'),g=cv.getContext('2d');let W=0,H=0,alto=null,vista='fam',K=1,X=0,Y=0,sel=null,foco=null,fam=null,ruta=null,anim=0,ticks=[],LW=1600,LH=1000;
+const ANC={clasica:[.5,.5],mente:[.36,.2],neuro:[.13,.3],computo:[.13,.72],cuerpo:[.37,.8],psique:[.64,.18],contemplativa:[.87,.3],territorio:[.87,.74],sociedad:[.63,.82]};
+const ANT={clasica:[.5,.47],mente:[.25,.26],neuro:[.25,.08],computo:[.75,.08],psique:[.76,.27],cuerpo:[.2,.52],sociedad:[.8,.58],contemplativa:[.27,.78],territorio:[.73,.87]};
+const fuerza=()=>{const A=alto?ANT:ANC,cn={};
+ for(const t of N){const i=cn[t.f]=(cn[t.f]||0)+1,r=17*Math.sqrt(i),h=i*2.39996;t.px=A[t.f][0]*LW+r*Math.cos(h);t.py=A[t.f][1]*LH+r*Math.sin(h);t.vx=t.vy=0}
+ for(let q=0;q<240;q++){const al=1-q/240;
+  for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.px-b.px,dy=a.py-b.py,d2=dx*dx+dy*dy+.1;if(d2>22000)continue;const f=(a.f===b.f?620:1050)/d2*al,m=d2<1300?1.9:1;dx*=f*m/9;dy*=f*m/9;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}}
+  for(const{s,t}of E){const w=(s.f===t.f?.012:.0022)*al,dx=t.px-s.px,dy=t.py-s.py;s.vx+=dx*w;s.vy+=dy*w;t.vx-=dx*w;t.vy-=dy*w}
+  for(const t of N){t.vx+=(A[t.f][0]*LW-t.px)*.022*al;t.vy+=(A[t.f][1]*LH-t.py)*.022*al;t.vx*=.6;t.vy*=.6;t.px+=t.vx;t.py+=t.vy}}
+ for(const t of N)t.F=[t.px,t.py]};
+const ES=[[-2400,.02],[-800,.07],[0,.19],[1000,.25],[1600,.33],[1850,.44],[1900,.52],[1950,.65],[1990,.79],[2025,.9]];
+const esc=y=>alto?esc0(y):.17+.83*esc0(y);const esc0=y=>{for(let i=1;i<ES.length;i++)if(y<=ES[i][0]){const[a,p]=ES[i-1],[b,q]=ES[i];return p+(q-p)*(y-a)/(b-a)}return .9};
+const viv=()=>alto?.955:.965;const tiempo=()=>{const L=alto?LH:LW,A=alto?LW:LH,ks=Object.keys(F);
+ ks.forEach((f,r)=>{const c=A*(.07+.93*(r+.5)/9),ps=[],lim=A*.93/18-10;
+  for(const t of N.filter(t=>t.f===f).sort((a,b)=>(a.y??9999)-(b.y??9999))){const u0=(t.y===null?viv():esc(t.y))*L;let best=null;
+   for(let i=0;i<60&&!best;i++){const du=Math.floor(i/9)*11*(i%2?1:-1),o=Math.ceil((i%9)/2)*20*(i%2?1:-1);if(Math.abs(o)>lim)continue;const p=[u0+du,c+o];if(ps.every(q=>(q[0]-p[0])**2+(q[1]-p[1])**2>330))best=p}
+   best=best||[u0,c];ps.push(best);t.T=alto?[best[1],best[0]]:best}});
+ ticks=[[-500,'500 a. C.'],[1000,'1000'],[1600,'1600'],[1850,'1850'],[1900,'1900'],[1950,'1950'],[1990,'1990']].map(([y,l])=>[esc(y)*L,l]).concat([[viv()*L,'Vivas']])};
+const encaja=()=>{const top=64,pb=34,m=14;K=Math.min((W-2*m)/LW,(H-top-pb)/LH);X=(W-LW*K)/2;Y=top+(H-top-pb-LH*K)/2;K0=K};let K0=1;
+const coloca=(suave)=>{const k=vista==='fam'?'F':'T',ini=performance.now();cancelAnimationFrame(anim);
+ for(const t of N)t.de=[t.x??t[k][0],t.y2??t[k][1]];
+ if(!suave||matchMedia('(prefers-reduced-motion:reduce)').matches){for(const t of N)[t.x,t.y2]=t[k];return pinta()}
+ const paso=now=>{const p=Math.min(1,(now-ini)/600),e=1-(1-p)**3;for(const t of N){t.x=t.de[0]+(t[k][0]-t.de[0])*e;t.y2=t.de[1]+(t[k][1]-t.de[1])*e}pinta();if(p<1)anim=requestAnimationFrame(paso)};anim=requestAnimationFrame(paso)};
+const normaliza=()=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const t of N){a=Math.min(a,t.F[0]);c=Math.max(c,t.F[0]);b=Math.min(b,t.F[1]);d=Math.max(d,t.F[1])}for(const t of N)t.F=[30+(t.F[0]-a)/(c-a)*(LW-60),50+(t.F[1]-b)/(d-b)*(LH-80)]};
+
+/* dibujo */
+const activos=()=>{if(ruta)return new Set(ruta.map(r=>r.t));if(foco)return new Set([...foco.a,...foco.o].map(i=>T[i]));if(fam)return new Set(N.filter(t=>t.f===fam));if(sel)return new Set([sel,...sel.v.map(v=>v.o)]);return null};
+const pinta=()=>{if(!W)return;tinta();const d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);if(vista==='fam')for(const f in F){const m=N.filter(t=>t.f===f),x=X+K*m.reduce((s,t)=>s+t.x,0)/m.length,y=Y+K*m.reduce((s,t)=>s+t.y2,0)/m.length,R=K*250,c=tono(f),q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,c+Q.h);q.addColorStop(1,c+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,R,0,TAU);g.fill()}
+ const ac=activos(),sx=t=>X+t.x*K,sy=t=>Y+t.y2*K,cajas=[],z=K/K0;
+ if(vista==='tie'){g.font='500 13px "Figtree",sans-serif';g.lineWidth=1;for(const[p,l]of ticks){g.strokeStyle=Q.r;g.fillStyle=Q.s;g.beginPath();if(alto){const y=Y+p*K;g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.textAlign='left';g.fillText(l,6,y-4)}else{const x=X+p*K;g.moveTo(x,62);g.lineTo(x,H);g.stroke();g.textAlign='center';g.fillText(l,x,Math.max(76,Y+18))}}}
+ const enR=(s,t)=>ruta&&ruta.some((r,i)=>i&&((ruta[i-1].t===s&&r.t===t)||(ruta[i-1].t===t&&r.t===s)));
+ for(const{s,t,k}of E){let on=!ac?0:ruta?enR(s,t):foco||fam?ac.has(s)&&ac.has(t):s===sel||t===sel;
+  g.strokeStyle=on?(k==='!'?Q.d:k==='~'?Q.v:Q.t):Q.e;g.globalAlpha=on?(ruta?1:.8):ac?.09:.26;g.lineWidth=on?(ruta?3.5:1.6):.8;g.setLineDash(on&&k==='~'?[5,4]:[]);
+  const x1=sx(s),y1=sy(s),x2=sx(t),y2=sy(t),b=.12;g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo((x1+x2)/2+(y2-y1)*b,(y1+y2)/2-(x2-x1)*b,x2,y2);g.stroke()}
+ g.setLineDash([]);
+ for(const t of N){const on=!ac||ac.has(t),r=(2.6+Math.sqrt(t.v.length)*1.25)*Math.min(2,Math.max(.75,Math.sqrt(z)*(W<600?.75:1)));t.q=r;g.globalAlpha=on?1:.28;g.fillStyle=tono(t.f);g.beginPath();g.arc(sx(t),sy(t),t===sel&&!foco&&!fam&&!ruta?r+3:r,0,TAU);g.fill();if(t===sel){g.globalAlpha=1;g.strokeStyle=Q.t;g.lineWidth=1.5;g.beginPath();g.arc(sx(t),sy(t),r+6,0,TAU);g.stroke()}}
+ g.globalAlpha=1;
+ const txt=(s,x,y,font,col,al,fuerza)=>{g.font=font;const w=g.measureText(s).width,h=16;x=Math.max(4,Math.min(W-w-4,al==='c'?x-w/2:x));const c=[x-3,y-13,w+6,h+3];if(y<64||y>H-8)return 0;if(!fuerza&&cajas.some(b=>c[0]<b[0]+b[2]&&c[0]+c[2]>b[0]&&c[1]<b[1]+b[3]&&c[1]+c[3]>b[1]))return 0;cajas.push(c);g.textAlign='left';g.lineWidth=4;g.lineJoin='round';g.strokeStyle=Q.f;g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y);return 1};
+ const corta=s=>s.length>30?s.slice(0,28).trim()+'…':s,rot=t=>{const x=sx(t),y=sy(t);if(x<0||x>W)return;const s=corta(t.n),f=(t===sel?'700':'500')+' 13px "Figtree",sans-serif';txt(s,x+t.q+5,y+4,f,Q.t)||txt(s,x,y-t.q-6,f,Q.t,'c')||txt(s,x,y+t.q+15,f,Q.t,'c')};
+ if(ac)[...ac].sort((a,b)=>(b===sel)-(a===sel)||b.v.length-a.v.length).forEach(rot);
+ for(const f in F){const m=N.filter(t=>t.f===f);let x,y;if(vista==='fam'){x=m.reduce((s,t)=>s+sx(t),0)/m.length;y=Math.min(...m.map(sy))-12}else if(alto){continue}else{x=X+8;y=m.reduce((s,t)=>s+sy(t),0)/m.length}
+  txt(F[f][0],x,Math.max(66,y),`${W<600?500:400} ${W<600?15:20}px Jost,Futura,sans-serif`,Q.t,vista==='fam'?'c':'l')}
+ if(!ac||z>1.5)[...N].sort((a,b)=>b.v.length-a.v.length).slice(0,z>1.5?N.length:26).forEach(t=>{if(!ac||z>2.2)rot(t)})};
+const mide=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;const al=W/H<.95;if(al!==alto){alto=al;[LW,LH]=al?[1000,1350]:[Math.round(1000*Math.min(2,W/(H-98))),1000];fuerza();normaliza();tiempo();coloca()}encaja();pinta()};
+new ResizeObserver(mide).observe(cv);if(document.fonts)Promise.all(['400 20px Jost','500 13px Figtree','700 13px Figtree'].map(f=>document.fonts.load(f))).then(()=>pinta(),()=>{});
+new MutationObserver(()=>pinta()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>pinta());
+
+/* gestos */
+const zoom=(f,cx=W/2,cy=H/2)=>{const k=Math.max(K0*.8,Math.min(K0*8,K*f));X=cx-(cx-X)*k/K;Y=cy-(cy-Y)*k/K;K=k;cv.style.touchAction=K>K0*1.05?'none':'pan-y';pinta()};
+const pt=new Map();let mov=0,pin=0;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{pt.set(e.pointerId,pos(e));if(pt.size===1)mov=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.addEventListener('pointermove',e=>{const p=pos(e),a=pt.get(e.pointerId);if(!a){cv.style.cursor=cerca(p,14)?'pointer':'grab';return}
+ if(pt.size===2){pt.set(e.pointerId,p);const[u,v]=[...pt.values()],d=Math.hypot(u[0]-v[0],u[1]-v[1]);if(pin)zoom(d/pin,(u[0]+v[0])/2,(u[1]+v[1])/2);pin=d;mov=99;return}
+ mov+=Math.abs(p[0]-a[0])+Math.abs(p[1]-a[1]);X+=p[0]-a[0];Y+=p[1]-a[1];pt.set(e.pointerId,p);pinta()});
+const cerca=(p,m)=>{let b=null,bd=m*m;for(const t of N){const d=(X+t.x*K-p[0])**2+(Y+t.y2*K-p[1])**2;if(d<bd){bd=d;b=t}}return b};
+cv.addEventListener('pointerup',e=>{const p=pos(e);if(pt.has(e.pointerId)&&pt.size===1&&mov<8){const t=cerca(p,24);t?elige(t.id):(limpia(),pinta())}pt.delete(e.pointerId);pin=0});
+cv.addEventListener('pointercancel',e=>{pt.delete(e.pointerId);pin=0});
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY*.01),...pos(e))},{passive:false});
+cv.addEventListener('dblclick',e=>zoom(1.8,...pos(e)));
+$('c-mas').onclick=()=>zoom(1.5);$('c-menos').onclick=()=>zoom(1/1.5);$('c-fit').onclick=()=>{limpia();encaja();cv.style.touchAction='pan-y';pinta()};
+const pon=v=>{vista=v;$('c-vf').setAttribute('aria-pressed',v==='fam');$('c-vt').setAttribute('aria-pressed',v==='tie');encaja();coloca(1)};
+$('c-vf').onclick=()=>pon('fam');$('c-vt').onclick=()=>pon('tie');
+
+/* selección */
+const aviso=s=>{$('c-aviso').innerHTML=s?`<span>${s}</span><button id="c-quita">Quitar</button>`:''};
+$('c-aviso').onclick=e=>{if(e.target.id==='c-quita'){limpia();pinta()}};
+const marcaF=()=>{for(const b of $('c-fams').children)b.setAttribute('aria-pressed',b.dataset.f===fam)};
+const limpia=()=>{foco=fam=ruta=null;sel=null;aviso('');marcaF()};
+const ficha=t=>{const g3=[['Hereda de',v=>v.k==='>'&&v.sale],['Influye en',v=>v.k==='>'&&!v.sale],['Discute con',v=>v.k==='!'],['Resuena con',v=>v.k==='~']];
+ $('c-ficha').innerHTML=`<div class="fam"><span class="dot" style="--c:${F[t.f][1]}"></span>${F[t.f][0]}</div><h2>${t.n}</h2><p class="aut">${t.a}<br>${fecha(t)}, <button class="enl" data-l="${t.l.i}">${t.l.n}</button></p><p class="tesis">${t.d}</p>`+g3.map(([l,q])=>{const v=t.v.filter(q);return v.length?`<h3>${l}</h3><div class="ts">${v.map(x=>chip(x.o)).join('')}</div>`:''}).join('');$('c-ficha').scrollTop=0};
+const elige=(id,h=1)=>{limpia();sel=T[id];ficha(sel);if(h)try{history.replaceState(null,'','#'+id)}catch{}
+ const x=X+sel.x*K,y=Y+sel.y2*K;if(x<20||x>W-20||y<70||y>H-20){X+=W/2-x;Y+=H/2-y}pinta()};
+const alMapa=()=>$('mapa').scrollIntoView();
+addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;elige(b.dataset.id);if(!b.closest('#c-ficha'))(innerWidth<900?$('c-ficha'):$('mapa')).scrollIntoView()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(Object.hasOwn(T,h))elige(h,0)});
+$('c-fams').innerHTML=Object.keys(F).map(f=>`<button class="t" data-f="${f}" aria-pressed="false" style="--c:${F[f][1]}"><i></i>${F[f][0]}</button>`).join('');
+$('c-fams').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=fam===b.dataset.f?null:b.dataset.f;limpia();fam=f;marcaF();pinta()};
+
+/* búsqueda */
+const halla=q=>{const w=nor(q).split(/\s+/).filter(Boolean);return N.filter(t=>w.every(x=>t.b.includes(x))).sort((a,b)=>nor(b.n+b.a).includes(w[0])-nor(a.n+a.a).includes(w[0])||b.v.length-a.v.length)};
+$('c-q').oninput=e=>{const q=e.target.value.trim(),r=q?halla(q).slice(0,7):[];$('c-res').hidden=!q;$('c-res').innerHTML=r.map(t=>`<button data-id="${t.id}">${t.n}<small>${t.a}</small></button>`).join('')||'<p style="padding:12px;margin:0">Ninguna teoría coincide.</p>'};
+$('c-q').onkeydown=e=>{if(e.key==='Enter')$('c-res').querySelector('button')?.click();if(e.key==='Escape')$('c-res').hidden=true};
+addEventListener('click',e=>{if(!e.target.closest('#c-q'))$('c-res').hidden=true});
+
+/* camino */
+const op=Object.keys(F).map(f=>`<optgroup label="${F[f][0]}">${N.filter(t=>t.f===f).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(t=>`<option value="${t.id}">${t.n}</option>`).join('')}</optgroup>`).join('');
+$('c-de').innerHTML=$('c-a').innerHTML=op;$('c-de').value='descartes';$('c-a').value='kawsaksacha';
+const busca=(a,b)=>{const p=new Map([[a,null]]),q=[a];while(q.length){const t=q.shift();if(t===b){const r=[];for(let x=t;x;x=p.get(x)?.t)r.unshift({t:x,v:p.get(x)?.v});return r}for(const v of t.v)if(!p.has(v.o)){p.set(v.o,{t,v});q.push(v.o)}}return null};
+const verbo=v=>v.k==='~'?'resuena con':v.k==='!'?(v.sale?'discute a':'recibe la crítica de'):v.sale?'hereda de':'influye en';
+let rt;const calc=()=>{rt=busca(T[$('c-de').value],T[$('c-a').value]);$('c-ver').disabled=!rt;$('c-ruta').innerHTML=rt?rt.map(r=>`<li>${r.v?verbo(r.v):''} ${chip(r.t)}</li>`).join(''):'<li>No hay camino entre estas dos: forman parte de grupos que el atlas todavía no conecta.</li>'};
+$('c-de').onchange=$('c-a').onchange=calc;calc();
+$('c-ver').onclick=()=>{limpia();ruta=rt;encaja();aviso(`Camino: ${rt[0].t.n} → ${rt.at(-1).t.n}`);pinta();alMapa()};
+
+/* síntesis */
+$('c-sin').innerHTML=SINTESIS.map((s,i)=>`<article><h3>${s.t}</h3><p>${s.d}</p><div><h4>Se apoya en</h4><div class="ts">${s.a.map(x=>chip(T[x])).join('')}</div></div><div class="ob"><h4>La objeción más fuerte</h4><p>${s.ot}</p><div class="ts">${s.o.map(x=>chip(T[x])).join('')}</div></div><button class="btn" data-s="${i}">Ver en el mapa</button></article>`).join('');
+$('c-sin').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;limpia();foco=SINTESIS[b.dataset.s];encaja();$('c-ficha').innerHTML=`<div class="fam">Proposición</div><h2>${foco.t}</h2><p class="tesis" style="margin-top:12px">${foco.d}</p><h3>Se apoya en</h3><div class="ts">${foco.a.map(x=>chip(T[x])).join('')}</div><h3>La cuestionan</h3><div class="ts">${foco.o.map(x=>chip(T[x])).join('')}</div>`;aviso(foco.t);pinta();alMapa()};
+
+/* catálogo */
+const EP=[['Tradición viva',t=>t.y===null],['Antigüedad, hasta 500',t=>t.y!==null&&t.y<=500],['Edad Media, 501 a 1499',t=>t.y>500&&t.y<1500],['Siglos XVI a XVIII',t=>t.y>=1500&&t.y<=1800],['Siglo XIX',t=>t.y>1800&&t.y<=1900],['1901 a 1950',t=>t.y>1900&&t.y<=1950],['1951 a 2000',t=>t.y>1950&&t.y<=2000],['Siglo XXI',t=>t.y>2000]],nn=q=>` (${N.filter(q).length})`;
+$('c-ce').innerHTML='<option value="">Todas</option>'+EP.map(([n,q],i)=>`<option value="${i}">${n}${nn(q)}</option>`).join('');
+$('c-cf').innerHTML='<option value="">Todas</option>'+Object.keys(F).map(f=>`<option value="${f}">${F[f][0]}${nn(t=>t.f===f)}</option>`).join('');
+$('c-cr').innerHTML='<option value="">Todas</option>'+Object.keys(REG).map(r=>`<option value="${r}">${REG[r]}${nn(t=>t.r===r)}</option>`).join('');
+let cuantas=24;const lista=()=>{const ep=$('c-ce').value,f=$('c-cf').value,r=$('c-cr').value,o=$('c-co').value,q=$('c-cq').value.trim(),R=(q?halla(q):[...N]).filter(t=>(!f||t.f===f)&&(!r||t.r===r)&&(!ep||EP[+ep][1](t)));
+ const Y9=t=>t.y??(o==='nuevo'?-9999:9999);R.sort(o==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):o==='con'?(a,b)=>b.v.length-a.v.length:o==='viejo'?(a,b)=>Y9(a)-Y9(b):(a,b)=>Y9(b)-Y9(a));
+ $('c-cu').textContent=R.length?`${R.length} ${R.length===1?'teoría':'teorías'}`:'Ninguna teoría coincide con estos filtros.';$('c-lista').innerHTML=R.slice(0,cuantas).map(t=>`<button data-id="${t.id}"><b><i class="dot" style="--c:${F[t.f][1]}"></i>${t.n}</b><small>${t.a}, ${fecha(t)}</small><span>${t.d}</span></button>`).join('');$('c-mt').hidden=R.length<=cuantas};
+for(const i of['c-cq','c-cf','c-cr','c-ce','c-co'])$(i).addEventListener('input',()=>{cuantas=24;lista()});
+$('c-mt').onclick=()=>{cuantas+=48;lista()};lista();
+
+/* cuadrantes */
+$('c-cua').innerHTML=[['Lo que alguien vive','Interior, individual',[0,5]],['Lo que se le puede medir','Exterior, individual',[1,2]],['Lo que un grupo comparte','Interior, colectivo',[3,6]],['El mundo que habitan','Exterior, colectivo',[4]]].map(([a,b,c])=>`<div><b>${a}</b><small>${b}</small>${c.map(i=>`<button data-p="${i}">${SINTESIS[i].t}</button>`).join('')}</div>`).join('');
+$('c-cua').onclick=e=>{const b=e.target.closest('[data-p]');if(b)$('c-sin').children[b.dataset.p].scrollIntoView()};
+
+/* globo */
+const gc=$('c-globo'),q=gc.getContext('2d'),RAD=Math.PI/180,uni=(la,lo)=>[Math.cos(la*RAD)*Math.sin(lo*RAD),Math.sin(la*RAD),Math.cos(la*RAD)*Math.cos(lo*RAD)];
+for(const l of L)l.v=uni(l.la,l.lo);for(const t of N)t.u=t.y===null?-1:esc0(t.y)/.9;
+const SU=[];for(let i=0;i<TIERRA.length;i+=2)SU.push(uni(TIERRA[i]/10,TIERRA[i+1]/10));
+let gw=0,gh=0,la0=16,lo0=-62,tu=1,gsel=null,toca=0,gra=0,giro=0;
+const pro=v=>{const a=-lo0*RAD,b=la0*RAD,x=v[0]*Math.cos(a)+v[2]*Math.sin(a),z=-v[0]*Math.sin(a)+v[2]*Math.cos(a);return[x,v[1]*Math.cos(b)-z*Math.sin(b),v[1]*Math.sin(b)+z*Math.cos(b)]};
+const vis=l=>l.t.filter(t=>t.u<=tu),anio=()=>{if(tu>=1)return'Hoy';const p=tu*.9;for(let i=1;i<ES.length;i++)if(p<=ES[i][1]){const[a,x]=ES[i-1],[b,y]=ES[i],v=Math.round(Math.max(-2400,a+(b-a)*(p-x)/(y-x)));return v<0?`${-Math.round(v/10)*10} a. C.`:v<1500?''+Math.max(1,Math.round(v/10)*10):''+v}return'Hoy'};
+const arco=(a,b,R,cx,cy)=>{const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));if(d<.02)return;const h=.03+d*.06;let on=0;q.beginPath();for(let i=0;i<=28;i++){const f=i/28,s=Math.sin(d)||1,m=Math.sin((1-f)*d)/s,n=Math.sin(f*d)/s,e=1+h*Math.sin(f*Math.PI),p=pro([0,1,2].map(k=>(a[k]*m+b[k]*n)*e));const x=cx+p[0]*R,y=cy-p[1]*R;if(p[2]<0&&p[0]**2+p[1]**2<1){on=0;continue}on?q.lineTo(x,y):q.moveTo(x,y);on=1}q.stroke()};
+const globo=()=>{if(!gw)return;tinta();const d=Math.min(2,devicePixelRatio||1),R=Math.min(gw,gh)/2/1.09,cx=gw/2,cy=gh/2,os=osc();q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,gw,gh);
+ const gr=q.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);if(os){gr.addColorStop(0,'#2d3854');gr.addColorStop(1,'#202840')}else{gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d9e4f6')}q.fillStyle=gr;q.beginPath();q.arc(cx,cy,R,0,TAU);q.fill();
+ q.fillStyle=os?'#8492b8':'#93a6cc';for(const v of SU){const p=pro(v);if(p[2]<.03)continue;q.globalAlpha=.2+.5*p[2];const w=R*(.0045+.0035*p[2]);q.beginPath();q.arc(cx+p[0]*R,cy-p[1]*R,w,0,TAU);q.fill()}
+ q.lineWidth=1.4;for(const{s,t}of E){if(s.l===t.l)continue;let al=0;if(gsel){if((s.l===gsel||t.l===gsel)&&s.u<=tu&&t.u<=tu)al=.5}else if(toca){const m=Math.max(s.u,t.u);if(s.u>=0&&t.u>=0&&m<=tu&&tu-m<.035)al=.6*(1-(tu-m)/.035)}if(al){q.globalAlpha=al;q.strokeStyle=tono(s.f);arco(s.l.v,t.l.v,R,cx,cy)}}
+ const vs=[];for(const l of L){const ts=vis(l);l.c=ts.length;if(!l.c)continue;const p=pro(l.v);l.p=null;if(p[2]<.02)continue;const x=cx+p[0]*R,y=cy-p[1]*R,cu={};for(const t of ts)cu[t.f]=(cu[t.f]||0)+1;const f=Object.keys(cu).sort((a,b)=>cu[b]-cu[a])[0],c=tono(f),k=R/300,h=(9+8*Math.sqrt(l.c))*k,u=Math.max(...ts.map(t=>t.u)),nu=toca&&u>=0&&tu-u<.045?1-(tu-u)/.045:0;l.p=[x,y];
+  const e=Math.min(1,p[2]*3),hh=h*(1+nu*.7),z=q.createRadialGradient(x,y,0,x,y,hh);q.globalAlpha=e;z.addColorStop(0,c+(os?'b0':'c0'));z.addColorStop(.35,c+'55');z.addColorStop(1,c+'00');q.fillStyle=z;q.beginPath();q.arc(x,y,hh,0,TAU);q.fill();q.fillStyle=c;q.beginPath();q.arc(x,y,(1.8+.75*Math.sqrt(l.c))*k+.6,0,TAU);q.fill();
+  if(nu){q.globalAlpha=nu*e;q.strokeStyle=c;q.lineWidth=1.5;q.beginPath();q.arc(x,y,h*(.4+1.5*(1-nu)),0,TAU);q.stroke()}
+  if(l===gsel){q.globalAlpha=1;q.strokeStyle=Q.t;q.lineWidth=1.5;q.beginPath();q.arc(x,y,8*k+4,0,TAU);q.stroke()}vs.push(l)}
+ q.globalAlpha=1;const cj=[];q.font='500 13px Figtree,sans-serif';q.lineJoin='round';for(const l of vs.sort((a,b)=>(b===gsel)-(a===gsel)||b.c-a.c)){if(cj.length>(gw<500?6:13))break;const n=l.n.replace(/ \(.*/,''),w=q.measureText(n).width;let x=l.p[0]+9,y=l.p[1]+4;if(x+w>gw-4)x=l.p[0]-w-9;const b=[x-4,y-14,w+8,19];if(cj.some(a=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1]))continue;cj.push(b);q.lineWidth=4;q.strokeStyle=os?'#232c45':'#eef3fb';q.strokeText(n,x,y);q.fillStyle=Q.t;q.fillText(n,x,y)}};
+let ult='';const tabl=()=>{const A=L.map(l=>[l,vis(l).length]).filter(a=>a[1]),n=A.reduce((s,a)=>s+a[1],0);$('c-ga').textContent=anio();$('c-gn').textContent=`${n} teorías en ${A.length} lugares`;const k=n+'|'+(gsel?.i??'');if(k===ult)return;ult=k;
+ if(gsel){$('c-gp').innerHTML=`<h3>${gsel.n}</h3><div class="ts">${vis(gsel).map(chip).join('')||'Todavía sin teorías en este momento.'}</div><button class="enl" id="c-gq">Volver a todos los lugares</button>`;return}
+ const T6=A.sort((a,b)=>b[1]-a[1]).slice(0,6),mx=T6[0]?.[1]||1;$('c-gp').innerHTML=T6.map(([l,c])=>`<button class="fila" data-l="${l.i}"><span>${l.n}<b>${c}</b></span><i style="width:${c/mx*100}%"></i></button>`).join('')};
+const gpon=()=>{globo();tabl()},alto_=()=>{toca=0;cancelAnimationFrame(gra);$('c-gx').textContent='Reproducir'};
+const toca_=()=>{if(toca)return alto_(),gpon();cancelAnimationFrame(giro);const re=matchMedia('(prefers-reduced-motion:reduce)').matches;if(tu>=1)tu=0;gsel=null;toca=1;$('c-gx').textContent='Pausar';let an=performance.now();const paso=w=>{const dt=Math.min(60,w-an);an=w;tu=Math.min(1,tu+dt/30000);if(!re){lo0-=dt*.0115;la0+=(18-la0)*.01}$('c-gt').value=tu*1000;if(tu>=1){alto_();gpon();if(!re)gira(16,-62);return}gpon();gra=requestAnimationFrame(paso)};gra=requestAnimationFrame(paso)};
+const gira=(a,b)=>{cancelAnimationFrame(giro);const a0=la0,b0=lo0;let db=((b-b0)%360+540)%360-180;if(matchMedia('(prefers-reduced-motion:reduce)').matches){la0=a;lo0=b;return globo()}const i=performance.now(),paso=w=>{const f=Math.min(1,Math.max(0,w-i)/900),e=f<.5?2*f*f:1-2*(1-f)**2;la0=a0+(a-a0)*e;lo0=b0+db*e;globo();if(f<1)giro=requestAnimationFrame(paso)};giro=requestAnimationFrame(paso)};
+$('c-gx').onclick=toca_;$('c-gt').oninput=e=>{alto_();tu=e.target.value/1000;gpon()};
+const VI={'América Latina':[-6,-70],'Norteamérica':[40,-95],Europa:[46,8],'África':[6,16],Asia:[26,92],'Oceanía':[-26,145]};
+$('c-gv').innerHTML=Object.keys(VI).map(k=>`<button class="t" data-v="${k}">${k}</button>`).join('');$('c-gv').onclick=e=>{const b=e.target.closest('[data-v]');if(b){alto_();gira(...VI[b.dataset.v])}};
+const lugar=l=>{alto_();gsel=l;if(!vis(l).length){tu=1;$('c-gt').value=1000}tabl();gira(Math.max(-50,Math.min(60,l.la)),l.lo)};
+addEventListener('click',e=>{if(e.target.id==='c-gq'){gsel=null;gpon();return}const b=e.target.closest('[data-l]');if(b){lugar(L[b.dataset.l]);if(!b.closest('#globo'))$('globo').scrollIntoView()}});
+let ga=null,gm=0;const gp=e=>{const r=gc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+gc.addEventListener('pointerdown',e=>{ga=gp(e);gm=0;cancelAnimationFrame(giro);try{gc.setPointerCapture(e.pointerId)}catch{}});
+gc.addEventListener('pointermove',e=>{if(!ga)return;const p=gp(e),k=100/Math.min(gw,gh);gm+=Math.abs(p[0]-ga[0])+Math.abs(p[1]-ga[1]);lo0-=(p[0]-ga[0])*k;la0=Math.max(-75,Math.min(75,la0+(p[1]-ga[1])*k));ga=p;globo()});
+gc.addEventListener('pointercancel',()=>ga=null);
+gc.addEventListener('pointerup',e=>{const p=gp(e);if(ga&&gm<8){let b=null,bd=26**2;for(const l of L)if(l.p&&l.c){const d=(l.p[0]-p[0])**2+(l.p[1]-p[1])**2;if(d<bd){bd=d;b=l}}if(b)lugar(b);else if(gsel){gsel=null;gpon()}}ga=null});
+{const m=N.filter(t=>t.r==='EU'||t.r==='NA').length;$('c-gs').textContent=`En este atlas, ${m} de ${N.length} vienen de Europa y Norteamérica: el brillo también muestra quién ha podido publicar y qué ha recogido esta selección.`}
+const gmide=()=>{const r=gc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;gw=r.width;gh=r.height;gc.width=gw*d;gc.height=gh*d;gpon()};new ResizeObserver(gmide).observe(gc);
+new MutationObserver(globo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',globo);
+
+mide();const h0=location.hash.slice(1);elige(Object.hasOwn(T,h0)?h0:'enactivismo',0);
+}</script>
+</body></html>
