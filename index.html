@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Red de la consciencia</title>
-<meta name="description" content="Mapa interactivo de 300 teorías de la consciencia: neurociencia, filosofía, psicología, tradiciones contemplativas y pueblos originarios.">
-<meta property="og:title" content="Red de la consciencia">
-<meta property="og:description" content="Mapa interactivo de 300 teorías de la consciencia: neurociencia, filosofía, psicología, tradiciones contemplativas y pueblos originarios.">
+<title>Umbral</title>
+<meta name="description" content="Ocho preguntas para encontrar tu punto de partida entre 300 teorías de la consciencia, y un mapa para explorarlas todas.">
+<meta property="og:title" content="Umbral. Trescientas maneras de darse cuenta">
+<meta property="og:description" content="Ocho preguntas para encontrar tu punto de partida entre 300 teorías de la consciencia, y un mapa para explorarlas todas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
@@ -23,7 +23,26 @@ input,select{min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--
 .t:hover{border-color:currentColor}.t i,.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);}
 .ts{display:flex;flex-wrap:wrap;gap:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body><script>if(!location.hash)document.body.className='entra'</script>
+<style>
+body.entra>:not(#entrada):not(script):not(style){display:none}body:not(.entra)>#entrada{display:none}
+#entrada{min-height:100vh;min-height:100svh;background:var(--pale);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 5vw;padding:32px max(6vw,16px)}
+#entrada h1{font-size:clamp(64px,10vw,140px);letter-spacing:-.035em;line-height:.95}#entrada .lema{font:300 clamp(23px,2.5vw,34px)/1.2 Jost,Futura,sans-serif;margin:10px 0 24px}#entrada .in p{max-width:50ch}#entrada .in .lema{max-width:none}
+#c-puerta{width:100%;height:min(82vh,760px)}#entrada .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:26px 0 18px}#entrada .btn{min-height:50px;padding:8px 30px}
+#c-paso h2{font-size:clamp(30px,3.8vw,50px);margin:12px 0 24px;outline:none}.ops{display:grid;gap:10px}.ops button{min-height:56px;padding:12px 20px;border:1px solid transparent;border-radius:16px;background:var(--bg);text-align:left;font-size:17px;line-height:1.3}.ops button:hover{border-color:var(--act)}.ops button[aria-pressed=true]{background:var(--act);color:var(--bg)}
+.pie-p{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}.pie-p button{min-height:44px}
+#entrada.fin{grid-template-columns:minmax(0,1240px);justify-content:center;align-items:start;padding-block:clamp(32px,6vw,72px)}#entrada.fin #c-puerta{display:none}
+.perfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.perfil span{background:var(--bg);border-radius:99px;padding:8px 16px;font-size:15px}
+.tus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tus article{background:var(--bg);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}.tus article.con{background:var(--arena)}.tus .q{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.tus h3{font:400 27px/1.12 Jost,Futura,sans-serif}.tus .n{font-size:15px;color:var(--soft)}.tus .pq{margin-top:auto;padding-top:12px;font-size:15px;color:var(--soft)}
+@media(max-width:1000px){.tus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#entrada{grid-template-columns:minmax(0,1fr);align-content:start;padding-block:16px 28px}#c-puerta{order:-1;height:34vh}#entrada.q #c-puerta{height:20vh}.ops button{min-height:52px;padding:10px 16px;font-size:16px}}
+@media(max-width:620px){.tus{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="entrada"><div class="in" id="c-paso"><h1>Umbral</h1><p class="lema">Trescientas maneras de darse cuenta</p>
+<p>Ocho preguntas para saber por dónde entrar. Al otro lado te esperan cinco autores cercanos a ti y uno que les lleva la contraria.</p>
+<div class="ac"><button class="btn" id="c-emp">Cruzar</button><button class="enl" id="c-sal">Explorar todo sin preguntas</button></div>
+<p class="nota">Tus respuestas no se guardan ni se envían a ninguna parte.</p></div><canvas id="c-puerta" aria-hidden="true"></canvas></main>
+
 
 <style>
 .top{background:var(--pale)}
@@ -44,7 +63,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 @media(max-width:680px){.cab{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top" id="mapa">
- <div class="cab"><div><h1>Red de la consciencia</h1><p><span id="c-n">300</span> maneras de responder qué es darse cuenta, desde los laboratorios hasta la selva, y cómo se hablan entre sí.</p></div>
+ <div class="cab"><div><h1>Umbral</h1><p>Trescientas maneras de darse cuenta, desde los laboratorios hasta la selva, y cómo se hablan entre sí. <button class="enl" id="c-otra">Encuentra tu punto de partida</button></p></div>
   <div class="busca"><label for="c-q">Buscar una teoría o un autor</label><input id="c-q" type="search" autocomplete="off" placeholder="Varela, ubuntu, qualia…"><div id="c-res" hidden></div></div></div>
  <div class="mapa">
   <div class="lienzo"><canvas id="c-map" role="img" aria-label="Mapa de teorías de la consciencia agrupadas por familia. El mismo contenido está en el catálogo, más abajo."></canvas>
@@ -129,7 +148,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 <footer class="band pie"><div class="in">
  <div><h2>Cómo leer las conexiones</h2><p>«Hereda» indica una influencia o un desarrollo; «discute», un desacuerdo; «resuena», un parecido que propone esta red sin afirmar contacto histórico. Las fechas señalan una obra o un momento representativo, y las antiguas son aproximadas.</p></div>
  <div><h2>Sobre los pueblos originarios</h2><p>Una frase no contiene una tradición viva. Estas entradas son aproximaciones externas, muchas mediadas por la antropología, y deberían revisarse con quienes portan ese saber. No llevan fecha porque siguen ocurriendo.</p></div>
- <div><h2>Origen</h2><p>Textos, selección y conexiones redactados con Claude; conviene contrastarlos con las fuentes antes de citarlos.</p></div></div></footer>
+ <div><h2>Origen</h2><p>Textos, selección, conexiones y preguntas redactados con Claude; conviene contrastarlos con las fuentes antes de citarlos.</p></div></div></footer>
 
 <script>/* Una teoría por línea:
    id | nombre | autoría | año (vacío = tradición viva sin fecha única) | región | tesis | conexiones
@@ -683,7 +702,7 @@ const fecha=t=>t.y===null?'tradición viva':t.y<0?`c. ${-t.y} a. C.`:t.y<1500?`c
 const chip=t=>`<button class="t" data-id="${t.id}" style="--c:${F[t.f][1]}"><i></i>${t.n}</button>`;
 const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const t of N)t.b=nor([t.n,t.a,t.d,F[t.f][0]].join(' '));
-$('c-n').textContent=N.length;
+
 
 /* disposición */
 const cv=$('c-map'),g=cv.getContext('2d');let W=0,H=0,alto=null,vista='fam',K=1,X=0,Y=0,sel=null,foco=null,fam=null,ruta=null,anim=0,ticks=[],LW=1600,LH=1000;
@@ -761,7 +780,7 @@ const elige=(id,h=1)=>{limpia();sel=T[id];ficha(sel);if(h)try{history.replaceSta
  const x=X+sel.x*K,y=Y+sel.y2*K;if(x<20||x>W-20||y<70||y>H-20){X+=W/2-x;Y+=H/2-y}pinta()};
 const alMapa=()=>$('mapa').scrollIntoView();
 addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;elige(b.dataset.id);if(!b.closest('#c-ficha'))(innerWidth<900?$('c-ficha'):$('mapa')).scrollIntoView()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(Object.hasOwn(T,h))elige(h,0)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(Object.hasOwn(T,h)){document.body.className='';elige(h,0)}});
 $('c-fams').innerHTML=Object.keys(F).map(f=>`<button class="t" data-f="${f}" aria-pressed="false" style="--c:${F[f][1]}"><i></i>${F[f][0]}</button>`).join('');
 $('c-fams').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=fam===b.dataset.f?null:b.dataset.f;limpia();fam=f;marcaF();pinta()};
 
@@ -835,6 +854,57 @@ gc.addEventListener('pointerup',e=>{const p=gp(e);if(ga&&gm<8){let b=null,bd=26*
 {const m=N.filter(t=>t.r==='EU'||t.r==='NA').length;$('c-gs').textContent=`En esta red, ${m} de ${N.length} vienen de Europa y Norteamérica: el brillo también muestra quién ha podido publicar y qué ha recogido esta selección.`}
 const gmide=()=>{const r=gc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;gw=r.width;gh=r.height;gc.width=gw*d;gc.height=gh*d;gpon()};new ResizeObserver(gmide).observe(gc);
 new MutationObserver(globo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',globo);
+
+/* ---- Afinidad ----
+   1. Cada teoría recibe un perfil en nueve dimensiones: su familia más las palabras de su ficha.
+   2. El perfil se suaviza con el de sus teorías vecinas (hereda y resuena).
+   3. Las respuestas forman un vector igual y se comparan por coseno. */
+const DM={cie:'la evidencia',raz:'los argumentos',con:'la práctica interior',cue:'el cuerpo',com:'lo que hacemos con otros',ter:'el territorio',cos:'la unidad de todo',tec:'la información y las máquinas',yo:'la historia de cada quien'},DK=Object.keys(DM);
+const BF={neuro:{cie:3,cue:.6},mente:{raz:3},computo:{tec:2,cie:1},cuerpo:{cue:2.4,raz:.8},psique:{yo:2.3,cie:.4},clasica:{raz:2.3},contemplativa:{con:2.6,cos:.8},territorio:{ter:2.6,com:.8},sociedad:{com:2.8}};
+const LX={cie:/cerebr|neuron|cortez|experiment|medi[rd]|laboratorio|evoluci|senales|quimic|evidencia/g,raz:/logic|argumento|concepto|razon|idea|necesari|demostr|coheren|preguntar|problema/g,con:/medita|silencio|atencion|despert|libera|practica|contempl|quiet|oracion|respiraci|soltar|vacia|vacuidad/g,cue:/cuerpo|corporal|sentir|siente|afect|emocion|mover|vivo|organismo|dolor|aliento|metabol/g,com:/\botr[oa]s?\b|social|comunidad|colectiv|grupo|cultura|reconoc|lengua|relacion|opres|desprecio|juntos/g,ter:/tierra|territorio|bosque|selva|\brio|naturaleza|lugar|suelo|animal|planta|ambiente|entorno|montana|cerro/g,cos:/universo|cosmos|\buno\b|divin|infinit|todas las cosas|eterno|unidad|\bdios\b|\btodo lo\b|una sola/g,tec:/maquina|informacion|simbolo|calcul|computa|sistema|red\b|modelo|predi|programa|regla/g,yo:/\byo\b|memoria|recuerd|identidad|persona|sueno|inconsciente|nino|bebe|historia que|historias|vida mental/g};
+const V=new Map(),pv=N.map(t=>{const x=nor(t.n+'. '+t.d);return DK.map(k=>(BF[t.f][k]||0)+1.5*Math.min(2,(x.match(LX[k])||[]).length))});
+N.forEach((t,i)=>{t.ix=i;t.lug=i*137%N.length});
+const sv=N.map((t,i)=>{const w=t.v.filter(v=>v.k!=='!').map(v=>pv[v.o.ix]);return pv[i].map((x,d)=>w.length?.75*x+.25*w.reduce((s,y)=>s+y[d],0)/w.length:x)});
+DK.forEach((k,d)=>{const m=sv.reduce((s,x)=>s+x[d],0)/N.length,e=Math.sqrt(sv.reduce((s,x)=>s+(x[d]-m)**2,0)/N.length);for(const x of sv)x[d]=(x[d]-m)/e});
+N.forEach((t,i)=>{const h=Math.hypot(...sv[i]);V.set(t,sv[i].map(x=>x/h))});
+const PR=[
+['¿Qué pregunta te acompaña más?',[['Cómo hace el cerebro para que yo sienta algo',{cie:2,cue:1}],['Quién soy yo, en el fondo',{yo:2,raz:1}],['Por qué nos cuesta tanto vivir juntos',{com:2.4}],['Si todo está conectado',{cos:2,con:1}]]],
+['Para creer en algo, necesitas…',[['Un experimento que se pueda repetir',{cie:2.4}],['Un argumento que aguante objeciones',{raz:2.4}],['Haberlo vivido',{con:1.4,cue:1.4}],['Que una comunidad lo haya sostenido por generaciones',{ter:1.6,com:1.2}]]],
+['Cuando buscas claridad…',[['Me muevo: camino, entreno, bailo',{cue:2.6}],['Me quedo en silencio',{con:2.6}],['Lo converso con alguien',{com:2.4}],['Escribo, leo o hago un esquema',{raz:1.6,yo:1}]]],
+['¿A qué lugar entrarías primero?',[['Un laboratorio encendido de noche',{cie:2.4}],['Una maloca alrededor del fuego',{ter:2.4,com:.6}],['Una biblioteca antigua',{raz:2,cos:.5}],['Un taller con robots a medio armar',{tec:2.6}]]],
+['Lo que llamas «yo» se parece más a…',[['Un cuerpo que siente',{cue:2.4}],['Una historia que se va contando',{yo:2.4,com:.4}],['Un programa que corre',{tec:2.4}],['Una ola en el mar',{cos:2.2,con:.8}]]],
+['¿Una máquina podría darse cuenta?',[['Sí, si está bien organizada',{tec:2.4,raz:.4}],['No, hace falta estar vivo',{cue:2.2,cie:.4}],['Me importa más qué hace con nosotros',{com:2.4}],['Tal vez todo tenga algo de consciencia',{cos:2.4}]]],
+['¿Un río puede ser alguien?',[['Sí, y hay pueblos que lo saben hace mucho',{ter:2.6}],['Es un sistema vivo, pero no alguien',{cie:1.4,tec:1}],['Solo como metáfora',{raz:1.8,yo:.6}],['Depende de cómo nos relacionemos con él',{com:1.4,ter:1.2}]]],
+['¿Qué te gustaría llevarte de aquí?',[['Entender cómo funciona',{cie:1.6,raz:1.2}],['Vivir con más calma',{con:2.6}],['Conocerme mejor',{yo:2.6}],['Razones para cambiar algo afuera',{com:2,ter:.8}]]]];
+const RS=Array(PR.length).fill(null);let np=-1;
+const perfil=()=>{const u=DK.map(()=>0);RS.forEach((a,i)=>{if(a===null)return;const O=PR[i][1];DK.forEach((k,d)=>u[d]+=(O[a][1][k]||0)-O.reduce((s,o)=>s+(o[1][k]||0),0)/O.length)});const h=Math.hypot(...u);return h?u.map(x=>x/h):null};
+const puntaje=u=>N.map(t=>[t,V.get(t).reduce((s,x,d)=>s+x*u[d],0)]);
+const afines=u=>{const P=puntaje(u).sort((a,b)=>b[1]-a[1]),el=[];
+ while(el.length<5){let b=null,bs=-9;for(const[t,p]of P){if(el.some(e=>e===t||e.a===t.a)||el.filter(e=>e.f===t.f).length>1)continue;const w=el.length?Math.max(...el.map(e=>V.get(e).reduce((s,x,d)=>s+x*V.get(t)[d],0))):0,m=p-.28*w;if(m>bs){bs=m;b=t}}el.push(b)}
+ const pm=new Map(P);let c=null;for(const e of el)for(const v of e.v)if(v.k==='!'&&!el.includes(v.o)&&(!c||pm.get(v.o)<pm.get(c.t)))c={t:v.o,e};if(!c||pm.get(c.t)>.35){const x=P.slice(-25).sort((a,b)=>b[0].v.length-a[0].v.length)[0][0];c={t:x,e:null}}return{el,c}};
+const motivo=(t,u)=>{const q=DK.map((k,d)=>[k,u[d]*V.get(t)[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.05).slice(0,2).map(x=>DM[x[0]]);return q.length?(q.length>1?'Te acercan ':'Te acerca ')+q.join(' y '):'Amplía lo que elegiste'};
+/* puerta */
+const pu=$('c-puerta'),h=pu.getContext('2d');let ab=.1,abO=.1,luz=N.map(()=>.5),luO=luz.slice(),raf=0;
+const puerta=()=>{const r=pu.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);if(pu.width!==Math.round(r.width*d)||pu.height!==Math.round(r.height*d)){pu.width=Math.round(r.width*d);pu.height=Math.round(r.height*d)}h.setTransform(d,0,0,d,0,0);h.clearRect(0,0,r.width,r.height);
+ const os=osc(),Hh=r.height-8,Wm=Math.min(r.width*.9,Hh*.68),w=Wm*(.42+.58*ab),cx=r.width/2,y1=Hh,arc=(w,x0)=>{const R=w/2;h.beginPath();h.moveTo(x0-R,y1);h.lineTo(x0-R,8+R);h.arc(x0,8+R,R,Math.PI,0);h.lineTo(x0+R,y1);h.closePath()};
+ for(let i=3;i>0;i--){h.globalAlpha=os?.16:.4;h.fillStyle=os?'#33405e':'#ffffff';const e=w+i*Wm*.1*(1-ab*.6);arc(Math.min(e,r.width),cx);h.fill()}
+ h.globalAlpha=1;const q=h.createLinearGradient(0,0,0,y1);if(os){q.addColorStop(0,'#2b3550');q.addColorStop(1,'#4a3f3a')}else{q.addColorStop(0,'#fdfeff');q.addColorStop(1,'#f8e9d3')}h.fillStyle=q;arc(w,cx);h.fill();h.save();arc(w,cx);h.clip();
+ const cy=8+(y1-8)*.52;for(const t of N){const i=t.lug,L=luz[t.ix],R=Math.sqrt((i+.5)/N.length),a=i*2.39996,x=cx+Math.cos(a)*R*Wm*.56,y=cy+Math.sin(a)*R*(y1)*.5,z=(1.6+5.5*L*L)*Math.max(.55,Wm/480),c=tono(t.f);if(L>.6){const k=h.createRadialGradient(x,y,0,x,y,z*4);k.addColorStop(0,c+'70');k.addColorStop(1,c+'00');h.globalAlpha=(L-.6)*2;h.fillStyle=k;h.beginPath();h.arc(x,y,z*4,0,TAU);h.fill()}h.globalAlpha=.2+.8*L;h.fillStyle=c;h.beginPath();h.arc(x,y,z,0,TAU);h.fill()}h.restore();h.globalAlpha=1};
+const abre=()=>{const n=RS.filter(x=>x!==null).length,u=perfil();abO=.1+.9*n/PR.length;if(u){const P=puntaje(u).sort((a,b)=>b[1]-a[1]);P.forEach(([t],i)=>luO[t.ix]=Math.max(.06,1-Math.pow(i/N.length,.55)))}else luO.fill(.5);cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches){ab=abO;luz=luO.slice();return puerta()}const a0=ab,l0=luz.slice(),i0=performance.now(),f=w=>{const p=Math.min(1,Math.max(0,w-i0)/700),e=1-(1-p)**3;ab=a0+(abO-a0)*e;luz=l0.map((x,i)=>x+(luO[i]-x)*e);puerta();if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+new ResizeObserver(puerta).observe(pu);new MutationObserver(puerta).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',puerta);
+/* pasos */
+const INI=$('c-paso').innerHTML,en=$('entrada');let pend=null;
+const explora=(f)=>{document.body.className='';scrollTo({top:0,behavior:'instant'});if(f){limpia();foco={a:f.el.map(t=>t.id),o:[f.c.t.id]};ficha(f.el[0]);aviso('Tus cinco autores y quien les discute');requestAnimationFrame(()=>requestAnimationFrame(()=>{encaja();pinta()}))}};
+const paso_=()=>{en.className='q';const[t,o]=PR[np];$('c-paso').innerHTML=`<p class="nota">Pregunta ${np+1} de ${PR.length}</p><h2 tabindex="-1">${t}</h2><div class="ops">${o.map((x,i)=>`<button data-o="${i}" aria-pressed="${RS[np]===i}">${x[0]}</button>`).join('')}</div><div class="pie-p"><button class="enl" data-q="atras">Atrás</button><button class="enl" data-q="salta">No sé, pasar</button><button class="enl" data-q="todo">Explorar todo</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
+const final=()=>{const u=perfil();if(!u)return explora();const f=pend=afines(u),top=DK.map((k,d)=>[k,u[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.12).slice(0,3);en.className='fin';
+ const car=(t,q,pq,c)=>`<article class="${c}"><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${q}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pq">${pq}</p></article>`;
+ $('c-paso').innerHTML=`<h2 tabindex="-1">Tu punto de partida</h2><p>Te mueven sobre todo:</p><div class="perfil">${top.map(x=>`<span>${DM[x[0]][0].toUpperCase()+DM[x[0]].slice(1)}</span>`).join('')}</div><div class="tus">${f.el.map(t=>car(t,F[t.f][0],motivo(t,u)+'.','')).join('')}${car(f.c.t,'Para llevarte la contraria',f.c.e?`Está en desacuerdo con ${f.c.e.a}.`:'Mira justo desde el otro lado.','con')}</div><div class="ac"><button class="btn" data-q="ver">Entrar a Umbral</button><button class="enl" data-q="otra">Responder de nuevo</button></div><p class="nota">Es una cercanía calculada entre tus respuestas y las fichas. Sirve para empezar a leer, no para definirte.</p>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
+const inicio=()=>{RS.fill(null);np=-1;en.className='';document.body.className='entra';$('c-paso').innerHTML=INI;abre();scrollTo(0,0)};
+en.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='c-emp'){np=0;return paso_()}if(b.id==='c-sal')return explora();
+ if(b.dataset.o!==undefined){RS[np]=+b.dataset.o;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);abre();const yo=np;setTimeout(()=>{if(np!==yo||en.className!=='q')return;np++;np<PR.length?paso_():final()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:420);return}
+ const q=b.dataset.q;if(q==='todo')explora();if(q==='salta'){RS[np]=null;abre();np++;np<PR.length?paso_():final()}if(q==='atras'){if(np){np--;paso_()}else inicio()}if(q==='otra')inicio();if(q==='ver')explora(pend)});
+$('c-otra').onclick=inicio;abre();
+window.UMBRAL={PR,RS,perfil,afines,motivo};
 
 mide();const h0=location.hash.slice(1);elige(Object.hasOwn(T,h0)?h0:'enactivismo',0);
 }</script>
