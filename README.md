@@ -13,3 +13,7 @@ La página empieza con ocho preguntas de afinidad que sugieren cinco autores cer
 Todo ocurre en el navegador. Las respuestas no se guardan ni se envían.
 
 La página completa está en `index.html`; no necesita instalación ni base de datos.
+
+## Música
+
+Ocho preguntas, ocho grados de la escala. La séptima deja una tensión que la octava resuelve al abrirse la puerta. El resultado trae una pieza clásica según la dimensión que más pesa. Son arreglos breves de obras de dominio público, sintetizados con Web Audio; no hay grabaciones.
