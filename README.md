@@ -1,4 +1,4 @@
-# Atlas de la consciencia
+# Red de la consciencia
 
 Mapa interactivo de 300 teorías de la consciencia, con un globo que muestra dónde y cuándo se pensó cada una.
 

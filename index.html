@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atlas de la consciencia</title>
+<title>Red de la consciencia</title>
 <meta name="description" content="Mapa interactivo de 300 teorías de la consciencia: neurociencia, filosofía, psicología, tradiciones contemplativas y pueblos originarios.">
-<meta property="og:title" content="Atlas de la consciencia">
+<meta property="og:title" content="Red de la consciencia">
 <meta property="og:description" content="Mapa interactivo de 300 teorías de la consciencia: neurociencia, filosofía, psicología, tradiciones contemplativas y pueblos originarios.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
@@ -44,7 +44,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 @media(max-width:680px){.cab{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top" id="mapa">
- <div class="cab"><div><h1>Atlas de la consciencia</h1><p><span id="c-n">300</span> maneras de responder qué es darse cuenta, desde los laboratorios hasta la selva, y cómo se hablan entre sí.</p></div>
+ <div class="cab"><div><h1>Red de la consciencia</h1><p><span id="c-n">300</span> maneras de responder qué es darse cuenta, desde los laboratorios hasta la selva, y cómo se hablan entre sí.</p></div>
   <div class="busca"><label for="c-q">Buscar una teoría o un autor</label><input id="c-q" type="search" autocomplete="off" placeholder="Varela, ubuntu, qualia…"><div id="c-res" hidden></div></div></div>
  <div class="mapa">
   <div class="lienzo"><canvas id="c-map" role="img" aria-label="Mapa de teorías de la consciencia agrupadas por familia. El mismo contenido está en el catálogo, más abajo."></canvas>
@@ -85,7 +85,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 <li><h3>Conocer de tres maneras</h3>Con los sentidos, con la razón y con la contemplación. Cada una vale en su terreno y se equivoca cuando quiere mandar en el de las otras. Las tres se ponen a prueba igual: una práctica, lo que esa práctica deja ver, y el contraste con otros que la hicieron.</li>
 <li><h3>Mirar por dentro y por fuera</h3>Lo que alguien vive y lo que se le puede medir; lo que un grupo cree y cómo se organiza. Ningún lado explica solo a los demás.</li>
 <li><h3>Trascender e incluir</h3>Una explicación más amplia no borra la anterior: la conserva y muestra hasta dónde llegaba.</li></ul></div>
-<div><div class="cua" id="c-cua"></div><p class="nota">Principios adaptados de <em>Viaje desde la ciencia a la consciencia</em> (2024), de Ricardo Forcano y Gonzalo Rodríguez-Fraile, que se apoya en Ken Wilber y Arthur Koestler. La correspondencia con las siete proposiciones es de este atlas.</p></div></div>
+<div><div class="cua" id="c-cua"></div><p class="nota">Principios adaptados de <em>Viaje desde la ciencia a la consciencia</em> (2024), de Ricardo Forcano y Gonzalo Rodríguez-Fraile, que se apoya en Ken Wilber y Arthur Koestler. La correspondencia con las siete proposiciones es de esta red.</p></div></div>
 </div></section>
 
 <style>
@@ -127,7 +127,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 
 <style>.pie{background:var(--arena)}.pie .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px}.pie h2{font-size:23px;font-weight:400;margin-bottom:10px;letter-spacing:0}.pie p{font-size:15px;color:var(--soft)}@media(max-width:800px){.pie .in{grid-template-columns:minmax(0,1fr)}}</style>
 <footer class="band pie"><div class="in">
- <div><h2>Cómo leer las conexiones</h2><p>«Hereda» indica una influencia o un desarrollo; «discute», un desacuerdo; «resuena», un parecido que propone este atlas sin afirmar contacto histórico. Las fechas señalan una obra o un momento representativo, y las antiguas son aproximadas.</p></div>
+ <div><h2>Cómo leer las conexiones</h2><p>«Hereda» indica una influencia o un desarrollo; «discute», un desacuerdo; «resuena», un parecido que propone esta red sin afirmar contacto histórico. Las fechas señalan una obra o un momento representativo, y las antiguas son aproximadas.</p></div>
  <div><h2>Sobre los pueblos originarios</h2><p>Una frase no contiene una tradición viva. Estas entradas son aproximaciones externas, muchas mediadas por la antropología, y deberían revisarse con quienes portan ese saber. No llevan fecha porque siguen ocurriendo.</p></div>
  <div><h2>Origen</h2><p>Textos, selección y conexiones redactados con Claude; conviene contrastarlos con las fuentes antes de citarlos.</p></div></div></footer>
 
@@ -776,7 +776,7 @@ const op=Object.keys(F).map(f=>`<optgroup label="${F[f][0]}">${N.filter(t=>t.f==
 $('c-de').innerHTML=$('c-a').innerHTML=op;$('c-de').value='descartes';$('c-a').value='kawsaksacha';
 const busca=(a,b)=>{const p=new Map([[a,null]]),q=[a];while(q.length){const t=q.shift();if(t===b){const r=[];for(let x=t;x;x=p.get(x)?.t)r.unshift({t:x,v:p.get(x)?.v});return r}for(const v of t.v)if(!p.has(v.o)){p.set(v.o,{t,v});q.push(v.o)}}return null};
 const verbo=v=>v.k==='~'?'resuena con':v.k==='!'?(v.sale?'discute a':'recibe la crítica de'):v.sale?'hereda de':'influye en';
-let rt;const calc=()=>{rt=busca(T[$('c-de').value],T[$('c-a').value]);$('c-ver').disabled=!rt;$('c-ruta').innerHTML=rt?rt.map(r=>`<li>${r.v?verbo(r.v):''} ${chip(r.t)}</li>`).join(''):'<li>No hay camino entre estas dos: forman parte de grupos que el atlas todavía no conecta.</li>'};
+let rt;const calc=()=>{rt=busca(T[$('c-de').value],T[$('c-a').value]);$('c-ver').disabled=!rt;$('c-ruta').innerHTML=rt?rt.map(r=>`<li>${r.v?verbo(r.v):''} ${chip(r.t)}</li>`).join(''):'<li>No hay camino entre estas dos: forman parte de grupos que la red todavía no conecta.</li>'};
 $('c-de').onchange=$('c-a').onchange=calc;calc();
 $('c-ver').onclick=()=>{limpia();ruta=rt;encaja();aviso(`Camino: ${rt[0].t.n} → ${rt.at(-1).t.n}`);pinta();alMapa()};
 
@@ -832,7 +832,7 @@ gc.addEventListener('pointerdown',e=>{ga=gp(e);gm=0;cancelAnimationFrame(giro);t
 gc.addEventListener('pointermove',e=>{if(!ga)return;const p=gp(e),k=100/Math.min(gw,gh);gm+=Math.abs(p[0]-ga[0])+Math.abs(p[1]-ga[1]);lo0-=(p[0]-ga[0])*k;la0=Math.max(-75,Math.min(75,la0+(p[1]-ga[1])*k));ga=p;globo()});
 gc.addEventListener('pointercancel',()=>ga=null);
 gc.addEventListener('pointerup',e=>{const p=gp(e);if(ga&&gm<8){let b=null,bd=26**2;for(const l of L)if(l.p&&l.c){const d=(l.p[0]-p[0])**2+(l.p[1]-p[1])**2;if(d<bd){bd=d;b=l}}if(b)lugar(b);else if(gsel){gsel=null;gpon()}}ga=null});
-{const m=N.filter(t=>t.r==='EU'||t.r==='NA').length;$('c-gs').textContent=`En este atlas, ${m} de ${N.length} vienen de Europa y Norteamérica: el brillo también muestra quién ha podido publicar y qué ha recogido esta selección.`}
+{const m=N.filter(t=>t.r==='EU'||t.r==='NA').length;$('c-gs').textContent=`En esta red, ${m} de ${N.length} vienen de Europa y Norteamérica: el brillo también muestra quién ha podido publicar y qué ha recogido esta selección.`}
 const gmide=()=>{const r=gc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;gw=r.width;gh=r.height;gc.width=gw*d;gc.height=gh*d;gpon()};new ResizeObserver(gmide).observe(gc);
 new MutationObserver(globo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',globo);
 
