@@ -4,7 +4,7 @@ Un espacio de conocimiento para quienes quieren conocerse un poco más.
 
 1. **La historia.** Un mapa de más de trescientas miradas sobre la consciencia se enciende por épocas mientras cuenta de dónde vienen. Se puede pausar y tocar cada luz.
 2. **El test.** Doce preguntas proponen seis lecturas: cinco autores que aportan desde argumentos cercanos y uno que amplía la mirada.
-3. **El camino.** Con una lectura como guía se avanzan ocho pasos: llegar, leer, decirlo, contemplar, contrastar, vivirlo, volver y compartir. Cada paso tiene espacio para notas.
+3. **El camino.** Con una lectura como guía se avanzan ocho pasos: llegar, leer, decirlo, contemplar, suspender, vivirlo, volver y compartir. Cada paso tiene espacio para notas.
 4. **Para seguir.** Biblioteca, siete ideas para discutir, globo y una guía para leer solo o con otros.
 
 ## Cómo funciona la afinidad
