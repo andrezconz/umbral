@@ -1,8 +1,11 @@
 # Umbral
 
-Un camino que no se detiene.
+Un espacio de conocimiento para quienes quieren conocerse un poco más.
 
-La página empieza con ocho preguntas de afinidad que proponen seis lecturas: cinco autores que aportan desde argumentos cercanos y uno que amplía la mirada. Después se explora todo: el mapa de conexiones, el globo, las proposiciones y el catálogo.
+1. **La historia.** Un mapa de más de trescientas miradas sobre la consciencia se enciende por épocas mientras cuenta de dónde vienen. Se puede pausar y tocar cada luz.
+2. **El test.** Doce preguntas proponen seis lecturas: cinco autores que aportan desde argumentos cercanos y uno que amplía la mirada.
+3. **El camino.** Con una lectura como guía se avanzan ocho pasos: llegar, leer, decirlo, contemplar, contrastar, vivirlo, volver y compartir. Cada paso tiene espacio para notas.
+4. **Para seguir.** Biblioteca, siete ideas para discutir, globo y una guía para leer solo o con otros.
 
 ## Cómo funciona la afinidad
 
@@ -10,10 +13,14 @@ La página empieza con ocho preguntas de afinidad que proponen seis lecturas: ci
 2. El perfil se suaviza con el de las teorías vecinas en la red.
 3. Las respuestas forman un vector igual y se comparan por similitud de coseno, cuidando que haya variedad.
 
-Todo ocurre en el navegador. Las respuestas no se guardan ni se envían.
+No es un test psicológico.
 
-La página completa está en `index.html`; no necesita instalación ni base de datos.
+## Privacidad
+
+Las lecturas sugeridas y las notas se guardan solo en el navegador de cada persona (`localStorage`) y se pueden borrar desde «Mi camino». La página no envía respuestas ni notas a ningún servidor.
 
 ## Música
 
-Ocho preguntas, ocho grados de la escala. La séptima deja una tensión que la octava resuelve al abrirse la puerta. El resultado trae una pieza clásica según la dimensión que más pesa. Son arreglos breves de obras de dominio público, sintetizados con Web Audio; no hay grabaciones.
+Doce preguntas, doce notas, de fa a do. La séptima deja una tensión que la octava resuelve al abrirse la puerta. El resultado trae una pieza clásica según la dimensión que más pesa. Son arreglos breves de obras de dominio público, sintetizados con Web Audio; no hay grabaciones.
+
+La página completa está en `index.html`; no necesita instalación ni base de datos.

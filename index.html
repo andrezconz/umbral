@@ -2,9 +2,9 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Umbral</title>
-<meta name="description" content="Umbral: un camino que no se detiene. Ocho preguntas, ocho notas y un mapa de más de trescientas miradas sobre la consciencia.">
+<meta name="description" content="Umbral: un espacio de conocimiento para quienes quieren conocerse un poco más. Doce preguntas, seis lecturas y un camino de ocho pasos.">
 <meta property="og:title" content="Umbral">
-<meta property="og:description" content="Ocho preguntas, seis lecturas y un mapa con el conocimiento de quienes ya se hicieron las preguntas grandes.">
+<meta property="og:description" content="Doce preguntas, seis lecturas y un camino para leer, contemplar y conocerte un poco más.">
 <meta property="og:url" content="https://andrezconz.github.io/umbral/">
 <meta property="og:image" content="https://andrezconz.github.io/umbral/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,16 +30,18 @@ input,select{min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><script>if(!location.hash)document.body.className='entra'</script>
 <style>
-body.entra>:not(#entrada):not(script):not(style):not(dialog){display:none}body:not(.entra)>#entrada{display:none}
+body.entra>:not(#entrada):not(script):not(style):not(dialog){display:none}[hidden]{display:none!important}body:not(.entra)>#entrada{display:none}
 #entrada{position:relative;isolation:isolate;overflow:clip;color-scheme:dark;color:var(--ink);background:#0b1127;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 5vw;padding:32px max(6vw,16px)}
 #entrada h1{font-size:clamp(64px,10vw,140px);letter-spacing:-.035em;line-height:.95}#entrada .lema{font:300 clamp(23px,2.5vw,34px)/1.2 Jost,Futura,sans-serif;margin:10px 0 24px}#entrada .in p{max-width:50ch}#entrada .in .lema{max-width:none}
 #c-puerta{width:100%;height:min(82vh,760px)}#entrada .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:26px 0 18px}#entrada .btn{min-height:50px;padding:8px 30px}
 #c-paso h2{font-size:clamp(30px,3.8vw,50px);margin:12px 0 24px;outline:none}.ops{display:grid;gap:10px}.ops button{min-height:54px;padding:11px 20px;border:1px solid #ffffff26;border-radius:16px;background:#141c3acc;text-align:left;font-size:17px;line-height:1.3}.ops button:hover{border-color:var(--act)}.ops button[aria-pressed=true]{background:#ffdf9a;color:#1b2140}
 #entrada:not(.fin) .btn{background:#ffdf9a;color:#1b2140}#entrada:not(.fin) .ops button:hover{border-color:#ffdf9a}#entrada:not(.fin) .nota{color:#b9c3e3}
 #c-noche{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#entrada.fin #c-noche{display:none}
-#c-voz{position:absolute;left:0;right:0;bottom:15%;margin:0;padding:0 24px;text-align:center;font:300 clamp(26px,3.6vw,50px)/1.2 Jost,Futura,sans-serif;color:#eef2ff;text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}#c-voz.on{opacity:1}
-#c-salta{position:absolute;right:max(3vw,16px);bottom:24px;min-height:44px;padding:8px 20px;border:1px solid #ffffff40;border-radius:99px;background:none;color:#eef2ff;display:none}
-#entrada.pre #c-salta{display:block}#entrada.pre #c-paso{visibility:hidden}#c-paso{transition:opacity .9s}#entrada.pre #c-paso,#entrada.cruza #c-paso{opacity:0}
+#c-voz{position:absolute;left:0;right:0;bottom:112px;margin:auto;max-width:1000px;text-shadow:0 0 18px #0b1127,0 0 6px #0b1127;padding:0 24px;text-align:center;font:300 clamp(25px,3vw,42px)/1.2 Jost,Futura,sans-serif;color:#eef2ff;text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}#c-voz.on{opacity:1}
+#c-hist{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:18px;display:none;gap:8px 18px;align-items:center;flex-wrap:wrap}#entrada.pre #c-hist{display:flex}#c-hist button{min-height:44px;padding:6px 18px;border:1px solid #ffffff40;border-radius:99px;background:#0b112799;color:#eef2ff}#c-hist button[aria-pressed=true]{background:#ffdf9a;color:#1b2140;border-color:transparent}#c-prog{display:flex;gap:5px;width:100%}#c-prog i{flex:1;height:3px;border-radius:9px;background:#ffffff2e;overflow:hidden}#c-prog i::after{content:"";display:block;height:100%;width:0;background:#ffdf9a}#c-prog .ya::after{width:100%}#c-prog .va::after{width:calc(var(--p,0)*100%)}#c-pista{flex:1;font-size:14px;color:#b9c3e3;margin:0}#c-hist #c-salta{margin-left:auto}
+#c-nodo{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);width:min(430px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#111937f5;border:1px solid #ffffff2b;border-radius:22px;padding:24px;z-index:2}#c-nodo h2{font-size:29px;margin:8px 0 4px}#c-nodo small,#c-nodo .n{color:#b9c3e3;font-size:15px}#c-nodo .dot{display:inline-block}#c-nodo p+p{margin-top:12px}#c-nodo .btn{margin-top:18px}
+#entrada h1 small{display:block;font-size:.3em;letter-spacing:0;line-height:1.3;margin-bottom:.15em}.mas{display:flex;flex-wrap:wrap;gap:4px 22px}.mas .enl{min-height:44px}#c-son[aria-pressed=false]{opacity:.75}
+#entrada.pre #c-paso{visibility:hidden}#c-paso{transition:opacity .9s}#entrada.pre #c-paso,#entrada.cruza #c-paso{opacity:0}
 #c-antes{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(24px,5vw,44px);border:1px solid #ffffff2b;border-radius:26px;background:#111937;color:#eef2ff;color-scheme:dark;font-size:17px}#c-antes::backdrop{background:#050812cc}#c-antes[open]{animation:sube .45s}@keyframes sube{from{opacity:0;transform:translateY(14px)}}
 #c-antes h2{font-size:clamp(32px,6vw,44px);margin-bottom:14px;outline:none}#c-antes ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}#c-antes li{padding-left:26px;position:relative}#c-antes li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffdf9a;box-shadow:0 0 14px #ffcf86}#c-antes b{display:block;font:400 21px/1.25 Jost,Futura,sans-serif}#c-antes .nota{color:#b9c3e3;margin:0 0 22px}#c-antes .ac{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}@media(max-height:860px),(max-width:620px){#c-antes{padding-bottom:0}#c-antes .ac{position:sticky;bottom:0;background:#111937;padding:12px 0 20px}#c-antes .nota{margin-bottom:8px}}#c-antes .btn{background:#ffdf9a;color:#1b2140;min-height:50px;padding:8px 30px}#c-antes .enl{min-height:44px}
 .sil{min-height:50px;padding:8px 24px;border:1px solid #ffffff59;border-radius:99px;background:none}
@@ -52,69 +54,88 @@ body.entra>:not(#entrada):not(script):not(style):not(dialog){display:none}body:n
 .perfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.perfil span{background:var(--bg);border-radius:99px;padding:8px 16px;font-size:15px}
 .tus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tus article{background:var(--bg);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}.tus article.con{background:var(--arena)}.tus .q{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.tus h3{font:400 27px/1.12 Jost,Futura,sans-serif}.tus .n{font-size:15px;color:var(--soft)}.tus .pq{margin-top:auto;padding-top:12px;font-size:15px;color:var(--soft)}
 @media(max-width:1000px){.tus{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){#entrada{grid-template-columns:minmax(0,1fr);align-content:start;padding-block:16px 28px}#c-puerta{order:-1;height:32vh;margin-bottom:30px}#entrada.q #c-puerta{height:20vh}.ops button{min-height:52px;padding:10px 16px;font-size:16px}}
+@media(max-width:620px){#c-pista{order:3;flex-basis:100%;text-align:center}#c-voz{bottom:140px}}@media(max-width:760px){#entrada{grid-template-columns:minmax(0,1fr);align-content:start;padding-block:16px 28px}#c-puerta{order:-1;height:32vh;margin-bottom:30px}#entrada.q #c-puerta{height:20vh}.ops button{min-height:52px;padding:10px 16px;font-size:16px}}
 @media(max-width:620px){.tus{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main id="entrada"><canvas id="c-noche" aria-hidden="true"></canvas><p id="c-voz" aria-live="polite"></p><button id="c-salta">Saltar</button><div class="in" id="c-paso"><h1>Umbral</h1><p class="lema">Un camino que no se detiene</p>
-<p>Ocho preguntas abren la puerta. No hay respuestas correctas ni una sola salida: se puede volver, cruzar otra vez y llegar a un lugar distinto.</p>
-<div class="ac"><button class="btn" id="c-emp">Cruzar con música</button><button class="sil" id="c-mud">Cruzar en silencio</button><button class="enl" id="c-sal">Caminar sin preguntas</button></div>
-<p class="nota">Las respuestas no se guardan ni se envían a ninguna parte.</p></div><div id="c-puerta" aria-hidden="true"></div></main>
+<main id="entrada"><canvas id="c-noche" aria-hidden="true"></canvas><p id="c-voz" aria-live="polite"></p><div id="c-nodo" hidden></div><div id="c-hist"><div id="c-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="c-pau">Pausar</button><button id="c-sonh" aria-pressed="false">Sonido</button><p id="c-pista">Toca una luz para saber quién es</p><button id="c-salta">Saltar</button></div><div class="in" id="c-paso"><h1><small>Bienvenido a</small>Umbral</h1><p class="lema">Un espacio de conocimiento para quienes quieren conocerse un poco más</p>
+<p>Doce preguntas te acercan a seis lecturas. Escoges una como guía y caminas con ella ocho pasos, a tu ritmo.</p>
+<div class="ac"><button class="btn" id="c-emp">Empezar el test</button><button class="sil" id="c-son" aria-pressed="true">Con música</button></div>
+<div class="mas"><button class="enl" id="c-reto" hidden>Seguir mi camino</button><button class="enl" id="c-sal">Entrar sin test</button><button class="enl" id="c-rep">Ver la historia</button></div></div><div id="c-puerta" aria-hidden="true"></div></main>
 <dialog id="c-antes" aria-labelledby="c-antes-t"><h2 id="c-antes-t" tabindex="-1">Antes de cruzar</h2>
-<p>Umbral comparte el conocimiento de quienes ya se hicieron las preguntas grandes: quiénes somos, por qué sentimos, qué nos une. Son más de trescientos aportes de científicos, filósofos, místicos y pueblos de todo el mundo.</p>
-<ol><li><b>Respondes ocho preguntas</b>Son dos minutos. No hay respuestas buenas ni malas, y no hace falta saber de filosofía.</li><li><b>Encuentras seis lecturas</b>Cinco autores que han aportado desde argumentos cercanos a los tuyos, y uno que amplía la mirada. De cada uno, por dónde empezar a leerlo.</li><li><b>Sigues tu propio camino</b>Se abre un mapa para revisar todos los demás, con una pieza musical según lo que respondiste.</li></ol>
+<p>Umbral comparte el conocimiento de quienes ya se hicieron las preguntas grandes: científicos, filósofos, místicas y pueblos de todo el mundo. Aquí se llega por una pregunta y se sigue leyendo.</p>
+<ol><li><b>Respondes doce preguntas</b>Unos cuatro minutos. No hay respuestas buenas ni malas, y no hace falta saber de filosofía.</li><li><b>Encuentras seis lecturas</b>Cinco autores que aportan desde argumentos cercanos a los tuyos, y uno que amplía la mirada.</li><li><b>Caminas con una guía</b>Escoges una lectura y avanzas ocho pasos: leer, contemplar, contrastar, probar en la vida y compartir. Tienes un cuaderno para tus notas.</li></ol>
 <p>Hoy la información y la energía están unificadas: lo que se lee y se comparte también transforma.</p>
-<p class="nota" style="margin-top:14px">No es un test psicológico. Tus respuestas no se guardan ni se envían.</p>
+<p class="nota" style="margin-top:14px">No es un test psicológico. Tus notas se guardan solo en este navegador y no se envían a ninguna parte.</p>
 <div class="ac"><button class="btn" id="c-emp2">Empezar</button><button class="enl" id="c-aun">Todavía no</button></div></dialog>
 
 
-<style>
-.top{background:var(--pale)}
-.cab{padding:22px max(2vw,16px) 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:14px 32px;align-items:end}
-.cab h1{font-size:clamp(36px,5vw,56px)}.cab p{color:var(--soft);max-width:60ch;margin-top:8px}
-.busca{position:relative}.busca label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
-#c-res{position:absolute;z-index:5;top:100%;left:0;right:0;background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 12px 34px #1a254422}
-#c-res button{display:block;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;text-align:left;line-height:1.25}#c-res button:hover,#c-res button:focus{background:var(--pale)}#c-res small{display:block;color:var(--soft);font-size:13px}
-.mapa{display:grid;grid-template-columns:minmax(0,1fr) 360px}
-.lienzo{position:relative;height:clamp(440px,74vh,780px)}
-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.ctl{position:absolute;left:max(2vw,16px);top:12px;display:flex;gap:6px;flex-wrap:wrap}.ctl button{min-width:44px;min-height:44px;padding:6px 12px;border:0;border-radius:99px;background:var(--bg);font-weight:500}.ctl button[aria-pressed=true]{background:var(--act);color:var(--bg)}
-#c-aviso{position:absolute;left:max(2vw,16px);bottom:12px;right:16px;font-size:14px;display:flex;gap:10px;align-items:center;pointer-events:none}#c-aviso button{pointer-events:auto;min-height:36px;border:0;border-radius:99px;background:var(--act);color:var(--bg);font-weight:600;padding:4px 14px}
-#c-ficha{background:var(--bg);padding:26px 24px;overflow:auto;max-height:calc(clamp(440px,74vh,780px) - 16px);margin:0 16px 16px 0;border-radius:18px;align-self:start}
-#c-ficha h2{font-size:31px;font-weight:400}#c-ficha .fam{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:10px}#c-ficha .aut{color:var(--soft);margin:8px 0 14px;font-size:15px}#c-ficha .tesis{font-size:17px}#c-ficha h3{font-size:14px;font-weight:500;color:var(--soft);margin:20px 0 7px}
-.fams{display:flex;flex-wrap:wrap;gap:6px;padding:14px max(2vw,16px) 22px}.fams .t{min-height:44px;background:var(--bg);border-color:transparent}.fams .t[aria-pressed=true]{border-color:var(--ink)}
-@media(max-width:899px){.mapa{grid-template-columns:minmax(0,1fr)}.lienzo{height:62vh;min-height:400px}#c-ficha{max-height:none;margin:0 16px 8px}}
-@media(max-width:680px){.cab{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header class="top" id="mapa">
- <div class="cab"><div><h1>Umbral</h1><p>Más de trescientas miradas sobre la consciencia, desde los laboratorios hasta la selva, y cómo se hablan entre sí. <button class="enl" id="c-otra">Volver a la puerta</button></p></div>
-  <div class="busca"><label for="c-q">Buscar una teoría o un autor</label><input id="c-q" type="search" autocomplete="off" placeholder="Varela, ubuntu, qualia…"><div id="c-res" hidden></div></div></div>
- <div class="mapa">
-  <div class="lienzo"><canvas id="c-map" role="img" aria-label="Mapa de teorías de la consciencia agrupadas por familia. El mismo contenido está en el catálogo, más abajo."></canvas>
-   <div class="ctl"><button id="c-vf" aria-pressed="true">Familias</button><button id="c-vt" aria-pressed="false">Tiempo</button><button id="c-mas" aria-label="Acercar">+</button><button id="c-menos" aria-label="Alejar">−</button><button id="c-fit">Todo</button></div>
-   <div id="c-aviso" aria-live="polite"></div></div>
-  <aside id="c-ficha" aria-live="polite"></aside>
- </div>
- <div class="fams" id="c-fams" role="group" aria-label="Resaltar una familia"></div>
-</header>
+
 
 <style>
+.barra{position:sticky;top:0;z-index:6;background:var(--pale);display:flex;align-items:center;justify-content:space-between;gap:4px 28px;padding:8px max(4vw,16px)}
+.barra .marca{border:0;background:none;padding:4px 0;min-height:44px;font:300 28px/1 Jost,Futura,sans-serif;letter-spacing:-.02em}
+.barra nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.barra nav button{flex:none;min-height:44px;padding:6px 16px;border:0;border-radius:99px;background:none;font-weight:500;font-size:15px}.barra nav button:hover{background:var(--bg)}.barra nav button[aria-current=page]{background:var(--act);color:var(--bg)}
+@media(max-width:760px){.barra{flex-wrap:wrap;padding-bottom:6px}.barra nav{width:calc(100% + 16px);margin-inline:-8px;gap:0;justify-content:space-between}.barra nav button{padding:6px clamp(7px,2.3vw,14px);font-size:clamp(13px,3.6vw,15px)}}
+.vista>.band:first-of-type{padding-top:clamp(28px,4vw,56px)}.vista h1{font-size:clamp(36px,5vw,58px)}.sub{max-width:62ch;margin-top:12px;color:var(--soft);font-size:17px}
+#c-fd{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink)}#c-fd::backdrop{background:#0b1127a8}#c-fd[open]{animation:sube .3s}
+#c-ficha{padding:clamp(22px,4vw,36px)}#c-ficha h2{font-size:33px;font-weight:400;outline:none}#c-ficha .fam{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:10px;padding-right:90px}#c-ficha .aut{color:var(--soft);margin:8px 0 14px;font-size:15px}#c-ficha .tesis{font-size:18px}#c-ficha h3{font-size:14px;font-weight:500;color:var(--soft);margin:20px 0 7px}#c-ficha .btn{margin-top:18px}#c-cierra{position:sticky;top:12px;float:right;margin:12px 12px 0 0;min-height:44px;padding:4px 16px;border:0;border-radius:99px;background:var(--pale);font-weight:500}
+/* camino guiado */
+.guias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}.guias article{background:var(--pale);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}.guias h3{font:400 26px/1.12 Jost,Futura,sans-serif}.guias small{color:var(--soft);font-size:15px}.guias .ac{margin-top:auto;padding-top:14px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+@media(max-width:1000px){.guias{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.guias{grid-template-columns:minmax(0,1fr)}}
+.noche{color-scheme:dark;background:linear-gradient(#0b1127,#1d2142);color:var(--ink);padding:clamp(22px,3vw,40px) max(4vw,16px) 26px}.noche .cg{display:flex;justify-content:space-between;align-items:end;gap:14px 30px;flex-wrap:wrap}.noche h1{font-size:clamp(32px,4.4vw,52px)}.noche .cg p{color:#b9c3e3;margin-bottom:4px}
+.pasos{position:relative;height:clamp(200px,26vw,290px);margin-top:10px}.pasos svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.pasos path{fill:none;stroke:#ffffff2e;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:2 7;stroke-linecap:round}.pasos path.he{stroke:#ffdf9a;stroke-dasharray:none;stroke-width:2.5}
+.pasos ol{list-style:none;margin:0;padding:0}.pasos li{position:absolute;transform:translate(-50%,-22px);text-align:center;width:12.5%}.pasos button{border:0;background:none;padding:0;width:100%;color:#b9c3e3;font-size:15px;line-height:1.2}.pasos i{display:block;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;border:1.5px solid #ffffff4d;background:#141c3a;font:400 15px/41px Jost,Futura,sans-serif;color:#eef2ff}.pasos .ok i{background:#ffdf9a;border-color:#ffdf9a;color:#1b2140}.pasos [aria-current] i{border-color:#ffdf9a;box-shadow:0 0 0 5px #ffdf9a33,0 0 34px 6px #ffcf8680}.pasos [aria-current]{color:#fff;font-weight:600}
+@media(max-width:760px){.pasos{height:190px}.pasos li{transform:translate(-50%,-18px)}.pasos i{width:36px;height:36px;line-height:33px;font-size:13px}.pasos span{position:absolute;left:-9999px}}
+.paso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,5vw,72px);align-items:start}.paso h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;outline:none}.paso .tx>p{font-size:18px;max-width:62ch}.paso .tx>p+p{margin-top:14px}.paso .tx>.tesis{font:300 clamp(24px,2.6vw,31px)/1.3 Jost,Futura,sans-serif;margin:20px 0}.paso .caja{background:var(--arena);border-radius:20px;padding:22px 24px;margin-top:20px}.paso .caja h3{margin-bottom:6px}.paso .caja .btn,.paso .caja .t{background:var(--bg);color:var(--ink);border-color:transparent}
+.cuad{background:var(--pale);border-radius:22px;padding:24px}.cuad label{display:block;font:400 24px/1.2 Jost,Futura,sans-serif;margin-bottom:12px;text-wrap:balance}.cuad textarea{width:100%;min-height:170px;padding:14px;border:0;border-radius:14px;background:var(--bg);color:inherit;font:17px/1.5 Figtree,sans-serif;resize:vertical}.cuad .nota{margin:8px 0 0}
+.sig{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}.sig .btn{min-height:50px;padding:8px 28px}
+.modos{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}.modos button{min-height:44px;padding:6px 18px;border:1px solid var(--rule);border-radius:99px;background:none}.modos button[aria-pressed=true]{background:var(--act);color:var(--bg);border-color:transparent}
+.antes{border-radius:16px;background:var(--pale);padding:16px 18px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}.antes small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
+.resp{display:grid;justify-items:center;gap:14px;color-scheme:dark;color:var(--ink);background:#0e1530;border-radius:24px;padding:28px 22px;margin-top:22px;text-align:center}.resp .ani{position:relative;width:210px;height:210px;display:grid;place-items:center}.resp .ani svg{position:absolute;inset:0;transform:rotate(-90deg)}.resp circle{fill:none;stroke:#ffffff24;stroke-width:3}.resp circle+circle{stroke:#ffdf9a;stroke-linecap:round}.resp .ani b{width:120px;height:120px;border-radius:50%;background:radial-gradient(#ffe9c4,#ffcf8666 55%,#ffcf8600 72%);transform:scale(.7)}.resp.va .ani b{animation:resp 10s ease-in-out infinite}@keyframes resp{45%,55%{transform:scale(1.5)}}.resp .ani span{position:absolute;bottom:-4px;font-variant-numeric:tabular-nums;color:#b9c3e3}.resp .fr{font:300 25px/1.3 Jost,Futura,sans-serif;min-height:3.9em;max-width:30ch;display:grid;place-items:center;text-wrap:balance}.resp .modos{margin:0;justify-content:center}.resp .modos button[aria-pressed=true],.resp .btn{background:#ffdf9a;color:#1b2140}
+@media(max-width:860px){.paso{grid-template-columns:minmax(0,1fr)}}
+/* cómo leer */
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:28px}.col2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}.col3 h3,.col2 h3{font:400 25px/1.2 Jost,Futura,sans-serif;margin-bottom:8px}.col2 h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:16px}.col2 li+li,.ronda li+li{margin-top:12px}.col2 ul{margin:0;padding-left:18px}.ronda{list-style:none;margin:0;padding:0}.ronda li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px}.ronda b{font:400 20px/1.35 Jost,Futura,sans-serif;color:var(--act)}.vista a{color:var(--act)}.ampa{background:var(--arena)}
+@media(max-width:800px){.col3,.col2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="barra"><button class="marca" data-v="inicio" aria-label="Umbral, volver a la puerta">Umbral</button><nav aria-label="Secciones"><button data-v="camino">Mi camino</button><button data-v="biblioteca">Biblioteca</button><button data-v="ideas">Ideas</button><button data-v="mundo">Mundo</button><button data-v="lectura">Cómo leer</button></nav></header>
+<dialog id="c-fd" aria-labelledby="c-ft"><button id="c-cierra">Cerrar</button><div id="c-ficha"></div></dialog>
+<main class="vista" data-vista="camino" id="v-camino"></main>
+<style>
 .camino{background:var(--arena)}.camino input,.camino select{border-color:transparent}
-.camino h2{font-size:clamp(26px,3.4vw,38px)}.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin:20px 0}.cf label{font-size:14px;font-weight:500}
+.camino h2{font-size:clamp(26px,3.4vw,38px)}.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin:20px 0}.cf label{font-size:14px;font-weight:500}
 #c-ruta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}#c-ruta li{display:flex;align-items:center;gap:8px;font-size:15px}#c-ruta .t{background:var(--bg);border-color:transparent;min-height:44px;font-size:15px}
 @media(max-width:680px){.cf{grid-template-columns:minmax(0,1fr)}#c-ruta li{flex-wrap:wrap}}
 </style>
-<section class="band camino" id="camino"><div class="in">
- <h2>¿Cómo se llega de una idea a otra?</h2>
- <div class="cf"><div><label for="c-de">Desde</label><select id="c-de"></select></div><div><label for="c-a">Hasta</label><select id="c-a"></select></div><button class="btn" id="c-ver">Ver en el mapa</button></div>
- <ol id="c-ruta" aria-live="polite"></ol></div></section>
 
-<style>
+
+
+
+
+
+
+
+
+
+
+<main class="vista" data-vista="biblioteca"><style>
+.filtros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 10px}.filtros label{font-size:14px;color:var(--soft)}
+#c-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;align-items:start}#c-lista button{display:block;width:100%;padding:16px 0;border:0;border-top:1px solid var(--rule);background:none;text-align:left}#c-lista b{display:flex;gap:9px;align-items:baseline;font-size:18px;line-height:1.25}#c-lista button:hover b{text-decoration:underline}#c-lista small{display:block;font-size:14px;color:var(--soft);margin:3px 0 6px 19px}#c-lista span{display:block;margin-left:19px;font-size:15px;line-height:1.45}
+#c-lista .dot{display:inline-block;margin:0}
+@media(max-width:1000px){#c-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:1fr 1fr}}@media(max-width:620px){#c-lista{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="catalogo"><div class="in"><h1>Biblioteca</h1><p class="sub">Más de trescientas miradas sobre la consciencia. Toca cualquiera para ver su idea central, por dónde leerla y con quién conversa.</p>
+ <div class="filtros"><div><label for="c-cq">Buscar</label><input id="c-cq" type="search" autocomplete="off" placeholder="Varela, ubuntu, sueños…"></div><div><label for="c-cf">Familia</label><select id="c-cf"></select></div><div><label for="c-cr">Región</label><select id="c-cr"></select></div><div><label for="c-ce">Época</label><select id="c-ce"></select></div><div><label for="c-co">Orden</label><select id="c-co"><option value="az">Alfabético</option><option value="viejo">Más antiguas primero</option><option value="nuevo">Más recientes primero</option><option value="con">Con más vínculos</option></select></div></div>
+ <p class="nota" id="c-cu" aria-live="polite" style="margin:0 0 14px"></p><div id="c-lista"></div><button class="btn" id="c-mt" style="margin-top:20px">Mostrar más</button></div></section><section class="band camino" id="camino"><div class="in">
+ <h2>¿Cómo se llega de una idea a otra?</h2>
+ <div class="cf"><div><label for="c-de">Desde</label><select id="c-de"></select></div><div><label for="c-a">Hasta</label><select id="c-a"></select></div></div>
+ <p class="nota" style="margin:-6px 0 16px">Escoge dos y mira quién las une. A veces el camino pasa por alguien que no esperabas.</p><ol id="c-ruta" aria-live="polite"></ol></div></section></main>
+<main class="vista" data-vista="ideas"><style>
 .sin .ent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;align-items:start}.sin .ent p:not(.nota){font-size:19px;max-width:62ch}.sin .ent p+p{margin-top:14px}.nota{font-size:14px;color:var(--soft);margin-top:12px}
 #c-sin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:0}
 #c-sin article{border-top:1px solid var(--rule);padding:26px 0 40px;display:flex;flex-direction:column;gap:14px}#c-sin h3{font-family:Jost,Futura,sans-serif;font-size:27px;font-weight:400}#c-sin h4{margin:0 0 7px;font-size:14px;font-weight:500;color:var(--soft)}#c-sin .ob{background:var(--arena);padding:16px 18px;border-radius:16px}#c-sin .ob p{margin-bottom:10px}#c-sin .btn{align-self:start;margin-top:auto}
 @media(max-width:800px){.sin .ent,#c-sin{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band sin" id="sintesis" aria-label="Siete proposiciones sobre la consciencia"><div class="in">
+<section class="band sin" id="sintesis"><div class="in"><h1>Siete ideas para discutir</h1><p class="sub" style="margin-bottom:36px">Lo que muchas de estas voces comparten, en qué se apoya cada idea y la objeción más fuerte que recibe.</p>
  <div id="c-sin"></div>
 <style>
 #c-sin article:last-child{grid-column:1/-1}
@@ -128,25 +149,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 <li><h3>Mirar por dentro y por fuera</h3>Lo que alguien vive y lo que se le puede medir; lo que un grupo cree y cómo se organiza. Ningún lado explica solo a los demás.</li>
 <li><h3>Trascender e incluir</h3>Una explicación más amplia no borra la anterior: la conserva y muestra hasta dónde llegaba.</li></ul></div>
 <div><div class="cua" id="c-cua"></div><p class="nota">Principios adaptados de <em>Viaje desde la ciencia a la consciencia</em> (2024), de Ricardo Forcano y Gonzalo Rodríguez-Fraile, que se apoya en Ken Wilber y Arthur Koestler. La correspondencia con las siete proposiciones es de esta red.</p></div></div>
-</div></section>
-
-<style>
-.globo{background:var(--pale)}.gl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 48px;align-items:center;margin-top:20px}.globo .sub{max-width:66ch;margin-top:12px;color:var(--soft)}
-#c-globo{height:min(660px,100vw);touch-action:pan-y}.anio{font:300 clamp(40px,5vw,62px)/1 Jost,Futura,sans-serif;letter-spacing:-.02em}#c-gn{color:var(--soft);margin:6px 0 20px}
-.fila{display:block;width:100%;border:0;background:none;padding:7px 0;text-align:left;min-height:44px;font-size:15px}.fila span{display:flex;justify-content:space-between;gap:10px}.fila i{display:block;height:5px;border-radius:9px;background:var(--act);margin-top:5px;opacity:.75}.fila:hover span{text-decoration:underline}
-.tl{display:flex;gap:16px;align-items:center;margin-top:6px}.tl input{padding:0;border:0;background:none;accent-color:var(--act)}.tl .btn{flex:none;min-width:112px}.gv{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.gv .t{background:var(--bg);border-color:transparent;min-height:44px}
-#c-gp h3{font:400 28px/1.15 Jost,Futura,sans-serif;margin-bottom:12px}#c-gp .ts{margin-bottom:16px}#c-gp .t{background:var(--bg);border-color:transparent}
-.enl{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:inherit}
-@media(max-width:800px){.gl{grid-template-columns:minmax(0,1fr)}#c-gp{min-height:0}}
-</style>
-<section class="band globo" id="globo"><div class="in"><h2>Dónde se ha pensado la consciencia</h2>
-<p class="sub">Cada luz es un lugar donde se escribió, se enseñó o se practica una de estas ideas. <span id="c-gs"></span></p>
-<div class="gl"><div><canvas id="c-globo" role="img" aria-label="Globo terráqueo con los lugares donde surgieron las teorías. La lista de lugares está al lado."></canvas><div class="tl"><button class="btn" id="c-gx">Reproducir</button><input type="range" id="c-gt" min="0" max="1000" value="1000" aria-label="Momento de la historia"></div>
-<div class="gv" id="c-gv" role="group" aria-label="Girar el globo"></div></div><div><div class="anio" id="c-ga"></div><p id="c-gn"></p><div id="c-gp"></div></div></div>
-</div></section>
-
-
-<style>
+</div></section><style>
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:28px 0 40px}.tres h3{margin-bottom:8px}.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;border-top:1px solid var(--rule);padding-top:26px}.dos h3{margin-bottom:8px}.dos ul{margin:0;padding-left:18px}.dos li+li{margin-top:8px}.abierto a,.pie a{color:var(--act)}
 @media(max-width:800px){.tres,.dos{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -155,18 +158,27 @@ canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
  <div><h3>Si la consciencia es el fondo</h3><p>Así lo leen el advaita, el idealismo analítico y Forcano y Rodríguez-Fraile. Las proposiciones describirían cómo algo sin límites toma la forma de alguien. Falta explicar por qué hay muchas perspectivas y no una sola.</p></div>
  <div><h3>Si el mundo entero es relación</h3><p>Ni materia ni mente van primero: hay vínculos de los que ambas salen. Falta decir qué predice esta lectura que las otras no.</p></div></div>
  <div class="dos"><div><h3>Qué obligaría a corregirla</h3><ul><li>Una prueba confiable de experiencia en un sistema sin cuerpo ni nada que perder tumbaría la segunda proposición.</li><li>Evidencia de un yo pleno, con relato y nombre propio, formado sin contacto con nadie pondría en duda la cuarta.</li><li>Si la práctica contemplativa solo cambiara lo que la gente dice y no lo que vive, la sexta quedaría en nada.</li></ul></div>
- <div><h3>La ciencia tampoco ha cerrado el caso</h3><p>En 2025 se publicó en la revista <em>Nature</em> un experimento diseñado por partidarios de dos teorías rivales, la información integrada y el espacio de trabajo neuronal. Ninguna salió intacta: las dos tuvieron aciertos y las dos tendrán que revisar ideas de fondo.</p></div></div></div></section>
-
-<style>
-.filtros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 10px}.filtros label{font-size:14px;color:var(--soft)}
-#c-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;align-items:start}#c-lista button{display:block;width:100%;padding:16px 0;border:0;border-top:1px solid var(--rule);background:none;text-align:left}#c-lista b{display:flex;gap:9px;align-items:baseline;font-size:18px;line-height:1.25}#c-lista button:hover b{text-decoration:underline}#c-lista small{display:block;font-size:14px;color:var(--soft);margin:3px 0 6px 19px}#c-lista span{display:block;margin-left:19px;font-size:15px;line-height:1.45}
-#c-lista .dot{display:inline-block;margin:0}
-@media(max-width:1000px){#c-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:1fr 1fr}}@media(max-width:620px){#c-lista{grid-template-columns:minmax(0,1fr)}}
+ <div><h3>La ciencia tampoco ha cerrado el caso</h3><p>En 2025 se publicó en la revista <em>Nature</em> un experimento diseñado por partidarios de dos teorías rivales, la información integrada y el espacio de trabajo neuronal. Ninguna salió intacta: las dos tuvieron aciertos y las dos tendrán que revisar ideas de fondo.</p></div></div></div></section></main>
+<main class="vista" data-vista="mundo"><style>
+.globo{background:var(--pale)}canvas{display:block;width:100%;height:100%}#c-globo{cursor:grab}.gl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 48px;align-items:center;margin-top:20px}
+#c-globo{height:min(660px,100vw);touch-action:pan-y}.anio{font:300 clamp(40px,5vw,62px)/1 Jost,Futura,sans-serif;letter-spacing:-.02em}#c-gn{color:var(--soft);margin:6px 0 20px}
+.fila{display:block;width:100%;border:0;background:none;padding:7px 0;text-align:left;min-height:44px;font-size:15px}.fila span{display:flex;justify-content:space-between;gap:10px}.fila i{display:block;height:5px;border-radius:9px;background:var(--act);margin-top:5px;opacity:.75}.fila:hover span{text-decoration:underline}
+.tl{display:flex;gap:16px;align-items:center;margin-top:6px}.tl input{padding:0;border:0;background:none;accent-color:var(--act)}.tl .btn{flex:none;min-width:112px}.gv{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.gv .t{background:var(--bg);border-color:transparent;min-height:44px}
+#c-gp h3{font:400 28px/1.15 Jost,Futura,sans-serif;margin-bottom:12px}#c-gp .ts{margin-bottom:16px}#c-gp .t{background:var(--bg);border-color:transparent}
+.enl{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:inherit}
+@media(max-width:800px){.gl{grid-template-columns:minmax(0,1fr)}#c-gp{min-height:0}}
 </style>
-<section class="band" id="catalogo"><div class="in"><h2>Catálogo</h2>
- <div class="filtros"><div><label for="c-cq">Filtrar por texto</label><input id="c-cq" type="search"></div><div><label for="c-cf">Familia</label><select id="c-cf"></select></div><div><label for="c-cr">Región</label><select id="c-cr"></select></div><div><label for="c-ce">Época</label><select id="c-ce"></select></div><div><label for="c-co">Orden</label><select id="c-co"><option value="az">Alfabético</option><option value="viejo">Más antiguas primero</option><option value="nuevo">Más recientes primero</option><option value="con">Más conectadas</option></select></div></div>
- <p class="nota" id="c-cu" aria-live="polite" style="margin:0 0 14px"></p><div id="c-lista"></div><button class="btn" id="c-mt" style="margin-top:20px">Mostrar más</button></div></section>
-
+<section class="band globo" id="globo"><div class="in"><h1>Dónde se ha pensado la consciencia</h1>
+<p class="sub">Cada luz es un lugar donde se escribió, se enseñó o se practica una de estas ideas. <span id="c-gs"></span></p>
+<div class="gl"><div><canvas id="c-globo" role="img" aria-label="Globo terráqueo con los lugares donde surgieron las teorías. La lista de lugares está al lado."></canvas><div class="tl"><button class="btn" id="c-gx">Reproducir</button><input type="range" id="c-gt" min="0" max="1000" value="1000" aria-label="Momento de la historia"></div>
+<div class="gv" id="c-gv" role="group" aria-label="Girar el globo"></div></div><div><div class="anio" id="c-ga"></div><p id="c-gn"></p><div id="c-gp"></div></div></div>
+</div></section></main>
+<main class="vista" data-vista="lectura"><section class="band"><div class="in"><h1>Leer también se aprende</h1><p class="sub">No hay que leerlo todo ni entenderlo a la primera. Escoge el tiempo que tienes y empieza por ahí.</p>
+<div class="col3"><div><h3>Quince minutos</h3><p>Lee la ficha del autor y busca una entrevista, un resumen o el índice de la obra. Quédate con una sola frase y llévala contigo el resto del día.</p></div><div><h3>Una hora</h3><p>Lee la introducción o un capítulo. La primera vez, de corrido. La segunda, con tres marcas: una donde estés de acuerdo, una donde no, y una donde no entiendas.</p></div><div><h3>Varias semanas</h3><p>Un capítulo por sesión y un cuaderno al lado. Al cerrar el libro, escribe dos líneas sin mirar: qué dijo y qué te dijo a ti.</p></div></div></div></section>
+<section class="band ampa"><div class="in col2"><div><h2>Cuando un texto se pone difícil</h2><ul><li><b>Sigue de largo.</b> Una palabra que no entiendes suele aclararse dos páginas después. Anótala y continúa.</li><li><b>Pregunta contra quién escribe.</b> Casi todo libro responde a otro. Aquí puedes verlo en la ficha, en «Discute con».</li><li><b>Léelo en voz alta.</b> Muchos de estos textos nacieron para ser escuchados.</li><li><b>Cámbialo por un rato.</b> Entra por un autor que lo haya heredado y vuelve después.</li></ul></div>
+<div><h2>Dónde conseguir las lecturas</h2><ul><li>En una biblioteca pública. En Bogotá, <a href="https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/como-solicitar-libros-en-prestamo-gratis-biblored-bogota-2025-y-2026" target="_blank" rel="noopener">BibloRed presta libros gratis</a>, impresos y digitales, con una afiliación que tampoco cuesta.</li><li>Las obras más antiguas suelen ser de dominio público. Prueba en el Proyecto Gutenberg, Wikisource o la Biblioteca Virtual Miguel de Cervantes.</li><li>Muchos artículos científicos tienen una versión abierta. Busca el título en Google Académico y mira si aparece un PDF al lado.</li></ul></div></div></section>
+<section class="band"><div class="in col2"><div><h2>Leer con otros</h2><p style="margin-bottom:22px">Una ronda de una hora, para un salón, una cocina o una vereda. No hace falta que alguien sea experto.</p><ol class="ronda"><li><b>10 min</b><span>Cada quien dice con qué llega hoy, en una frase.</span></li><li><b>10 min</b><span>Alguien lee en voz alta la idea central o una página. Después, un minuto de silencio.</span></li><li><b>20 min</b><span>Ronda sin interrupciones: qué parte te tocó y por qué. Todavía no se debate.</span></li><li><b>15 min</b><span>Se busca la mejor objeción entre todos, también quienes están de acuerdo.</span></li><li><b>5 min</b><span>Cada quien se lleva una pregunta. La respuesta puede esperar.</span></li></ol></div>
+<div><h2>Cuando una lectura mueve algo</h2><p>Preguntarse quién es uno puede remover recuerdos o tristezas. Puedes parar, cerrar la página y volver otro día. Mirar alrededor, caminar o llamar a alguien que te quiere también hace parte del camino.</p><p style="margin-top:14px">Umbral acompaña lecturas; no reemplaza a un profesional de la salud mental. Si lo que sientes pesa mucho, no lo cargues a solas: en Colombia puedes marcar gratis el <b>106</b> a cualquier hora, y en Bogotá también escribir por WhatsApp al <a href="https://wa.me/573007548933" target="_blank" rel="noopener">300 754 8933</a>. En otro país, busca la línea de escucha de tu ciudad. Si hay peligro inmediato, llama a emergencias.</p></div></div></section></main>
 <style>.pie{background:var(--arena)}.pie .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px}.pie h2{font-size:23px;font-weight:400;margin-bottom:10px;letter-spacing:0}.pie p{font-size:15px;color:var(--soft)}@media(max-width:800px){.pie .in{grid-template-columns:minmax(0,1fr)}}</style>
 <footer class="band pie"><div class="in">
  <div><h2>Cómo leer las conexiones</h2><p>«Hereda» indica una influencia o un desarrollo; «discute», un desacuerdo; «resuena», un parecido que propone esta red sin afirmar contacto histórico. Las fechas señalan una obra o un momento representativo, y las antiguas son aproximadas. Incluir una postura, como las esotéricas, no significa que esté probada.</p></div>
@@ -565,6 +577,37 @@ descola|Más allá de naturaleza y cultura|Philippe Descola|2005|EU|Separar natu
 kohn|Cómo piensan los bosques|Eduardo Kohn|2013|NA|Pensar es usar signos, y todos los seres vivos lo hacen: el bosque del Alto Amazonas también interpreta.|>peirce >descola ~kawsaksacha
 `};
 
+/* La síntesis: cada proposición se apoya en teorías y conserva la objeción más fuerte */
+window.SINTESIS = [
+ {t:'Sentir es el dato de partida',
+  d:'Antes de cualquier teoría hay alguien a quien algo le ocurre. No hace falta decidir de qué está hecho ese sentir para tomarlo en serio: basta con no empezar negándolo.',
+  a:['nagel','husserl','avicena','agustin','james','zahavi','dignaga','block','upanishads','nishida'],
+  o:['ilusionismo','introspeccion','sellars'], ot:'Podemos equivocarnos sobre lo que sentimos. El dato de partida es corregible, no infalible.'},
+ {t:'Un cuerpo que se cuida le da un para qué',
+  d:'Lo vivo tiene algo que perder. Desde ahí, unas cosas importan más que otras: el hambre, el miedo y el alivio son las primeras noticias del mundo.',
+  a:['damasio','spinoza','aristoteles','autopoiesis','jonas','solms','seth','panksepp','merleau','vidamente','fihizca','mencio'],
+  o:['funcionalismo','newell','simulacion'], ot:'Si lo que cuenta es la organización, una máquina sin metabolismo también podría sentir. No está demostrado que sea imposible.'},
+ {t:'La experiencia se arma: integra, anticipa y elige',
+  d:'De miles de procesos simultáneos resulta una escena. El cerebro compite, predice y reúne; todavía no sabemos cuál de esas operaciones basta. Y lo que vemos pasa siempre por lo que ya creíamos: ampliar ese contexto cambia la escena.',
+  a:['gnw','gwt','iit','rpt','predictivo','energia','helmholtz','kant','nucleo','abhidharma','llinas','interfaz'],
+  o:['chalmers','levine','zeki'], ot:'Explicar cómo se arma la escena no explica todavía por qué se siente.'},
+ {t:'El yo llega por medio de otros',
+  d:'Aprendimos a decir «yo» porque alguien nos dijo «tú». El reconocimiento, la lengua y también el desprecio entran en la consciencia y la forman.',
+  a:['ubuntu','mead','vygotsky','hegel','buber','fanon','dubois','winnicott','beauvoir','tojolabal','bajtin','freire','mentalizacion','mauss','goffman','erikson'],
+  o:['zahavi','henry','avicena'], ot:'Quizá haya un yo mínimo anterior a toda relación. Lo social explicaría a la persona, no al sujeto que siente.'},
+ {t:'También se piensa con el lugar',
+  d:'Una libreta, un río o un camino pueden formar parte de cómo alguien recuerda y decide. Perder el territorio puede ser perder una manera de conocer.',
+  a:['extendida','bateson','ingold','gibson','umakiwe','aluna','kawsaksacha','misak','jukurrpa','sentipensar','escobar','umwelt','kusch'],
+  o:['searlebio','crick'], ot:'Que el lugar participe del pensamiento no prueba que el lugar sienta. Las tradiciones que sí lo afirman dicen algo más fuerte, y no conviene reducirlas a metáfora.'},
+ {t:'Se puede ejercitar',
+  d:'La atención cambia con la práctica, el relato y la conversación. Si la consciencia es en parte algo que se hace, también es algo que se puede hacer de otra manera.',
+  a:['satipatthana','yoga','loyola','teresa','dogen','neurofenomenologia','gendlin','freire','foucault','wangyangming','mindfulness','sorjuana'],
+  o:['libet','nietzsche','kahneman'], ot:'La voluntad consciente llega tarde y manda menos de lo que cree. El margen existe, pero es estrecho.'},
+ {t:'Puede madurar hacia el servicio',
+  d:'La intención se puede ensanchar: de uno mismo a los propios, y de los propios a cualquiera. Esa apertura no llega solo por saber más; se nota en a quién se cuida.',
+  a:['viaje','kegan','loevinger','frankl','levinas','mencio','freire','ubuntu','sumak','turner','loyola','espectro','gebser'],
+  o:['animismo','kusch','foucault'], ot:'Ordenar personas y culturas por niveles puede disfrazar una jerarquía de madurez. Aquí la apertura es un movimiento posible para cualquiera, no una escala de pueblos.'}
+];
 
 /* Una obra para empezar a leer cada postura */
 window.OBRAS = {
@@ -900,37 +943,6 @@ window.OBRAS = {
 "descola": "Más allá de naturaleza y cultura",
 "kohn": "Cómo piensan los bosques"
 };
-/* La síntesis: cada proposición se apoya en teorías y conserva la objeción más fuerte */
-window.SINTESIS = [
- {t:'Sentir es el dato de partida',
-  d:'Antes de cualquier teoría hay alguien a quien algo le ocurre. No hace falta decidir de qué está hecho ese sentir para tomarlo en serio: basta con no empezar negándolo.',
-  a:['nagel','husserl','avicena','agustin','james','zahavi','dignaga','block','upanishads','nishida'],
-  o:['ilusionismo','introspeccion','sellars'], ot:'Podemos equivocarnos sobre lo que sentimos. El dato de partida es corregible, no infalible.'},
- {t:'Un cuerpo que se cuida le da un para qué',
-  d:'Lo vivo tiene algo que perder. Desde ahí, unas cosas importan más que otras: el hambre, el miedo y el alivio son las primeras noticias del mundo.',
-  a:['damasio','spinoza','aristoteles','autopoiesis','jonas','solms','seth','panksepp','merleau','vidamente','fihizca','mencio'],
-  o:['funcionalismo','newell','simulacion'], ot:'Si lo que cuenta es la organización, una máquina sin metabolismo también podría sentir. No está demostrado que sea imposible.'},
- {t:'La experiencia se arma: integra, anticipa y elige',
-  d:'De miles de procesos simultáneos resulta una escena. El cerebro compite, predice y reúne; todavía no sabemos cuál de esas operaciones basta. Y lo que vemos pasa siempre por lo que ya creíamos: ampliar ese contexto cambia la escena.',
-  a:['gnw','gwt','iit','rpt','predictivo','energia','helmholtz','kant','nucleo','abhidharma','llinas','interfaz'],
-  o:['chalmers','levine','zeki'], ot:'Explicar cómo se arma la escena no explica todavía por qué se siente.'},
- {t:'El yo llega por medio de otros',
-  d:'Aprendimos a decir «yo» porque alguien nos dijo «tú». El reconocimiento, la lengua y también el desprecio entran en la consciencia y la forman.',
-  a:['ubuntu','mead','vygotsky','hegel','buber','fanon','dubois','winnicott','beauvoir','tojolabal','bajtin','freire','mentalizacion','mauss','goffman','erikson'],
-  o:['zahavi','henry','avicena'], ot:'Quizá haya un yo mínimo anterior a toda relación. Lo social explicaría a la persona, no al sujeto que siente.'},
- {t:'También se piensa con el lugar',
-  d:'Una libreta, un río o un camino pueden formar parte de cómo alguien recuerda y decide. Perder el territorio puede ser perder una manera de conocer.',
-  a:['extendida','bateson','ingold','gibson','umakiwe','aluna','kawsaksacha','misak','jukurrpa','sentipensar','escobar','umwelt','kusch'],
-  o:['searlebio','crick'], ot:'Que el lugar participe del pensamiento no prueba que el lugar sienta. Las tradiciones que sí lo afirman dicen algo más fuerte, y no conviene reducirlas a metáfora.'},
- {t:'Se puede ejercitar',
-  d:'La atención cambia con la práctica, el relato y la conversación. Si la consciencia es en parte algo que se hace, también es algo que se puede hacer de otra manera.',
-  a:['satipatthana','yoga','loyola','teresa','dogen','neurofenomenologia','gendlin','freire','foucault','wangyangming','mindfulness','sorjuana'],
-  o:['libet','nietzsche','kahneman'], ot:'La voluntad consciente llega tarde y manda menos de lo que cree. El margen existe, pero es estrecho.'},
- {t:'Puede madurar hacia el servicio',
-  d:'La intención se puede ensanchar: de uno mismo a los propios, y de los propios a cualquiera. Esa apertura no llega solo por saber más; se nota en a quién se cuida.',
-  a:['viaje','kegan','loevinger','frankl','levinas','mencio','freire','ubuntu','sumak','turner','loyola','espectro','gebser'],
-  o:['animismo','kusch','foucault'], ot:'Ordenar personas y culturas por niveles puede disfrazar una jerarquía de madurez. Aquí la apertura es un movimiento posible para cualquiera, no una escala de pueblos.'}
-];
 </script><script>/* Un lugar por línea: nombre | latitud | longitud | teorías que se escribieron, enseñaron o practican allí */
 window.LUGARES = `
 Boston y Cambridge (Massachusetts)|42.37|-71.1|hobson funcionalismo levine borradores dennett block cibernetica fodor modularidad minsky perceptronio levin whitehead gurwitsch james maslow peirce kegan thoreau
@@ -1152,104 +1164,21 @@ const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const t of N)t.b=nor([t.n,t.a,t.d,F[t.f][0]].join(' '));
 
 
-/* disposición */
-const cv=$('c-map'),g=cv.getContext('2d');let W=0,H=0,alto=null,vista='fam',K=1,X=0,Y=0,sel=null,foco=null,fam=null,ruta=null,anim=0,ticks=[],LW=1600,LH=1000;
-const ANC={clasica:[.47,.5],esoterica:[.72,.5],mente:[.36,.2],neuro:[.13,.3],computo:[.13,.72],cuerpo:[.37,.8],psique:[.64,.18],contemplativa:[.87,.3],territorio:[.87,.74],sociedad:[.62,.84]};
-const ANT={clasica:[.45,.45],esoterica:[.55,.68],mente:[.25,.26],neuro:[.25,.08],computo:[.75,.08],psique:[.76,.27],cuerpo:[.2,.52],sociedad:[.8,.58],contemplativa:[.22,.8],territorio:[.76,.88]};
-const fuerza=()=>{const A=alto?ANT:ANC,cn={};
- for(const t of N){const i=cn[t.f]=(cn[t.f]||0)+1,r=17*Math.sqrt(i),h=i*2.39996;t.px=A[t.f][0]*LW+r*Math.cos(h);t.py=A[t.f][1]*LH+r*Math.sin(h);t.vx=t.vy=0}
- for(let q=0;q<240;q++){const al=1-q/240;
-  for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.px-b.px,dy=a.py-b.py,d2=dx*dx+dy*dy+.1;if(d2>22000)continue;const f=(a.f===b.f?620:1050)/d2*al,m=d2<1300?1.9:1;dx*=f*m/9;dy*=f*m/9;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}}
-  for(const{s,t}of E){const w=(s.f===t.f?.012:.0022)*al,dx=t.px-s.px,dy=t.py-s.py;s.vx+=dx*w;s.vy+=dy*w;t.vx-=dx*w;t.vy-=dy*w}
-  for(const t of N){t.vx+=(A[t.f][0]*LW-t.px)*.022*al;t.vy+=(A[t.f][1]*LH-t.py)*.022*al;t.vx*=.6;t.vy*=.6;t.px+=t.vx;t.py+=t.vy}}
- for(const t of N)t.F=[t.px,t.py]};
 const ES=[[-2400,.02],[-800,.07],[0,.19],[1000,.25],[1600,.33],[1850,.44],[1900,.52],[1950,.65],[1990,.79],[2025,.9]];
-const esc=y=>alto?esc0(y):.17+.83*esc0(y);const esc0=y=>{for(let i=1;i<ES.length;i++)if(y<=ES[i][0]){const[a,p]=ES[i-1],[b,q]=ES[i];return p+(q-p)*(y-a)/(b-a)}return .9};
-const viv=()=>alto?.955:.965;const tiempo=()=>{const L=alto?LH:LW,A=alto?LW:LH,ks=Object.keys(F);
- ks.forEach((f,r)=>{const c=A*(.07+.93*(r+.5)/ks.length),ps=[],lim=A*.93/ks.length/2-10;
-  for(const t of N.filter(t=>t.f===f).sort((a,b)=>(a.y??9999)-(b.y??9999))){const u0=(t.y===null?viv():esc(t.y))*L;let best=null;
-   for(let i=0;i<60&&!best;i++){const du=Math.floor(i/9)*11*(i%2?1:-1),o=Math.ceil((i%9)/2)*20*(i%2?1:-1);if(Math.abs(o)>lim)continue;const p=[u0+du,c+o];if(ps.every(q=>(q[0]-p[0])**2+(q[1]-p[1])**2>330))best=p}
-   best=best||[u0,c];ps.push(best);t.T=alto?[best[1],best[0]]:best}});
- ticks=[[-500,'500 a. C.'],[1000,'1000'],[1600,'1600'],[1850,'1850'],[1900,'1900'],[1950,'1950'],[1990,'1990']].map(([y,l])=>[esc(y)*L,l]).concat([[viv()*L,'Vivas']])};
-const encaja=()=>{const top=64,pb=34,m=14;K=Math.min((W-2*m)/LW,(H-top-pb)/LH);X=(W-LW*K)/2;Y=top+(H-top-pb-LH*K)/2;K0=K};let K0=1;
-const coloca=(suave)=>{const k=vista==='fam'?'F':'T',ini=performance.now();cancelAnimationFrame(anim);
- for(const t of N)t.de=[t.x??t[k][0],t.y2??t[k][1]];
- if(!suave||matchMedia('(prefers-reduced-motion:reduce)').matches){for(const t of N)[t.x,t.y2]=t[k];return pinta()}
- const paso=now=>{const p=Math.min(1,(now-ini)/600),e=1-(1-p)**3;for(const t of N){t.x=t.de[0]+(t[k][0]-t.de[0])*e;t.y2=t.de[1]+(t[k][1]-t.de[1])*e}pinta();if(p<1)anim=requestAnimationFrame(paso)};anim=requestAnimationFrame(paso)};
-const normaliza=()=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const t of N){a=Math.min(a,t.F[0]);c=Math.max(c,t.F[0]);b=Math.min(b,t.F[1]);d=Math.max(d,t.F[1])}for(const t of N)t.F=[30+(t.F[0]-a)/(c-a)*(LW-60),50+(t.F[1]-b)/(d-b)*(LH-80)]};
+const esc0=y=>{for(let i=1;i<ES.length;i++)if(y<=ES[i][0]){const[a,p]=ES[i-1],[b,q]=ES[i];return p+(q-p)*(y-a)/(b-a)}return .9};
 
-/* dibujo */
-const activos=()=>{if(ruta)return new Set(ruta.map(r=>r.t));if(foco)return new Set([...foco.a,...foco.o].map(i=>T[i]));if(fam)return new Set(N.filter(t=>t.f===fam));if(sel)return new Set([sel,...sel.v.map(v=>v.o)]);return null};
-const pinta=()=>{if(!W)return;tinta();const d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);if(vista==='fam')for(const f in F){const m=N.filter(t=>t.f===f),x=X+K*m.reduce((s,t)=>s+t.x,0)/m.length,y=Y+K*m.reduce((s,t)=>s+t.y2,0)/m.length,R=K*250,c=tono(f),q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,c+Q.h);q.addColorStop(1,c+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,R,0,TAU);g.fill()}
- const ac=activos(),sx=t=>X+t.x*K,sy=t=>Y+t.y2*K,cajas=[],z=K/K0;
- if(vista==='tie'){g.font='500 13px "Figtree",sans-serif';g.lineWidth=1;for(const[p,l]of ticks){g.strokeStyle=Q.r;g.fillStyle=Q.s;g.beginPath();if(alto){const y=Y+p*K;g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.textAlign='left';g.fillText(l,6,y-4)}else{const x=X+p*K;g.moveTo(x,62);g.lineTo(x,H);g.stroke();g.textAlign='center';g.fillText(l,x,Math.max(76,Y+18))}}}
- const enR=(s,t)=>ruta&&ruta.some((r,i)=>i&&((ruta[i-1].t===s&&r.t===t)||(ruta[i-1].t===t&&r.t===s)));
- for(const{s,t,k}of E){let on=!ac?0:ruta?enR(s,t):foco||fam?ac.has(s)&&ac.has(t):s===sel||t===sel;
-  g.strokeStyle=on?(k==='!'?Q.d:k==='~'?Q.v:Q.t):Q.e;g.globalAlpha=on?(ruta?1:.8):ac?.09:.26;g.lineWidth=on?(ruta?3.5:1.6):.8;g.setLineDash(on&&k==='~'?[5,4]:[]);
-  const x1=sx(s),y1=sy(s),x2=sx(t),y2=sy(t),b=.12;g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo((x1+x2)/2+(y2-y1)*b,(y1+y2)/2-(x2-x1)*b,x2,y2);g.stroke()}
- g.setLineDash([]);
- for(const t of N){const on=!ac||ac.has(t),r=(2.6+Math.sqrt(t.v.length)*1.25)*Math.min(2,Math.max(.75,Math.sqrt(z)*(W<600?.75:1)));t.q=r;g.globalAlpha=on?1:.28;g.fillStyle=tono(t.f);g.beginPath();g.arc(sx(t),sy(t),t===sel&&!foco&&!fam&&!ruta?r+3:r,0,TAU);g.fill();if(t===sel){g.globalAlpha=1;g.strokeStyle=Q.t;g.lineWidth=1.5;g.beginPath();g.arc(sx(t),sy(t),r+6,0,TAU);g.stroke()}}
- g.globalAlpha=1;
- const txt=(s,x,y,font,col,al,fuerza)=>{g.font=font;const w=g.measureText(s).width,h=16;x=Math.max(4,Math.min(W-w-4,al==='c'?x-w/2:x));const c=[x-3,y-13,w+6,h+3];if(y<64||y>H-8)return 0;if(!fuerza&&cajas.some(b=>c[0]<b[0]+b[2]&&c[0]+c[2]>b[0]&&c[1]<b[1]+b[3]&&c[1]+c[3]>b[1]))return 0;cajas.push(c);g.textAlign='left';g.lineWidth=4;g.lineJoin='round';g.strokeStyle=Q.f;g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y);return 1};
- const corta=s=>s.length>30?s.slice(0,28).trim()+'…':s,rot=t=>{const x=sx(t),y=sy(t);if(x<0||x>W)return;const s=corta(t.n),f=(t===sel?'700':'500')+' 13px "Figtree",sans-serif';txt(s,x+t.q+5,y+4,f,Q.t)||txt(s,x,y-t.q-6,f,Q.t,'c')||txt(s,x,y+t.q+15,f,Q.t,'c')};
- if(ac)[...ac].sort((a,b)=>(b===sel)-(a===sel)||b.v.length-a.v.length).forEach(rot);
- for(const f in F){const m=N.filter(t=>t.f===f);let x,y;if(vista==='fam'){x=m.reduce((s,t)=>s+sx(t),0)/m.length;y=Math.min(...m.map(sy))-12}else if(alto){continue}else{x=X+8;y=m.reduce((s,t)=>s+sy(t),0)/m.length}
-  txt(F[f][0],x,Math.max(66,y),`${W<600?500:400} ${W<600?15:20}px Jost,Futura,sans-serif`,Q.t,vista==='fam'?'c':'l')}
- if(!ac||z>1.5)[...N].sort((a,b)=>b.v.length-a.v.length).slice(0,z>1.5?N.length:26).forEach(t=>{if(!ac||z>2.2)rot(t)})};
-const mide=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;const al=W/H<.95;if(al!==alto){alto=al;[LW,LH]=al?[1000,1350]:[Math.round(1000*Math.min(2,W/(H-98))),1000];fuerza();normaliza();tiempo();coloca()}encaja();pinta()};
-new ResizeObserver(mide).observe(cv);if(document.fonts)Promise.all(['400 20px Jost','500 13px Figtree','700 13px Figtree'].map(f=>document.fonts.load(f))).then(()=>pinta(),()=>{});
-new MutationObserver(()=>pinta()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>pinta());
-
-/* gestos */
-const zoom=(f,cx=W/2,cy=H/2)=>{const k=Math.max(K0*.8,Math.min(K0*8,K*f));X=cx-(cx-X)*k/K;Y=cy-(cy-Y)*k/K;K=k;cv.style.touchAction=K>K0*1.05?'none':'pan-y';pinta()};
-const pt=new Map();let mov=0,pin=0;
-const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointerdown',e=>{pt.set(e.pointerId,pos(e));if(pt.size===1)mov=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
-cv.addEventListener('pointermove',e=>{const p=pos(e),a=pt.get(e.pointerId);if(!a){cv.style.cursor=cerca(p,14)?'pointer':'grab';return}
- if(pt.size===2){pt.set(e.pointerId,p);const[u,v]=[...pt.values()],d=Math.hypot(u[0]-v[0],u[1]-v[1]);if(pin)zoom(d/pin,(u[0]+v[0])/2,(u[1]+v[1])/2);pin=d;mov=99;return}
- mov+=Math.abs(p[0]-a[0])+Math.abs(p[1]-a[1]);X+=p[0]-a[0];Y+=p[1]-a[1];pt.set(e.pointerId,p);pinta()});
-const cerca=(p,m)=>{let b=null,bd=m*m;for(const t of N){const d=(X+t.x*K-p[0])**2+(Y+t.y2*K-p[1])**2;if(d<bd){bd=d;b=t}}return b};
-cv.addEventListener('pointerup',e=>{const p=pos(e);if(pt.has(e.pointerId)&&pt.size===1&&mov<8){const t=cerca(p,24);t?elige(t.id):(limpia(),pinta())}pt.delete(e.pointerId);pin=0});
-cv.addEventListener('pointercancel',e=>{pt.delete(e.pointerId);pin=0});
-cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY*.01),...pos(e))},{passive:false});
-cv.addEventListener('dblclick',e=>zoom(1.8,...pos(e)));
-$('c-mas').onclick=()=>zoom(1.5);$('c-menos').onclick=()=>zoom(1/1.5);$('c-fit').onclick=()=>{limpia();encaja();cv.style.touchAction='pan-y';pinta()};
-const pon=v=>{vista=v;$('c-vf').setAttribute('aria-pressed',v==='fam');$('c-vt').setAttribute('aria-pressed',v==='tie');encaja();coloca(1)};
-$('c-vf').onclick=()=>pon('fam');$('c-vt').onclick=()=>pon('tie');
-
-/* selección */
-const aviso=s=>{$('c-aviso').innerHTML=s?`<span>${s}</span><button id="c-quita">Quitar</button>`:''};
-$('c-aviso').onclick=e=>{if(e.target.id==='c-quita'){limpia();pinta()}};
-const marcaF=()=>{for(const b of $('c-fams').children)b.setAttribute('aria-pressed',b.dataset.f===fam)};
-const limpia=()=>{foco=fam=ruta=null;sel=null;aviso('');marcaF()};
-const ficha=t=>{const g3=[['Hereda de',v=>v.k==='>'&&v.sale],['Influye en',v=>v.k==='>'&&!v.sale],['Discute con',v=>v.k==='!'],['Resuena con',v=>v.k==='~']];
- $('c-ficha').innerHTML=`<div class="fam"><span class="dot" style="--c:${F[t.f][1]}"></span>${F[t.f][0]}</div><h2>${t.n}</h2><p class="aut">${t.a}<br>${fecha(t)}, <button class="enl" data-l="${t.l.i}">${t.l.n}</button></p><p class="tesis">${t.d}</p>${leer(t)}`+g3.map(([l,q])=>{const v=t.v.filter(q);return v.length?`<h3>${l}</h3><div class="ts">${v.map(x=>chip(x.o)).join('')}</div>`:''}).join('');$('c-ficha').scrollTop=0};
-const elige=(id,h=1)=>{limpia();sel=T[id];ficha(sel);if(h)try{history.replaceState(null,'','#'+id)}catch{}
- const x=X+sel.x*K,y=Y+sel.y2*K;if(x<20||x>W-20||y<70||y>H-20){X+=W/2-x;Y+=H/2-y}pinta()};
-const alMapa=()=>$('mapa').scrollIntoView();
-addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;elige(b.dataset.id);if(!b.closest('#c-ficha'))(innerWidth<900?$('c-ficha'):$('mapa')).scrollIntoView()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(Object.hasOwn(T,h)){document.body.className='';elige(h,0)}});
-$('c-fams').innerHTML=Object.keys(F).map(f=>`<button class="t" data-f="${f}" aria-pressed="false" style="--c:${F[f][1]}"><i></i>${F[f][0]}</button>`).join('');
-$('c-fams').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=fam===b.dataset.f?null:b.dataset.f;limpia();fam=f;marcaF();pinta()};
-
-/* búsqueda */
 const halla=q=>{const w=nor(q).split(/\s+/).filter(Boolean);return N.filter(t=>w.every(x=>t.b.includes(x))).sort((a,b)=>nor(b.n+b.a).includes(w[0])-nor(a.n+a.a).includes(w[0])||b.v.length-a.v.length)};
-$('c-q').oninput=e=>{const q=e.target.value.trim(),r=q?halla(q).slice(0,7):[];$('c-res').hidden=!q;$('c-res').innerHTML=r.map(t=>`<button data-id="${t.id}">${t.n}<small>${t.a}</small></button>`).join('')||'<p style="padding:12px;margin:0">Ninguna teoría coincide.</p>'};
-$('c-q').onkeydown=e=>{if(e.key==='Enter')$('c-res').querySelector('button')?.click();if(e.key==='Escape')$('c-res').hidden=true};
-addEventListener('click',e=>{if(!e.target.closest('#c-q'))$('c-res').hidden=true});
 
 /* camino */
 const op=Object.keys(F).map(f=>`<optgroup label="${F[f][0]}">${N.filter(t=>t.f===f).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(t=>`<option value="${t.id}">${t.n}</option>`).join('')}</optgroup>`).join('');
 $('c-de').innerHTML=$('c-a').innerHTML=op;$('c-de').value='descartes';$('c-a').value='kawsaksacha';
 const busca=(a,b)=>{const p=new Map([[a,null]]),q=[a];while(q.length){const t=q.shift();if(t===b){const r=[];for(let x=t;x;x=p.get(x)?.t)r.unshift({t:x,v:p.get(x)?.v});return r}for(const v of t.v)if(!p.has(v.o)){p.set(v.o,{t,v});q.push(v.o)}}return null};
 const verbo=v=>v.k==='~'?'resuena con':v.k==='!'?(v.sale?'discute a':'recibe la crítica de'):v.sale?'hereda de':'influye en';
-let rt;const calc=()=>{rt=busca(T[$('c-de').value],T[$('c-a').value]);$('c-ver').disabled=!rt;$('c-ruta').innerHTML=rt?rt.map(r=>`<li>${r.v?verbo(r.v):''} ${chip(r.t)}</li>`).join(''):'<li>No hay camino entre estas dos: forman parte de grupos que la red todavía no conecta.</li>'};
+let rt;const calc=()=>{rt=busca(T[$('c-de').value],T[$('c-a').value]);$('c-ruta').innerHTML=rt?rt.map(r=>`<li>${r.v?verbo(r.v):''} ${chip(r.t)}</li>`).join(''):'<li>No hay camino entre estas dos: todavía no hay quien las una.</li>'};
 $('c-de').onchange=$('c-a').onchange=calc;calc();
-$('c-ver').onclick=()=>{limpia();ruta=rt;encaja();aviso(`Camino: ${rt[0].t.n} → ${rt.at(-1).t.n}`);pinta();alMapa()};
 
 /* síntesis */
-$('c-sin').innerHTML=SINTESIS.map((s,i)=>`<article><h3>${s.t}</h3><p>${s.d}</p><div><h4>Se apoya en</h4><div class="ts">${s.a.map(x=>chip(T[x])).join('')}</div></div><div class="ob"><h4>La objeción más fuerte</h4><p>${s.ot}</p><div class="ts">${s.o.map(x=>chip(T[x])).join('')}</div></div><button class="btn" data-s="${i}">Ver en el mapa</button></article>`).join('');
-$('c-sin').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;limpia();foco=SINTESIS[b.dataset.s];encaja();$('c-ficha').innerHTML=`<div class="fam">Proposición</div><h2>${foco.t}</h2><p class="tesis" style="margin-top:12px">${foco.d}</p><h3>Se apoya en</h3><div class="ts">${foco.a.map(x=>chip(T[x])).join('')}</div><h3>La cuestionan</h3><div class="ts">${foco.o.map(x=>chip(T[x])).join('')}</div>`;aviso(foco.t);pinta();alMapa()};
+$('c-sin').innerHTML=SINTESIS.map((s,i)=>`<article><h3>${s.t}</h3><p>${s.d}</p><div><h4>Se apoya en</h4><div class="ts">${s.a.map(x=>chip(T[x])).join('')}</div></div><div class="ob"><h4>La objeción más fuerte</h4><p>${s.ot}</p><div class="ts">${s.o.map(x=>chip(T[x])).join('')}</div></div></article>`).join('');
 
 /* catálogo */
 const EP=[['Tradición viva',t=>t.y===null],['Antigüedad, hasta 500',t=>t.y!==null&&t.y<=500],['Edad Media, 501 a 1499',t=>t.y>500&&t.y<1500],['Siglos XVI a XVIII',t=>t.y>=1500&&t.y<=1800],['Siglo XIX',t=>t.y>1800&&t.y<=1900],['1901 a 1950',t=>t.y>1900&&t.y<=1950],['1951 a 2000',t=>t.y>1950&&t.y<=2000],['Siglo XXI',t=>t.y>2000]],nn=q=>` (${N.filter(q).length})`;
@@ -1293,7 +1222,7 @@ $('c-gx').onclick=toca_;$('c-gt').oninput=e=>{alto_();tu=e.target.value/1000;gpo
 const VI={'América Latina':[-6,-70],'Norteamérica':[40,-95],Europa:[46,8],'África':[6,16],Asia:[26,92],'Oceanía':[-26,145]};
 $('c-gv').innerHTML=Object.keys(VI).map(k=>`<button class="t" data-v="${k}">${k}</button>`).join('');$('c-gv').onclick=e=>{const b=e.target.closest('[data-v]');if(b){alto_();gira(...VI[b.dataset.v])}};
 const lugar=l=>{alto_();gsel=l;if(!vis(l).length){tu=1;$('c-gt').value=1000}tabl();gira(Math.max(-50,Math.min(60,l.la)),l.lo)};
-addEventListener('click',e=>{if(e.target.id==='c-gq'){gsel=null;gpon();return}const b=e.target.closest('[data-l]');if(b){lugar(L[b.dataset.l]);if(!b.closest('#globo'))$('globo').scrollIntoView()}});
+addEventListener('click',e=>{if(e.target.id==='c-gq'){gsel=null;gpon();return}const b=e.target.closest('[data-l]');if(b){if(!b.closest('#globo'))ve('mundo');lugar(L[b.dataset.l])}});
 let ga=null,gm=0;const gp=e=>{const r=gc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 gc.addEventListener('pointerdown',e=>{ga=gp(e);gm=0;cancelAnimationFrame(giro);try{gc.setPointerCapture(e.pointerId)}catch{}});
 gc.addEventListener('pointermove',e=>{if(!ga)return;const p=gp(e),k=100/Math.min(gw,gh);gm+=Math.abs(p[0]-ga[0])+Math.abs(p[1]-ga[1]);lo0-=(p[0]-ga[0])*k;la0=Math.max(-75,Math.min(75,la0+(p[1]-ga[1])*k));ga=p;globo()});
@@ -1316,14 +1245,18 @@ const sv=N.map((t,i)=>{const w=t.v.filter(v=>v.k!=='!').map(v=>pv[v.o.ix]);retur
 DK.forEach((k,d)=>{const m=sv.reduce((s,x)=>s+x[d],0)/N.length,e=Math.sqrt(sv.reduce((s,x)=>s+(x[d]-m)**2,0)/N.length);for(const x of sv)x[d]=(x[d]-m)/e});
 N.forEach((t,i)=>{const h=Math.hypot(...sv[i]);V.set(t,sv[i].map(x=>x/h))});
 const PR=[
-['¿Qué pregunta te acompaña más?',[['Cómo hace el cerebro para que yo sienta algo',{cie:2,cue:1}],['Quién soy yo, en el fondo',{yo:2,raz:1}],['Por qué nos cuesta tanto vivir juntos',{com:2.4}],['Si todo está conectado',{cos:2,con:1}],['Qué hay detrás de lo que se ve',{sim:2.4}]]],
-['Para creer en algo, necesitas…',[['Un experimento que se pueda repetir',{cie:2.4}],['Un argumento que aguante objeciones',{raz:2.4}],['Haberlo vivido',{con:1.4,cue:1.4}],['Que una comunidad lo haya sostenido por generaciones',{ter:1.6,com:1.2}]]],
-['Cuando buscas claridad…',[['Me muevo: camino, entreno, bailo',{cue:2.6}],['Me quedo en silencio',{con:2.6}],['Lo converso con alguien',{com:2.4}],['Escribo, leo o hago un esquema',{raz:1.6,yo:1}],['Miro mis sueños y los símbolos que se repiten',{sim:2,yo:.8}]]],
-['¿A qué lugar entrarías primero?',[['Un laboratorio encendido de noche',{cie:2.4}],['Una maloca alrededor del fuego',{ter:2.4,com:.6}],['Una biblioteca antigua',{raz:2,cos:.5}],['Un taller con robots a medio armar',{tec:2.6}],['El estudio de un alquimista',{sim:2.6}]]],
-['Lo que llamas «yo» se parece más a…',[['Un cuerpo que siente',{cue:2.4}],['Una historia que se va contando',{yo:2.4,com:.4}],['Un programa que corre',{tec:2.4}],['Una ola en el mar',{cos:2.2,con:.8}]]],
-['¿Se puede comparar una máquina con un ser humano?',[['Sí, pensar es procesar información',{tec:2.4,raz:.4}],['No, le falta un cuerpo que sienta',{cue:2.2,cie:.4}],['Me importa más cómo nos cambia la vida',{com:2.4}],['Quizá, si todo lo que existe tiene algo de consciencia',{cos:2.4}]]],
+['¿Qué pregunta vuelve cuando todo se queda en silencio?',[['¿Cómo es posible que esto que soy pueda sentir?',{cie:2,cue:1}],['¿Quién sería yo sin mi historia?',{yo:2.2,raz:.6}],['¿Por qué nos hacemos daño si nos necesitamos?',{com:2.4}],['¿Dónde termino yo y dónde empieza lo demás?',{cos:2,con:1}],['¿Qué hay detrás de lo que se deja ver?',{sim:2.4}]]],
+['Cuando se te rompe una certeza, ¿a dónde vas primero?',[['A buscar pruebas',{cie:2.4}],['A revisar mis razones, una por una',{raz:2.4}],['Al silencio, sin apurarme a reemplazarla',{con:2.6}],['A hablar con alguien que me conoce',{com:1.8,yo:.6}],['A lo que me enseñaron mis mayores',{ter:2,com:.6}]]],
+['¿Dónde se guarda lo que has vivido?',[['En el cuerpo: en cómo respiro y cómo me paro',{cue:2.6}],['En el cerebro, en huellas que cambian al recordarlas',{cie:2.4}],['En lo que cuento de mí',{yo:2.4}],['En quienes lo recuerdan conmigo',{com:2.2}],['En los lugares donde pasó',{ter:2.4}]]],
+['Si mañana despertaras sin memoria, ¿qué seguiría siendo tuyo?',[['Mi manera de sentir y de moverme',{cue:2.2}],['Nada: soy lo que recuerdo',{yo:2.4}],['La consciencia que mira, aunque no sepa mi nombre',{con:1.6,cos:1.4}],['El lugar que ocupo en la vida de otros',{com:2.2}],['La forma en que proceso el mundo, como un sistema sin sus datos',{tec:2.4}]]],
+['¿Qué haces con lo que te duele?',[['Escucho qué me pide el cuerpo',{cue:2.4}],['Lo observo hasta que cambia',{con:2.4}],['Lo pongo en palabras',{yo:2,raz:.6}],['Busco a los míos',{com:2.2}],['Lo leo como una señal de algo más hondo',{sim:2.2,cos:.5}]]],
+['¿Qué tiene que pasar para que digas «esto es verdad»?',[['Que otros lo repitan y les dé lo mismo',{cie:2.4}],['Que resista la mejor objeción',{raz:2.4}],['Que haberlo vivido me haya transformado',{con:1.6,cue:1.2}],['Que haya cuidado la vida de un pueblo por generaciones',{ter:2,com:.6}],['Que aparezca en los mitos de gentes que nunca se conocieron',{sim:2.2}]]],
+['¿Se puede comparar una máquina con un ser humano?',[['Sí: pensar es organizar información, sin importar en qué',{tec:2.4,raz:.4}],['No: una máquina no tiene nada que perder',{cue:2.2,cie:.4}],['Me importa más en qué nos convertimos al usarla',{com:2.4}],['Quizá, si todo lo que existe siente un poco',{cos:2.4}]]],
 ['¿Un río puede ser alguien?',[['Sí, y hay pueblos que lo saben hace mucho',{ter:2.6}],['Es un sistema vivo, pero no alguien',{cie:1.4,tec:1}],['Solo como metáfora',{raz:1.8,yo:.6}],['Depende de cómo nos relacionemos con él',{com:1.4,ter:1.2}]]],
-['¿Qué te gustaría llevarte de aquí?',[['Entender cómo funciona',{cie:1.6,raz:1.2}],['Vivir con más calma',{con:2.6}],['Conocerme mejor',{yo:2.6}],['Razones para cambiar algo afuera',{com:2,ter:.8}],['Una clave para leer lo oculto',{sim:2.4}]]]];
+['Si pudieras sentarte una noche a escuchar, ¿a quién buscarías?',[['A quien estudia qué pasa en un cerebro dormido',{cie:2.4}],['A una mayora junto al fuego',{ter:2.4,com:.6}],['A quien lleva años en silencio',{con:2.6}],['A quien intenta construir una mente',{tec:2.6}],['A quien descifra símbolos antiguos',{sim:2.6}]]],
+['La libertad, para ti, se parece a…',[['Poder dar razones de lo que elijo',{raz:2.4}],['No dejarme arrastrar por lo que pienso',{con:2.4}],['Algo que solo existe si los demás también la tienen',{com:2.4}],['Quizá una sensación que llega después de que el cerebro decide',{cie:2,tec:.5}],['Dejar de sentirme separado',{cos:2.4}]]],
+['¿Qué parte de ti todavía no conoces?',[['La que aparece en los sueños',{yo:1.6,sim:1.2}],['La que mi cuerpo sabe y yo no',{cue:2.4}],['La que los demás ven antes que yo',{com:2}],['Los patrones que repito sin elegirlos',{tec:1.8,yo:.8}],['La que no es solo mía',{cos:2.2}]]],
+['¿Para qué quieres conocerte?',[['Para entender',{cie:1.2,raz:1.8}],['Para vivir con más calma',{con:2.4}],['Para reconciliarme con mi historia',{yo:2.6}],['Para servirles mejor a otros',{com:2,ter:.8}],['Para encontrar mi lugar en algo más grande',{cos:2,sim:.8}]]]];
 const RS=Array(PR.length).fill(null);let np=-1;
 const perfil=()=>{const u=DK.map(()=>0);RS.forEach((a,i)=>{if(a===null)return;const O=PR[i][1];DK.forEach((k,d)=>u[d]+=(O[a][1][k]||0)-O.reduce((s,o)=>s+(o[1][k]||0),0)/O.length)});const h=Math.hypot(...u);return h?u.map(x=>x/h):null};
 const puntaje=u=>N.map(t=>[t,V.get(t).reduce((s,x,d)=>s+x*u[d],0)]);
@@ -1335,21 +1268,16 @@ const INI=$('c-paso').innerHTML,en=$('entrada');
 /* escena de la entrada: noche, mundo y puerta, en un solo lienzo */
 const pu=$('c-puerta'),nc=$('c-noche'),h=nc.getContext('2d'),QM=matchMedia('(prefers-reduced-motion:reduce)');
 const ES3=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x**3:1-(-2*x+2)**3/2},mz=(a,b,k)=>a+(b-a)*k,rn=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},TD=t=>F[t.f][1].slice(11,-1).split(',');
-let ab=0,abO=0,luz=N.map(()=>.5),luO=luz.slice(),esc_='pre',e0=0,mun=0,pta=0,cru=0,ult_=0,raf=0,LN=null;
-const CS=uni(5.3,-73.8);for(const t of N)t.dc=Math.acos(Math.max(-1,Math.min(1,t.l.v[0]*CS[0]+t.l.v[1]*CS[1]+t.l.v[2]*CS[2])));
+let ab=0,abO=0,luz=N.map(()=>.5),luO=luz.slice(),esc_='pre',pta=0,cru=0,ult_=0,raf=0,LN=null;
 const foco_=(x,y,z,c,a,R)=>{if(a<=0||z<=0)return;const k=h.createRadialGradient(x,y,0,x,y,z*R);k.addColorStop(0,c+'aa');k.addColorStop(.25,c+'40');k.addColorStop(1,c+'00');h.globalAlpha=a;h.fillStyle=k;h.beginPath();h.arc(x,y,z*R,0,TAU);h.fill();h.fillStyle=c;h.beginPath();h.arc(x,y,z,0,TAU);h.fill()};
 const cuadro=now=>{const r=nc.getBoundingClientRect(),d=Math.min(1.75,devicePixelRatio||1),W=r.width,H=r.height;if(!W)return;if(nc.width!==Math.round(W*d)||nc.height!==Math.round(H*d)){nc.width=Math.round(W*d);nc.height=Math.round(H*d)}
- const dt=Math.min(.06,(now-ult_)/1000||0),T_=now/1000,S=esc_==='pre'?(now-e0)/1000:99,q_=QM.matches;ult_=now;
- const mo=esc_==='pre'&&S>3.6&&S<8.4?1:0,po=esc_==='pre'?(S>8.2?1:0):1;mun+=(mo-mun)*Math.min(1,dt*(mo?1.1:2.2));pta+=(po-pta)*(q_?1:Math.min(1,dt*1.8));const ob=esc_==='pre'?0:abO;ab+=(ob-ab)*(q_?1:Math.min(1,dt*3));luz.forEach((x,i)=>luz[i]=x+(luO[i]-x)*(q_?1:Math.min(1,dt*3)));if(esc_==='cruza')cru=Math.min(1,cru+dt/1.5);
+ const dt=Math.min(.06,(now-ult_)/1000||0),T_=now/1000,q_=QM.matches;ult_=now;if(esc_==='pre'&&!pausa&&!document.hidden)hT+=dt;const S=esc_==='pre'?hT:99;if(esc_==='pre'&&hT>FIN){titulo()}
+ const po=esc_==='pre'?(S>H8+2.2?1:0):1;pta+=(po-pta)*(q_?1:Math.min(1,dt*1.8));const ob=esc_==='pre'?0:abO;ab+=(ob-ab)*(q_?1:Math.min(1,dt*3));luz.forEach((x,i)=>luz[i]=x+(luO[i]-x)*(q_?1:Math.min(1,dt*3)));if(esc_==='cruza')cru=Math.min(1,cru+dt/1.5);
  h.setTransform(d,0,0,d,0,0);h.globalAlpha=1;let g_=h.createLinearGradient(0,0,0,H);g_.addColorStop(0,'#070b18');g_.addColorStop(.6,'#0e1530');g_.addColorStop(1,'#1d2142');h.fillStyle=g_;h.fillRect(0,0,W,H);
  h.fillStyle='#dfe6ff';for(let i=0;i<150;i++){h.globalAlpha=(.12+.5*rn(i))*(.65+.35*Math.sin(T_*(.5+rn(i+50)*1.3)+i));h.beginPath();h.arc(rn(i+7)*W,(rn(i+77)*H-T_*2.4*rn(i+4)+H*9)%H,.5+1.1*rn(i+31),0,TAU);h.fill()}
  const pr=pu.getBoundingClientRect(),bx=pr.left-r.left+pr.width/2,by=pr.top-r.top,k=esc_==='pre'?0:1;LN=LN===null?k:mz(LN,k,q_?1:Math.min(1,dt*2.2));
  const cx=mz(W/2,bx,LN),Hh=mz(Math.min(H*.5,W*1.15),pr.height-10,LN),y1=mz(H*.63,by+pr.height,LN),lat=1+.16*Math.exp(-((T_*1.05)%1)*5)+.09*Math.exp(-((T_*1.05+.78)%1)*6);
- /* mundo */
- let ux=W/2,uy=H*.45;if(mun>.01&&esc_==='pre'){const z=ES3((S-3.6)/2.6),R=Math.exp(mz(Math.log(Math.max(W,H)*4),Math.log(Math.min(W*.42,H*.33)),z)),la=mz(5.3,14,z)*RAD,lo=(-73.8+ES3((S-5)/4.5)*60)*RAD,gy=H*.43;const po_=v=>{const x=v[0]*Math.cos(-lo)+v[2]*Math.sin(-lo),zz=-v[0]*Math.sin(-lo)+v[2]*Math.cos(-lo);return[W/2+x*R,gy-(v[1]*Math.cos(la)-zz*Math.sin(la))*R,v[1]*Math.sin(la)+zz*Math.cos(la)]};
-  const a=mun*Math.min(1,z*2);h.globalAlpha=a;g_=h.createRadialGradient(W/2,gy,R*.82,W/2,gy,R*1.2);g_.addColorStop(0,'#5f82dc00');g_.addColorStop(.42,'#5f82dc55');g_.addColorStop(1,'#5f82dc00');h.fillStyle=g_;h.beginPath();h.arc(W/2,gy,R*1.2,0,TAU);h.fill();h.fillStyle='#0c142d';h.beginPath();h.arc(W/2,gy,R,0,TAU);h.fill();
-  h.fillStyle='#7288c9';for(const v of SU){const p=po_(v);if(p[2]<.02||p[0]<0||p[0]>W||p[1]<0||p[1]>H)continue;h.globalAlpha=mun*(.12+.45*p[2]);h.fillRect(p[0],p[1],1.6,1.6)}
-  for(const t of N){const o=Math.max(0,Math.min(1,(S-5-t.dc*.9-rn(t.ix)*.4)*2));if(!o)continue;const p=po_(t.l.v);if(p[2]>0)foco_(p[0],p[1],1.7+2.5*(1-o),TD(t)[1],mun*o*Math.min(1,p[2]*4),4.5)}const p=po_(CS);ux=p[0];uy=p[1]}
+ let ux=W/2,uy=H*.45;if(esc_==='pre'){const p=historia(W,H,S,dt,T_);ux=p[0];uy=p[1]}
  /* puerta */
  if(pta>.01){const zc=Math.exp(ES3(cru)*3),Wm=Math.min(Hh*.72,(esc_==='pre'?W*.8:pr.width*.94)),w=(6+Wm*(.12*(esc_==='pre'?.2:1)+.86*ab))*zc,hh=Hh*zc,b=y1+(hh-Hh)*.5,X0=mz(cx,W/2,ES3(cru)),ar=()=>{const R=Math.min(w/2,hh/2);h.beginPath();h.moveTo(X0-w/2,b);h.lineTo(X0-w/2,b-hh+R);h.arc(X0,b-hh+R,R,Math.PI,0);h.lineTo(X0+w/2,b);h.closePath()};
   h.globalAlpha=pta;g_=h.createRadialGradient(X0,b-hh*.5,10,X0,b-hh*.5,Hh*(.7+ab*.6)*zc);g_.addColorStop(0,'#ffcf8677');g_.addColorStop(.5,'#ff9e6b20');g_.addColorStop(1,'#ff9e6b00');h.fillStyle=g_;h.fillRect(0,0,W,H);
@@ -1358,17 +1286,61 @@ const cuadro=now=>{const r=nc.getBoundingClientRect(),d=Math.min(1.75,devicePixe
   if(w>24){h.save();ar();h.clip();for(const t of N){const L=luz[t.ix],R=Math.sqrt((t.lug+.5)/N.length),a=t.lug*2.39996,x=X0+Math.cos(a)*R*Wm*.52*zc,y=b-hh*.5+Math.sin(a)*R*hh*.52+Math.sin(T_+t.ix)*2,z=(1.3+4.6*L*L)*Math.max(.6,Hh/640)*Math.min(3,zc**.6),c=TD(t)[0];if(x<X0-w/2-20||x>X0+w/2+20||y<0||y>H)continue;h.globalAlpha=pta*(.25+.75*L)*(1-cru*.6);h.fillStyle=c;if(L>.6){h.globalAlpha*=.3;h.beginPath();h.arc(x,y,z*2.4,0,TAU);h.fill();h.globalAlpha=pta*(1-cru*.6)}h.beginPath();h.arc(x,y,z,0,TAU);h.fill()}h.restore()}
   if(cru){h.globalAlpha=ES3(cru*1.6-.6);h.fillStyle='#eaf0fa';h.fillRect(0,0,W,H)}}
  /* la luz que busca */
- if(esc_==='pre'){const a=Math.min(1,Math.max(0,(S-.3)/1.3)),kk=ES3((S-8.2)/1.8);const x=mz(ux,W/2,kk),y=mz(uy,y1+Math.min(44,H*.06),kk);foco_(x,y,(mun>.4?4.5:7.5)*(kk?1:1)*lat,'#ffdf9a',a,mz(9,5,Math.min(1,mun*2)));if(S<4)for(const o of[0,.5]){const b=(T_*.525+o)%1;h.globalAlpha=(1-b)**2*.35*a*(1-ES3((S-3.2)/.8));h.strokeStyle='#ffdf9a';h.lineWidth=1.2;h.beginPath();h.arc(x,y,12+b*150,0,TAU);h.stroke()}}
+ if(esc_==='pre'){const f8=S>=H8,a=f8?Math.min(1,(S-H8)/1.6):Math.min(1,Math.max(0,(S-.3)/1.3))*(1-ES3((S-4.6)/1.6)),kk=ES3((S-H8-2.2)/1.8),x=mz(ux,W/2,kk),y=mz(uy,y1+Math.min(44,H*.06),kk);foco_(x,y,(f8?9:7.5)*lat,'#ffdf9a',a,9);if(!q_&&a>.02&&!kk)for(const o of[0,.5]){const b=(T_*.525+o)%1;h.globalAlpha=(1-b)**2*.35*a;h.strokeStyle='#ffdf9a';h.lineWidth=1.2;h.beginPath();h.arc(x,y,12+b*150,0,TAU);h.stroke()}}
  h.globalAlpha=1};
-const bucle=now=>{cancelAnimationFrame(raf);if(document.body.className!=='entra'||en.classList.contains('fin'))return;cuadro(now);if(QM.matches&&esc_!=='cruza')return;raf=requestAnimationFrame(bucle)};
+const bucle=now=>{cancelAnimationFrame(raf);if(document.body.className!=='entra'||en.classList.contains('fin'))return;cuadro(now);if(QM.matches&&esc_==='puerta')return;raf=requestAnimationFrame(bucle)};
 const abre=()=>{const n=RS.filter(x=>x!==null).length,u=perfil();abO=.1+.9*n/PR.length;if(u){const P=puntaje(u).sort((a,b)=>b[1]-a[1]);P.forEach(([t],i)=>luO[t.ix]=Math.max(.06,1-Math.pow(i/N.length,.55)))}else luO.fill(.5);requestAnimationFrame(bucle)};
 new ResizeObserver(()=>requestAnimationFrame(bucle)).observe(nc);
-const VZ=[[.9,'Hay búsquedas que no se detienen.'],[4.6,'En otro lugar, alguien camina lo mismo.'],[8.9,'Y toda puerta se cruza más de una vez.']];let vt=[];
-const titulo=()=>{vt.forEach(clearTimeout);vt=[];$('c-voz').className='';esc_='puerta';en.classList.remove('pre');try{sessionStorage.setItem('umbral-intro','1')}catch{}requestAnimationFrame(bucle)};
-const intro=()=>{let v=0;try{v=sessionStorage.getItem('umbral-intro')}catch{}if(v||QM.matches){en.className='';return titulo()}en.className='pre';esc_='pre';e0=performance.now();VZ.forEach(([a,x],i)=>{vt.push(setTimeout(()=>{$('c-voz').textContent=x;$('c-voz').className='on'},a*1000));vt.push(setTimeout(()=>$('c-voz').className='',(a+2.9)*1000))});vt.push(setTimeout(titulo,12300));requestAnimationFrame(bucle)};
+/* ---- La historia: el mapa se enciende por épocas ---- */
+let LW=1600,LH=1000,alto=null;
+const ANC={clasica:[.47,.5],esoterica:[.72,.5],mente:[.36,.2],neuro:[.13,.3],computo:[.13,.72],cuerpo:[.37,.8],psique:[.64,.18],contemplativa:[.87,.3],territorio:[.87,.74],sociedad:[.62,.84]};
+const ANT={clasica:[.45,.45],esoterica:[.55,.68],mente:[.25,.26],neuro:[.25,.08],computo:[.75,.08],psique:[.76,.27],cuerpo:[.2,.52],sociedad:[.8,.58],contemplativa:[.22,.8],territorio:[.76,.88]};
+const fuerza=()=>{const A=alto?ANT:ANC,cn={};
+ for(const t of N){const i=cn[t.f]=(cn[t.f]||0)+1,r=17*Math.sqrt(i),h=i*2.39996;t.px=A[t.f][0]*LW+r*Math.cos(h);t.py=A[t.f][1]*LH+r*Math.sin(h);t.vx=t.vy=0}
+ for(let q=0;q<240;q++){const al=1-q/240;
+  for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.px-b.px,dy=a.py-b.py,d2=dx*dx+dy*dy+.1;if(d2>22000)continue;const f=(a.f===b.f?620:1050)/d2*al,m=d2<1300?1.9:1;dx*=f*m/9;dy*=f*m/9;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}}
+  for(const{s,t}of E){const w=(s.f===t.f?.012:.0022)*al,dx=t.px-s.px,dy=t.py-s.py;s.vx+=dx*w;s.vy+=dy*w;t.vx-=dx*w;t.vy-=dy*w}
+  for(const t of N){t.vx+=(A[t.f][0]*LW-t.px)*.022*al;t.vy+=(A[t.f][1]*LH-t.py)*.022*al;t.vx*=.6;t.vy*=.6;t.px+=t.vx;t.py+=t.vy}}
+ for(const t of N)t.F=[t.px,t.py]};
+const normaliza=()=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const t of N){a=Math.min(a,t.F[0]);c=Math.max(c,t.F[0]);b=Math.min(b,t.F[1]);d=Math.max(d,t.F[1])}for(const t of N)t.F=[30+(t.F[0]-a)/(c-a)*(LW-60),50+(t.F[1]-b)/(d-b)*(LH-80)]};
+
+
+const HN=[[5,'Todo empieza con alguien que se pregunta quién es.'],
+[7,'Primero fue la palabra junto al fuego. La tierra, los sueños y los mayores enseñaban a vivir.',t=>t.y===null],
+[7,'En India, en China, en Grecia, otros miraron hacia adentro y lo dejaron escrito.',t=>t.y!==null&&t.y<=500],
+[6.5,'Místicas, alquimistas y sabios guardaron la pregunta en símbolos y oraciones.',t=>t.y>500&&t.y<1600],
+[6.5,'Un día alguien dudó de todo, y lo único que quedó en pie fue la duda.',t=>t.y>=1600&&t.y<1880],
+[6.5,'Otros buscaron debajo: en los sueños, en el cuerpo, en lo que callamos.',t=>t.y>=1880&&t.y<1950],
+[6.5,'Después quisimos verla por dentro: neuronas, máquinas, redes.',t=>t.y>=1950],
+[7.5,'Se heredan, se discuten, se responden. Más de trescientas voces y una sola conversación.'],
+[6.5,'Falta una voz. La tuya.']];
+let hs=0;for(const c of HN){c.i=hs;hs+=c[0]}const FIN=hs,H8=HN[8].i;
+HN.forEach((c,k)=>{if(!c[2])return;const m=N.filter(c[2]).sort((a,b)=>(a.y??0)-(b.y??0)||rn(a.ix)-rn(b.ix));m.forEach((t,i)=>{t.cap=k;t.on=c.i+.4+i/m.length*(c[0]-2.4)});const v=new Set;c.R=[...m].sort((a,b)=>b.v.length-a.v.length).filter(t=>{const r=t.rt=(k===1?t.n:t.a).split(/[,;(]| y /)[0].trim();return r.length<24&&!v.has(r)&&v.add(r)}).slice(0,9)});
+for(const t of N)t.la=0;
+let hT=0,pausa=0,cap=-1,cam=null,hn=null,HP=null;const LUZ={};
+const brillo=c=>{if(LUZ[c])return LUZ[c];const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#ffffff');r.addColorStop(.14,c);r.addColorStop(.3,c+'66');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,64,64);return LUZ[c]=s};
+const traza=(W,H)=>{const al=W/H<.95;if(al!==alto){alto=al;[LW,LH]=al?[1000,1350]:[Math.round(1000*Math.min(2,W/(H-150))),1000];fuerza();normaliza();cam=null;HN.forEach(c=>{const m=c[2]?N.filter(c[2]):N;c.C=[m.reduce((s,t)=>s+t.F[0],0)/m.length,m.reduce((s,t)=>s+t.F[1],0)/m.length]})}};
+const historia=(W,H,S,dt,T_)=>{traza(W,H);let k=HN.findIndex(c=>S<c.i+c[0]);if(k<0)k=8;
+ if(k!==cap){cap=k;const v=$('c-voz');v.className='';setTimeout(()=>{if(cap===k&&en.classList.contains('pre')){v.textContent=HN[k][1];v.className='on'}},k?450:300);[...$('c-prog').children].forEach((x,i)=>x.className=i<k?'ya':i===k?'va':'');if(son)grado([4,5,6,7,8,9,10,8,11][k])}
+ $('c-prog').children[k].style.setProperty('--p',Math.min(1,(S-HN[k].i)/HN[k][0]));
+ const Kb=Math.min(W*.93/LW,(H-190)/LH),me=[LW/2,LH/2],z=QM.matches?1:k===0?2.6:k<7?(W<700?1.3:1.42):k===7?1:.94,C=QM.matches||k===0||k>6?me:HN[k].C.map((x,i)=>me[i]+(x-me[i])*.72);
+ if(!cam)cam=[C[0],C[1],z];const e=1-Math.exp(-dt*1.25);cam[0]+=(C[0]-cam[0])*e;cam[1]+=(C[1]-cam[1])*e;cam[2]+=(z-cam[2])*e;
+ const K=Kb*cam[2],ox=W/2-cam[0]*K,oy=(H-135)/2-cam[1]*K,ap=1-.72*ES3((S-H8)/2)-.28*ES3((S-H8-2.2)/1.6);HP={K,ox,oy,S};
+ const li=t=>Math.max(0,Math.min(1,(S-t.on)*1.7));h.lineWidth=1;
+ for(const{s,t,k:q_}of E){const o=Math.min(li(s),li(t));if(!o)continue;const n=Math.max(0,1-(S-Math.max(s.on,t.on))/2.2),f7=k===7?Math.min(1,(S-HN[7].i)/1.5):k===8?1:0;h.globalAlpha=ap*o*(.10+.4*n*(k<7)+.22*f7);h.strokeStyle=q_==='!'?'#e8929a':q_==='~'?'#7fcfc3':'#c9d4ff';const x1=ox+s.F[0]*K,y1=oy+s.F[1]*K,x2=ox+t.F[0]*K,y2=oy+t.F[1]*K,b=.12,mx=(x1+x2)/2+(y2-y1)*b,my=(y1+y2)/2-(x2-x1)*b;h.beginPath();h.moveTo(x1,y1);h.quadraticCurveTo(mx,my,x2,y2);h.stroke();
+  if(f7&&(s.ix+t.ix)%3===0){const u=(T_*.32+rn(s.ix+t.ix*3))%1,w=1-u;h.globalAlpha=ap*f7*Math.sin(u*Math.PI)*.95;h.fillStyle='#ffe9c4';h.beginPath();h.arc(w*w*x1+2*w*u*mx+u*u*x2,w*w*y1+2*w*u*my+u*u*y2,1.7,0,TAU);h.fill()}}
+ for(const t of N){const o=li(t);if(!o)continue;const x=ox+t.F[0]*K,y=oy+t.F[1]*K;if(x<-40||x>W+40||y<-40||y>H+40)continue;const nu=Math.max(0,1-(S-t.on)/1.4),ac=k===t.cap||k>6,r=(4+Math.sqrt(t.v.length)*2.5)*Math.min(1.25,Math.max(.8,K*1.5))*(1+1.3*nu)*(t===hn?1.8:1);h.globalAlpha=ap*o*(ac?1:.5);h.drawImage(brillo(TD(t)[1]),x-r*2,y-r*2,r*4,r*4)}
+ h.font=`500 ${W<700?14:15}px Figtree,sans-serif`;h.textAlign='left';h.lineJoin='round';const cj=[];let nn_=0;for(let j=1;j<7;j++)for(const t of HN[j].R){let ver=0;const x=ox+t.F[0]*K,y=oy+t.F[1]*K,w=h.measureText(t.rt).width,xx=Math.max(8,Math.min(W-w-8,x+12));if(j===k&&li(t)>.6&&nn_<(W<700?5:8)&&y>64&&y<H-190){const b=[xx-6,y-16,w+12,24];if(!cj.some(a=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1])){cj.push(b);ver=1;nn_++}}t.la+=(ver-t.la)*Math.min(1,dt*4);if(t.la<.02)continue;h.globalAlpha=t.la;h.lineWidth=4;h.strokeStyle='#0b1127';h.strokeText(t.rt,xx,y+5);h.fillStyle='#eef2ff';h.fillText(t.rt,xx,y+5)}
+ return[W/2,(H-135)/2]};
+const sigue=()=>{pausa=0;hn=null;$('c-nodo').hidden=true;$('c-pau').textContent='Pausar';$('c-pista').textContent='Toca una luz para saber quién es'};
+const para_=()=>{pausa=1;$('c-pau').textContent='Seguir'};
+const mira_=e=>{if(!HP)return;const r=nc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=30**2;for(const t of N){if(t.on>HP.S)continue;const d=(HP.ox+t.F[0]*HP.K-x)**2+(HP.oy+t.F[1]*HP.K-y)**2;if(d<bd){bd=d;b=t}}if(!b)return pausa&&sigue();para_();hn=b;const c=$('c-nodo');c.hidden=false;c.innerHTML=`<small><i class="dot" style="--c:${F[b.f][1]}"></i> ${F[b.f][0]}, ${fecha(b)}</small><h2>${b.n}</h2><p class="n">${b.a}</p><p>${b.d}</p><button class="btn" id="c-sig">Seguir la historia</button>`};
+const titulo=()=>{$('c-voz').className='';$('c-nodo').hidden=true;esc_='puerta';en.classList.remove('pre');try{sessionStorage.setItem('umbral-intro','1')}catch{}requestAnimationFrame(bucle)};
+const cuenta=()=>{en.className='pre';esc_='pre';hT=0;cap=-1;cam=null;pta=0;LN=null;ult_=0;for(const t of N)t.la=0;$('c-voz').textContent='';$('c-sonh').setAttribute('aria-pressed',son);sigue();requestAnimationFrame(bucle)};
+const intro=()=>{let v=0;try{v=sessionStorage.getItem('umbral-intro')||est.guia}catch{}if(v||QM.matches){en.className='';return titulo()}cuenta()};
 const cruzar=()=>{if(QM.matches||!perfil())return final();esc_='cruza';cru=0;en.classList.add('cruza');requestAnimationFrame(bucle);setTimeout(()=>{cru=0;esc_='puerta';final()},1500)};
 /* ---- Música ----
-   Ocho preguntas, ocho grados de la escala. La séptima queda suspendida; la octava la resuelve.
+   Doce preguntas, doce notas: de fa a si y de do a do. La séptima queda suspendida; la octava la resuelve.
    Las piezas son de dominio público, escritas aquí como notas y sintetizadas en el navegador. */
 let AC=null,SAL=null,REV=null,son=false,vivas=[],sus=null,rel=[];
 const nm=x=>{const m=/^([A-G])(#|b)?(\d)$/.exec(x);return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]?-1:0)},hz=m=>440*2**((m-69)/12);
@@ -1394,32 +1366,104 @@ const agenda=(P,tb,t0)=>{const S=[];let fin=0;P.v.forEach(([sol,v,x])=>{let b=0;
 const calla=(s=.25)=>{rel.forEach(clearTimeout);rel=[];if(AC)for(const[o,e]of vivas){try{e.gain.cancelScheduledValues(AC.currentTime);e.gain.setTargetAtTime(0,AC.currentTime,s/3);o.stop(AC.currentTime+s*2)}catch{}}vivas=[];sus=null;document.querySelectorAll('.esca .on').forEach(x=>x.classList.remove('on'));boton(0)};
 const boton=x=>{const b=$('c-toca');if(b){b.setAttribute('aria-label',x?'Detener la música':'Escuchar la pieza');b.innerHTML=x?'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';b.dataset.on=x}};
 const prende=()=>{try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();[SAL,REV]=monta(AC)}AC.resume()}catch{son=false}};
-const ESC8=[60,62,64,65,67,69,71,72],AC8=[[48,55],[50,57],[48,55],[53,57],[55,59],[53,60],[43,53,62],[36,48,55,64]];
-const grado=i=>{if(!son||!AC)return;const t=AC.currentTime+.02;if(sus){for(const[o,e]of sus){e.gain.cancelScheduledValues(t);e.gain.setTargetAtTime(0,t+(i===7?.12:0),.25);o.stop(t+2)}sus=null}
- vivas.push(nota(AC,SAL,REV,ESC8[i],t,i===7?3.5:1.6,.7),...AC8[i].map(m=>nota(AC,SAL,REV,m,t,i===7?3.5:1.8,.32)));if(i===6)sus=[55,59,65,71].map(m=>nota(AC,SAL,REV,m,t+.3,60,.2,'cuerda'));if(i===7)vivas.push(...[48,60,64,67,72].map(m=>nota(AC,SAL,REV,m,t,3.4,.3,'cuerda')))};
+const ESC8=[53,55,57,59,60,62,64,65,67,69,71,72],AC8=[[41,48],[43,50],[45,52],[43,50,55],[48,55],[50,57],[48,55],[53,57],[55,59],[53,60],[43,53,62],[36,48,55,64]];
+const grado=i=>{if(!son||!AC)return;const t=AC.currentTime+.02;if(sus){for(const[o,e]of sus){e.gain.cancelScheduledValues(t);e.gain.setTargetAtTime(0,t+(i===11?.12:0),.25);o.stop(t+2)}sus=null}
+ vivas.push(nota(AC,SAL,REV,ESC8[i],t,i===11?3.5:1.6,.7),...AC8[i].map(m=>nota(AC,SAL,REV,m,t,i===11?3.5:1.8,.32)));if(i===10)sus=[55,59,65,71].map(m=>nota(AC,SAL,REV,m,t+.3,60,.2,'cuerda'));if(i===11)vivas.push(...[48,60,64,67,72].map(m=>nota(AC,SAL,REV,m,t,3.4,.3,'cuerda')))};
 const pieza=()=>{const u=perfil(),o=DK.map((k,d)=>[k,u[d]]).sort((a,b)=>b[1]-a[1]);return{k:o[0][0],P:PZM[o[0][0]],tb:[CTB[o[1][0]]||'piano',CTB[o[0][0]]==='cuerda'||CTB[o[1][0]]==='cuerda'?'cuerda':'piano']}};
 const suena=()=>{prende();if(!AC)return;calla(.2);const{P,tb}=pieza(),t0=AC.currentTime+.35,G_=agenda(P,tb,t0);vivas=G_.E_.map(x=>nota(AC,SAL,REV,...x));boton(1);const es_=document.querySelectorAll('.esca i'),en_=(f,t)=>rel.push(setTimeout(f,(t-AC.currentTime)*1000));en_(()=>es_[6]?.classList.add('on'),G_.t7+.25);en_(()=>{es_[6]?.classList.remove('on');es_[7]?.classList.add('on')},G_.t8);en_(()=>calla(.3),G_.fin)};
 const tarjeta=()=>{const{P,k}=pieza();return`<div class="mus"><button id="c-toca" data-q="toca"></button><div><small>Tu paso de la séptima a la octava</small><h3>${P.n}</h3><p>${P.a}. ${P.p}</p></div><div class="esca" aria-hidden="true">${['do','re','mi','fa','sol','la','si','do'].map((x,i)=>`<i style="height:${30+i*10}%">${x}</i>`).join('')}</div></div>`};
 /* pasos */
 let pend=null;
-const explora=(f)=>{if(sus)calla();document.body.className='';scrollTo({top:0,behavior:'instant'});if(f){limpia();foco={a:f.el.map(t=>t.id),o:[f.c.t,...(f.ot||[])].map(t=>t.id)};ficha(f.el[0]);aviso(f.ot?.length?'Tus lecturas y las otras posturas':'Tus seis lecturas en el mapa');requestAnimationFrame(()=>requestAnimationFrame(()=>{encaja();pinta()}))}};
-const paso_=()=>{en.className='q';const[t,o]=PR[np];$('c-paso').innerHTML=`<p class="nota">Pregunta ${np+1} de ${PR.length}</p><h2 tabindex="-1">${t}</h2><div class="ops">${o.map((x,i)=>`<button data-o="${i}" aria-pressed="${RS[np]===i}">${x[0]}</button>`).join('')}</div><div class="pie-p"><button class="enl" data-q="atras">Atrás</button><button class="enl" data-q="salta">No sé, pasar</button><button class="enl" data-q="todo">Explorar todo</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
-const final=()=>{const u=perfil();if(!u)return explora();const f=pend=Object.assign(afines(u),{ot:pend?.ot,oida:pend?.oida}),top=DK.map((k,d)=>[k,u[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.12).slice(0,3);en.className='fin';
- const car=(t,q,pq,c)=>`<article class="${c}"><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${q}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pq">${pq}</p>${leer(t)}</article>`;
- $('c-paso').innerHTML=`<h2 tabindex="-1">Por aquí sigue tu camino</h2><p>Hoy te mueven sobre todo:</p><div class="perfil">${top.map(x=>`<span>${DM[x[0]][0].toUpperCase()+DM[x[0]].slice(1)}</span>`).join('')}</div>${tarjeta()}<div class="tus">${f.el.map(t=>car(t,F[t.f][0],motivo(t,u)+'.','')).join('')}${car(f.c.t,'Para ampliar la mirada',f.c.e?`Responde con otro argumento a ${f.c.e.a}.`:'Parte de un argumento distinto.','con')}</div><div class="inv"><h2>¿Quieres aprender otras posturas e incrementar tu discernimiento?</h2><div><p>Lo afín acompaña; lo distinto ayuda a distinguir. Te mostramos cuatro miradas que tus respuestas dejaron de lado.</p><div class="ac"><button class="btn" data-q="disc">Sí, muéstrame otras posturas</button><button class="enl" data-q="ver">Por ahora no, seguir a Umbral</button></div></div></div><div class="pie-p"><button class="enl" data-q="otra">Volver a cruzar la puerta</button></div><p class="nota">La música es un arreglo breve, sintetizado en tu navegador, de una obra de dominio público. La nota séptima deja una tensión que solo la octava resuelve. Gurdjieff veía en ese paso de si a do un punto donde todo camino se frena y pide un impulso para seguir.</p><p class="nota">Es una cercanía calculada entre tus respuestas y las fichas. Mañana puedes cruzar de nuevo y salir por otro lado.</p>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0);boton(0);if(son&&!f.oida){f.oida=1;suena()}};
+const paso_=()=>{en.className='q';const[t,o]=PR[np];$('c-paso').innerHTML=`<p class="nota">Pregunta ${np+1} de ${PR.length}</p><h2 tabindex="-1">${t}</h2><div class="ops">${o.map((x,i)=>`<button data-o="${i}" aria-pressed="${RS[np]===i}">${x[0]}</button>`).join('')}</div><div class="pie-p"><button class="enl" data-q="atras">Atrás</button><button class="enl" data-q="salta">No sé, pasar</button><button class="enl" data-q="todo">Entrar sin terminar</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
+const final=()=>{const u=perfil();if(!u)return explora();const f=pend=Object.assign(afines(u),{ot:pend?.ot,oida:pend?.oida}),_g=(est.lec=[...f.el,f.c.t].map(t=>t.id),guarda()),top=DK.map((k,d)=>[k,u[d]]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.12).slice(0,3);en.className='fin';
+ const car=(t,q,pq,c)=>`<article class="${c}"><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${q}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pq">${pq}</p>${leer(t)}<button class="btn" data-g="${t.id}" style="margin-top:12px">Tomar como guía</button></article>`;
+ $('c-paso').innerHTML=`<h2 tabindex="-1">Estas son tus seis lecturas</h2><p style="font-size:18px">Escoge una como guía y empieza a caminar con ella. Hoy te mueven sobre todo:</p><div class="perfil">${top.map(x=>`<span>${DM[x[0]][0].toUpperCase()+DM[x[0]].slice(1)}</span>`).join('')}</div>${tarjeta()}<div class="tus">${f.el.map(t=>car(t,F[t.f][0],motivo(t,u)+'.','')).join('')}${car(f.c.t,'Para ampliar la mirada',f.c.e?`Responde con otro argumento a ${f.c.e.a}.`:'Parte de un argumento distinto.','con')}</div><div class="inv"><h2>¿Quieres aprender otras posturas e incrementar tu discernimiento?</h2><div><p>Lo afín acompaña; lo distinto ayuda a distinguir. Te mostramos cuatro miradas que tus respuestas dejaron de lado.</p><div class="ac"><button class="btn" data-q="disc">Sí, muéstrame otras posturas</button><button class="enl" data-q="ver">Por ahora no, entrar a Umbral</button></div></div></div><div class="pie-p"><button class="enl" data-q="otra">Volver a cruzar la puerta</button></div><p class="nota">La música es un arreglo breve, sintetizado en tu navegador, de una obra de dominio público. La nota séptima deja una tensión que solo la octava resuelve. Gurdjieff veía en ese paso de si a do un punto donde todo camino se frena y pide un impulso para seguir.</p><p class="nota">Es una cercanía calculada entre tus respuestas y las fichas. Mañana puedes cruzar de nuevo y salir por otro lado.</p>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0);boton(0);if(son&&!f.oida){f.oida=1;suena()}};
 /* otras posturas: las dimensiones que la persona menos eligió, con su teoría más representativa */
 const PZ={cie:['Desde la evidencia','¿Qué prueba te haría cambiar de opinión?'],raz:['Desde los argumentos','¿Cuál es la mejor razón en contra de lo que crees?'],con:['Desde la práctica interior','¿Qué notarías si te quedaras diez minutos en silencio?'],cue:['Desde el cuerpo','¿Qué sabe tu cuerpo que tus ideas todavía no dicen?'],com:['Desde lo que hacemos con otros','¿De quién aprendiste a pensar así?'],ter:['Desde el territorio','¿Qué cambiaría si el lugar donde vives fuera parte de ti?'],cos:['Desde la unidad de todo','¿Dónde terminas tú y dónde empieza lo demás?'],tec:['Desde la información y las máquinas','¿Qué parte de lo que haces podría hacerla una máquina?'],yo:['Desde la historia de cada quien','¿Qué recuerdo te hizo ser quien eres?'],sim:['Desde los símbolos','¿Qué imagen vuelve a ti una y otra vez?']};
 const otras=(u,ya)=>{const pm=new Map(puntaje(u)),el=[];for(const d of DK.map((k,d)=>d).sort((a,b)=>u[a]-u[b])){if(el.length===4)break;let b=null,bs=-9;for(const t of N){if(ya.has(t)||el.some(e=>e.t.f===t.f||e.t.a===t.a))continue;const p=V.get(t)[d]-.5*pm.get(t);if(p>bs){bs=p;b=t}}if(b)el.push({t:b,k:DK[d]})}return el};
 const discierne=()=>{const u=perfil();if(!u)return explora();const f=pend,ya=new Set([...f.el,f.c.t,...(f.ot||[])]),o=otras(u,ya);f.ot=[...(f.ot||[]),...o.map(x=>x.t)];en.className='fin';
- $('c-paso').innerHTML=`<h2 tabindex="-1">Otras posturas</h2><p style="margin-bottom:26px">No hace falta estar de acuerdo. Lee cada una como si tuviera algo de razón y mira qué cambia en la tuya.</p><div class="tus dos-c">${o.map(({t,k})=>`<article><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${PZ[k][0]}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pz">${PZ[k][1]}</p>${leer(t)}</article>`).join('')}</div><div class="ac"><button class="btn" data-q="ver">Seguir con todas</button><button class="enl" data-q="disc">Ver otras cuatro</button><button class="enl" data-q="vuelve">Volver a mis lecturas</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
+ $('c-paso').innerHTML=`<h2 tabindex="-1">Otras posturas</h2><p style="margin-bottom:26px">No hace falta estar de acuerdo. Lee cada una como si tuviera algo de razón y mira qué cambia en la tuya.</p><div class="tus dos-c">${o.map(({t,k})=>`<article><div class="q"><i class="dot" style="--c:${F[t.f][1]}"></i>${PZ[k][0]}</div><h3>${t.a}</h3><p class="n">${t.n}, ${fecha(t)}, ${t.l.n}</p><p>${t.d}</p><p class="pz">${PZ[k][1]}</p>${leer(t)}<button class="btn" data-g="${t.id}" style="margin-top:12px">Tomar como guía</button></article>`).join('')}</div><div class="ac"><button class="btn" data-q="ver">Entrar a Umbral</button><button class="enl" data-q="disc">Ver otras cuatro</button><button class="enl" data-q="vuelve">Volver a mis lecturas</button></div>`;$('c-paso').querySelector('h2').focus({preventScroll:true});scrollTo(0,0)};
 let leido=0;const empieza=()=>{np=0;paso_()};$('c-emp2').onclick=()=>{leido=1;$('c-antes').close();empieza()};$('c-aun').onclick=()=>$('c-antes').close();$('c-antes').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
-const inicio=()=>{calla();pend=null;RS.fill(null);np=-1;en.className='';esc_='puerta';cru=0;document.body.className='entra';$('c-paso').innerHTML=INI;abre();scrollTo(0,0)};
-en.addEventListener('click',e=>{const b=e.target.closest('button');if(en.classList.contains('pre'))return titulo();if(!b)return;if(b.id==='c-emp'||b.id==='c-mud'){son=b.id==='c-emp';if(son)prende();if(leido)return empieza();$('c-antes').showModal();$('c-antes-t').focus();return}if(b.dataset.q==='toca')return b.dataset.on==='1'?calla():suena();if(b.id==='c-sal')return explora();
+const bienv=()=>{$('c-paso').innerHTML=INI;$('c-reto').hidden=!(est.guia||Object.keys(est.cam).length||est.lec.length);$('c-son').setAttribute('aria-pressed',mus)};let mus=true;
+const inicio=()=>{para();calla();pend=null;RS.fill(null);np=-1;en.className='';esc_='puerta';cru=0;document.body.className='entra';bienv();abre();try{history.replaceState(null,'',location.pathname+location.search)}catch{}scrollTo(0,0)};
+en.addEventListener('click',e=>{const b=e.target.closest('button');if(en.classList.contains('pre')){if(!b)return e.target.closest('#c-nodo')?0:mira_(e);if(b.id==='c-salta')return titulo();if(b.id==='c-sig')return sigue();if(b.id==='c-pau'){if(pausa)sigue();else{para_();$('c-pista').textContent='En pausa. Toca una luz para saber quién es'}return}if(b.id==='c-sonh'){son=!son;b.setAttribute('aria-pressed',son);if(son){prende();grado([4,5,6,7,8,9,10,8,11][Math.max(0,cap)])}else calla();return}return}
+ if(!b)return;if(b.id==='c-son'){mus=!mus;b.setAttribute('aria-pressed',mus);b.textContent=mus?'Con música':'Sin música';return}if(b.id==='c-emp'){son=mus;if(son)prende();if(leido)return empieza();$('c-antes').showModal();$('c-antes-t').focus();return}if(b.id==='c-rep')return cuenta();if(b.id==='c-reto')return explora('camino');if(b.dataset.q==='toca')return b.dataset.on==='1'?calla():suena();if(b.id==='c-sal')return explora(est.guia?'camino':'biblioteca');
  if(b.dataset.o!==undefined){RS[np]=+b.dataset.o;grado(np);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);abre();const yo=np;setTimeout(()=>{if(np!==yo||!en.classList.contains('q'))return;np++;np<PR.length?paso_():cruzar()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:420);return}
- const q=b.dataset.q;if(q==='todo')explora();if(q==='salta'){RS[np]=null;abre();np++;np<PR.length?paso_():cruzar()}if(q==='atras'){if(np){np--;paso_()}else inicio()}if(q==='otra')inicio();if(q==='ver')explora(pend);if(q==='disc')discierne();if(q==='vuelve')final()});
-$('c-otra').onclick=inicio;abre();if(document.body.className==='entra')intro();
-window.UMBRAL={PZM,agenda,monta,nota,PR,RS,perfil,afines,motivo,otras};
+ const q=b.dataset.q;if(q==='todo')explora('biblioteca');if(q==='salta'){RS[np]=null;abre();np++;np<PR.length?paso_():cruzar()}if(q==='atras'){if(np){np--;paso_()}else inicio()}if(q==='otra')inicio();if(q==='ver'){est.guia=null;explora('camino')}if(q==='disc')discierne();if(q==='vuelve')final()});
+/* ---- Memoria local: nada sale del navegador ---- */
+const VAC=()=>({lec:[],guia:null,cam:{}});let est=VAC();
+try{const x=JSON.parse(localStorage.getItem('umbral')||'null');if(x&&typeof x==='object'){est.lec=(Array.isArray(x.lec)?x.lec:[]).filter(i=>Object.hasOwn(T,i));for(const i in x.cam||{})if(Object.hasOwn(T,i)){const c=x.cam[i]||{};est.cam[i]={n:Math.max(0,Math.min(7,c.n|0)),ok:Array.from({length:8},(_,j)=>!!c.ok?.[j]),no:Array.from({length:8},(_,j)=>String(c.no?.[j]??'')),mo:Math.max(0,Math.min(2,c.mo|0))}}if(Object.hasOwn(est.cam,x.guia))est.guia=x.guia}}catch{}
+let guarda_=1;const guarda=()=>{try{localStorage.setItem('umbral',JSON.stringify(est));guarda_=1}catch{guarda_=0}};
+const lim=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 
-mide();const h0=location.hash.slice(1);elige(Object.hasOwn(T,h0)?h0:'enactivismo',0);
+/* ---- El camino guiado: ocho pasos con una ficha ---- */
+const GF={
+neuro:{l:'Busca tres cosas: qué midieron, en quiénes y qué quedó sin explicar. Si aparece un término técnico, anótalo y sigue.',c:['Cierra los ojos y escucha el sonido más lejano que alcances.','Ahora el más cercano. No le pongas nombre todavía.','Fíjate en el instante en que un ruido se vuelve «un carro» o «una voz». Ese paso lo diste tú.'],d:'Tres veces en el día, detente cuando algo te llame la atención. Anota qué era y qué dejaste de percibir mientras tanto.'},
+mente:{l:'Encuentra la tesis y luego la razón que la sostiene. Escribe al margen: «si esto fuera cierto, entonces…». Un experimento mental no pide que lo creas, pide que lo recorras.',c:['Mira un objeto que tengas cerca. Quédate con su color.','Intenta explicarle ese color a alguien que nunca lo vio.','Quédate un momento en lo que no pudiste decir.'],d:'Elige una frase que repitas mucho, como «es obvio» o «yo sé». Cada vez que la digas hoy, pregúntate cómo lo sabes.'},
+computo:{l:'Dibuja el modelo: qué entra, qué ocurre y qué sale. Distingue cuándo el autor dice «es» y cuándo dice «funciona como».',c:['Observa tu próximo pensamiento como un mensaje que llega.','¿Qué lo provocó? Busca el anterior, y el que estaba antes.','Suelta la cadena. Mira qué queda cuando no estás resolviendo nada.'],d:'Detecta algo que haces en automático. Descríbelo en pasos, como una receta, y cambia uno solo.'},
+cuerpo:{l:'Lee un párrafo y levántate. Estas ideas se entienden probándolas: si el texto describe un gesto, hazlo.',c:['Siente el peso de tu cuerpo donde se apoya.','Toca una mano con la otra. ¿Cuál toca y cuál es tocada?','Deja que cambien de papel, despacio, varias veces.'],d:'Haz una tarea cotidiana, como lavar un plato o subir una escalera, a la mitad de la velocidad.'},
+psique:{l:'Lee con un caso en mente: el tuyo o el de alguien que conoces. No uses el texto para diagnosticar a nadie; úsalo para hacer mejores preguntas.',c:['Trae un recuerdo tranquilo, de un día cualquiera.','¿Desde dónde lo ves: desde tus ojos o desde afuera?','Mira a quien eras ese día como mirarías a un amigo.'],d:'Antes de dormir, escribe un momento en que reaccionaste más fuerte de lo que esperabas. Sin juzgarlo.'},
+clasica:{l:'No la leas como una reliquia. Pregunta contra quién escribe y qué problema tenía enfrente. Dos páginas leídas dos veces valen más que veinte de corrido.',c:['Piensa en algo de lo que estés seguro.','Pregúntate por qué. A la respuesta, vuelve a preguntarle por qué.','Detente en la última respuesta, la que ya no sabes defender.'],d:'Ten una conversación en la que hagas más preguntas que afirmaciones.'},
+contemplativa:{l:'Se lee poco y se deja reposar: una frase basta para un día. Averigua de qué práctica viene, porque el texto acompaña un camino y no lo reemplaza.',c:['Sigue la respiración sin cambiarla.','Cuando aparezca un pensamiento, salúdalo y vuelve.','Suelta también la respiración. Quédate en lo que está atento.'],d:'Escoge una puerta de tu casa. Cada vez que la cruces hoy, respira una vez antes de pasar.'},
+esoterica:{l:'Pregunta qué quiso ordenar el autor con cada imagen antes de preguntar si es cierta. Y distingue lo que el texto afirma de lo que está probado.',c:['Elige una imagen: una puerta, un árbol, una llave.','Obsérvala por dentro hasta que tenga detalles.','¿Qué parte de tu vida se parece hoy a esa imagen?'],d:'Anota una imagen que se repita en tu día: un animal, un objeto, una escena. En la noche pregúntate qué te importa de ella, no qué anuncia.'},
+territorio:{l:'Muchas de estas voces no nacieron para un libro. Busca primero a quienes hablan desde el propio pueblo, y ten presente que lo escrito es solo una parte. Hay cosas que no se cuentan afuera, y eso también se respeta.',c:['Piensa en el agua que tomaste hoy. ¿De qué montaña baja?','Sigue su camino hasta donde alcances.','Agradécele a ese lugar, con tus palabras o en silencio.'],d:'Averigua el nombre de una planta, una quebrada o un cerro cerca de tu casa, y quién lo nombró así.'},
+sociedad:{l:'Ubica desde dónde habla: su época, su país, su oficio. Después busca en tu vida un ejemplo que le dé la razón y otro que se la quite.',c:['Piensa en una palabra con la que te describes.','¿Quién te la dijo por primera vez?','Imagina qué quedaría de ti si nadie te la hubiera dicho.'],d:'Fíjate en quién habla y quién calla en una reunión, una mesa o un chat. Cédele la palabra a alguien.'}};
+const PS=[['Llegar','do','¿Qué pregunta traes hoy?'],['Leer','re','Copia la frase que más te detuvo'],['Decirlo','mi','Explícalo con tus palabras'],['Contemplar','fa','¿Qué apareció?'],['Contrastar','sol','¿En qué tiene razón quien piensa distinto?'],['Vivirlo','la','¿Qué pasó cuando lo probaste?'],['Volver','si','¿Qué cambió en tu pregunta?'],['Compartir','do','¿Qué le contarías a quien apenas llega?']];
+const MD=[['15 minutos','Lee la idea central de arriba dos veces, despacio. Luego busca una entrevista, un resumen o el índice de la obra. Quédate con una sola frase.'],['Una hora','Lee la introducción o un capítulo. La primera vez, de corrido. La segunda, con tres marcas: donde estés de acuerdo, donde no, y donde no entiendas.'],['Varias semanas','Un capítulo por sesión. Al cerrar el libro, escribe dos líneas sin mirar: qué dijo y qué te dijo a ti. Los demás pasos te esperan aquí.']];
+const co=(a,b)=>V.get(a).reduce((s,x,d)=>s+x*V.get(b)[d],0);
+const rival=t=>{const r=t.v.filter(v=>v.k==='!').map(v=>v.o).sort((a,b)=>b.v.length-a.v.length)[0];if(r)return[r,1];let m=null;for(const v of t.v)if(v.k!=='!')for(const w of v.o.v)if(w.k==='!'&&w.o!==t&&!t.v.some(x=>x.o===w.o)&&(!m||w.o.v.length>m[0].v.length))m=[w.o,2,v.o];return m||[N.filter(x=>x.v.length>4&&x!==t).sort((a,b)=>co(t,a)-co(t,b))[0],0]};
+const sigu=t=>{const s=new Set(t.v.filter(v=>v.k!=='!').map(v=>v.o).sort((a,b)=>co(t,b)-co(t,a)).slice(0,2));s.add(rival(t)[0]);return[...s]};
+const YS=[84,72,77,58,62,41,46,20],PX=i=>6.25+12.5*i;
+const sube=c=>{const p=YS.map((y,i)=>[PX(i),y]),cu=(n)=>p.slice(0,n+1).map(([x,y],i)=>i?`C${x-6} ${p[i-1][1]} ${x-6.5} ${y} ${x} ${y}`:`M${x} ${y}`).join('');let u=c.ok.lastIndexOf(true);u=Math.max(u,c.n);
+ return`<div class="pasos"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${cu(7)}"/><path class="he" d="${cu(u)}"/></svg><ol>${PS.map((p,i)=>`<li style="left:${PX(i)}%;top:${YS[i]}%"><button data-p="${i}" class="${c.ok[i]?'ok':''}" ${i===c.n?'aria-current="step"':''}><i>${p[1]}</i><span>${p[0]}${c.ok[i]?' <span style="position:absolute;left:-9999px">(hecho)</span>':''}</span></button></li>`).join('')}</ol></div>`};
+const ventana=(t,q,txt,b='')=>`<article><div class="q" style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)"><i class="dot" style="--c:${F[t.f][1]}"></i>${q}</div><h3>${t.a}</h3><small>${t.n}, ${fecha(t)}</small><p>${txt}</p><div class="ac">${b||`<button class="btn" data-g="${t.id}">Tomar como guía</button>`}<button class="enl" data-id="${t.id}">Ver ficha</button></div></article>`;
+const escoge=()=>{const ya=Object.keys(est.cam).map(i=>T[i]),R=est.lec.map(i=>T[i]).filter(t=>!est.cam[t.id]);
+ $('v-camino').innerHTML=`<section class="band"><div class="in"><h1>¿Con quién quieres caminar?</h1><p class="sub">Escoge un autor como guía. Son ocho pasos para leerlo, contemplarlo, discutirlo y volver a ti con algo distinto. Ve a tu ritmo; uno por día está bien.</p>
+ ${ya.length?`<h2 style="margin-top:40px">Caminos empezados</h2><div class="guias">${ya.map(t=>{const k=est.cam[t.id].ok.filter(Boolean).length;return ventana(t,k===8?'Camino completo':`${k} de 8 pasos`,t.d,`<button class="btn" data-g="${t.id}">${k===8?'Volver a leerlo':'Seguir'}</button>`)}).join('')}</div>`:''}
+ ${R.length?`${ya.length?'<h2 style="margin-top:48px">Tus otras lecturas</h2>':''}<div class="guias">${R.map(t=>ventana(t,F[t.f][0],t.d)).join('')}</div>`:''}
+ <div class="sig" style="margin-top:32px">${est.lec.length?'':'<button class="btn" data-v="inicio">Hacer el test</button>'}<button class="enl" data-v="biblioteca" style="min-height:44px">Escoger a alguien de la biblioteca</button>${est.lec.length?'<button class="enl" data-v="inicio" style="min-height:44px">Repetir el test</button>':''}${ya.length||R.length?'<button class="enl" id="c-borra" style="min-height:44px">Borrar todo lo guardado</button>':''}</div>
+ <p class="nota">Tus lecturas y tus notas se guardan solo en este navegador. Nadie más puede verlas, y se pierden si borras sus datos.</p></div></section>`};
+let tmp=0,mins=3;const para=()=>{clearInterval(tmp);tmp=0};
+const cuaderno=(t,c)=>`UMBRAL\nMi camino con ${t.a}\n${t.n}\n\n«${t.d}»\n\n`+PS.map((p,i)=>`${i+1}. ${p[0]}\n${p[2]}\n${c.no[i].trim()||'(sin nota)'}\n`).join('\n')+'\nandrezconz.github.io/umbral';
+const camina=(foco=0)=>{para();const t=T[est.guia];if(!t)return escoge();const c=est.cam[t.id],n=c.n,g=GF[t.f],viva=t.y===null;let x='';
+ if(n===0)x=`<p>Vas a caminar con <b>${t.a}</b>. Antes de leer, busca un lugar donde no te interrumpan diez minutos. No hace falta saber nada de antemano.</p><p>Deja escrita la pregunta con la que llegas. Al final vas a volver a ella.</p><div class="caja"><h3>Cómo funciona</h3><p>Cada paso pide algo pequeño: leer, escribir, quedarse en silencio, probar. Puedes ir uno por día, saltarte los que quieras y regresar.</p></div>`;
+ if(n===1)x=`<p>Esta es la idea central. Léela dos veces antes de seguir.</p><p class="tesis">${t.d}</p><div class="modos" role="group" aria-label="Cuánto tiempo tienes">${MD.map((m,i)=>`<button data-mo="${i}" aria-pressed="${i===c.mo}">${m[0]}</button>`).join('')}</div><p>${viva&&c.mo?'Busca un relato, una charla o un libro escrito desde el propio pueblo, y léelo o escúchalo dos veces: la primera de corrido, la segunda anotando lo que no entiendes.':MD[c.mo][1]}</p><div class="caja"><h3>Para leer esto en particular</h3><p>${g.l}</p>${leer(t)}</div>`;
+ if(n===2)x=`<p>Si lo puedes contar sencillo, ya empezaste a entenderlo. Escríbeselo a alguien que quieres y que nunca ha leído de esto.</p><p>No uses las palabras del autor. Donde te trabes, ahí está lo que falta por leer.</p><div class="antes"><small>La idea, por si la necesitas</small>${t.d}</div>${c.no[1].trim()?`<div class="antes"><small>La frase que te detuvo</small>${lim(c.no[1])}</div>`:''}`;
+ if(n===3)x=`<p>Deja el texto a un lado. Ahora la idea se mira por dentro. Siéntate cómodo y sigue tres momentos.</p><div class="resp" id="c-resp"><div class="ani"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="56" pathLength="100" stroke-dasharray="0 100" id="c-aro"/></svg><b></b><span id="c-rel">${mins}:00</span></div><p class="fr" id="c-fr" aria-live="polite">${g.c[0]}</p><div class="modos" role="group" aria-label="Duración">${[3,5,10].map(m=>`<button data-mi="${m}" aria-pressed="${m===mins}">${m} min</button>`).join('')}</div><button class="btn" id="c-med">Empezar con campana</button></div><p class="nota">Si algo te incomoda, abre los ojos y para. </p><button class="enl" data-v="lectura" style="min-height:44px;text-align:left">Qué hacer cuando una lectura mueve algo</button>`;
+ if(n===4){const[r,d,via]=rival(t);x=`<p>${d===1?`Esta postura discute con la de tu guía.`:d?`Esta postura discute con ${via.a} (${via.n}), que está cerca de tu guía.`:`Esta postura parte de un lugar muy distinto al de tu guía.`} Léela como si tuviera razón, aunque sea por cinco minutos.</p><p class="tesis">${r.d}</p><p><b>${r.a}</b>, ${r.n}</p><div class="caja"><h3>Antes de responderle</h3><p>Escribe su mejor argumento, uno que esa persona firmaría. Solo después piensa en qué no estás de acuerdo.</p><div class="ts" style="margin-top:12px">${chip(r)}</div></div>`}
+ if(n===5)x=`<p>Una idea se conoce también por lo que cambia en un día común.</p><p class="tesis">${g.d}</p><p>Hazlo hoy o mañana y vuelve a contar qué pasó, incluso si no pasó nada.</p>`;
+ if(n===6)x=`<p>Aquí muchos caminos se frenan. La primera emoción ya pasó y todavía no hay respuesta. No la fuerces: si puedes, vuelve mañana.</p><p>Lee lo que escribiste antes.</p>${[0,2,4,5].filter(i=>c.no[i].trim()).map(i=>`<div class="antes"><small>${PS[i][0]}</small>${lim(c.no[i])}</div>`).join('')||'<div class="antes">Todavía no has escrito notas en los pasos anteriores. Puedes volver a cualquiera.</div>'}`;
+ if(n===7)x=`<p>Lo que se comparte sigue creciendo. Escribe tres líneas para alguien que esté empezando, y si quieres, envíaselas.</p><div class="sig"><button class="btn" id="c-cop">Copiar mi cuaderno</button><button class="enl" id="c-baj" style="min-height:44px">Descargarlo</button></div><p class="nota" id="c-cop-r" aria-live="polite"></p><div class="caja"><h3>Desde aquí puedes seguir con</h3><div class="ts" style="margin-top:10px">${sigu(t).map(chip).join('')}</div></div>`;
+ $('v-camino').innerHTML=`<div class="noche"><div class="in"><div class="cg"><div><p>Tu guía</p><h1>${t.a}</h1><p style="margin:8px 0 0">${t.n}</p></div><div class="sig" style="margin:0"><button class="enl" data-id="${t.id}" style="min-height:44px">Ver ficha</button><button class="enl" id="c-otrag" style="min-height:44px">Cambiar de guía</button></div></div>${sube(c)}</div></div>
+ <section class="band"><div class="in paso"><div class="tx"><p class="nota" style="font-size:15px;margin:0 0 6px">Paso ${n+1} de 8</p><h2 tabindex="-1" id="c-pt">${PS[n][0]}</h2>${x}</div><div class="cuad"><label for="c-nota">${PS[n][2]}</label><textarea id="c-nota" placeholder="Escribe aquí, sin corregirte"></textarea><p class="nota" id="c-gu">Se guarda solo en este navegador.</p><div class="sig"><button class="btn" id="c-listo">${n===7?(c.ok[7]?'Escoger otra guía':'Cerrar este camino'):'Listo, seguir'}</button>${n?'<button class="enl" id="c-ant" style="min-height:44px">Paso anterior</button>':''}</div></div></div></section>`;
+ $('c-nota').value=c.no[n];if(foco){$('c-pt').focus({preventScroll:true});if(innerWidth>860&&innerHeight>700)scrollTo({top:0,behavior:'instant'});else scrollBy({top:$('c-pt').getBoundingClientRect().top-150,behavior:'instant'})}};
+const guia=id=>{est.guia=id;est.cam[id]??={n:0,ok:Array(8).fill(false),no:Array(8).fill(''),mo:0};if(!est.lec.length)est.lec=[id];guarda();if($('c-fd').open)$('c-fd').close();explora('camino')};
+const campana=()=>{prende();if(!AC)return;const t=AC.currentTime+.05;[[60,.55],[67,.2],[72,.12]].forEach(([m,v])=>nota(AC,SAL,REV,m,t,5,v,'cristal'))};
+const medita=()=>{const b=$('c-med'),R=$('c-resp'),g=GF[T[est.guia].f];if(tmp){para();R.classList.remove('va');b.textContent='Empezar con campana';$('c-rel').textContent=mins+':00';$('c-aro').setAttribute('stroke-dasharray','0 100');$('c-fr').textContent=g.c[0];return}
+ campana();const i0=Date.now(),D=mins*6e4;let f=-1;R.classList.add('va');b.textContent='Terminar';tmp=setInterval(()=>{if(!$('c-rel'))return para();const u=Math.min(1,(Date.now()-i0)/D),s=Math.ceil((D-(Date.now()-i0))/1000),k=Math.min(2,Math.floor(u*3));if(u>=1){para();R.classList.remove('va');campana();$('c-rel').textContent='';$('c-aro').setAttribute('stroke-dasharray','100 100');$('c-fr').textContent='Vuelve despacio. Escribe lo que apareció, aunque sea una palabra.';b.textContent='Repetir';return}$('c-rel').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('c-aro').setAttribute('stroke-dasharray',u*100+' 100');if(k!==f){f=k;$('c-fr').textContent=g.c[k]}},250)};
+$('v-camino').addEventListener('input',e=>{if(e.target.id!=='c-nota')return;const c=est.cam[est.guia];c.no[c.n]=e.target.value;guarda();$('c-gu').textContent=guarda_?'Guardado en este navegador.':'Este navegador no deja guardar. Copia tu cuaderno antes de cerrar.'});
+$('v-camino').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const t=T[est.guia],c=t&&est.cam[t.id];
+ if(b.dataset.p!==undefined){c.n=+b.dataset.p;guarda();return camina(1)}if(b.dataset.mo!==undefined){c.mo=+b.dataset.mo;guarda();return camina()}
+ if(b.dataset.mi){if(tmp)return;mins=+b.dataset.mi;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);$('c-rel').textContent=mins+':00';return}
+ if(b.id==='c-med')return medita();if(b.id==='c-ant'){c.n--;guarda();return camina(1)}if(b.id==='c-otrag'){para();est.guia=null;guarda();escoge();return scrollTo({top:0,behavior:'instant'})}
+ if(b.id==='c-listo'){if(c.n===7&&c.ok[7]){est.guia=null;guarda();escoge();return scrollTo({top:0,behavior:'instant'})}c.ok[c.n]=true;if(AC||son){prende();son=true;grado(c.n+4)}if(c.n<7)c.n++;guarda();return camina(1)}
+ if(b.id==='c-cop'){try{await navigator.clipboard.writeText(cuaderno(t,c));$('c-cop-r').textContent='Copiado. Pégalo donde quieras guardarlo.'}catch{$('c-cop-r').textContent='Este navegador no dejó copiar. Prueba con Descargarlo.'}}
+ if(b.id==='c-baj'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([cuaderno(t,c)],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=`umbral-${t.id}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+ if(b.id==='c-borra'){if(b.dataset.si){est=VAC();try{localStorage.removeItem('umbral')}catch{}escoge()}else{b.dataset.si=1;b.textContent='¿Seguro? Toca otra vez para borrar tus notas'}}});
+/* ---- Vistas ---- */
+const VS=['camino','biblioteca','ideas','mundo','lectura'];let va='camino';
+const ve=(v,h_=1)=>{para();va=v;if($('c-fd').open)$('c-fd').close();for(const s of document.querySelectorAll('[data-vista]'))s.hidden=s.dataset.vista!==v;for(const b of document.querySelectorAll('.barra nav button')){const y=b.dataset.v===v;y?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}if(v==='camino')camina();if(v!=='mundo')alto_();if(h_)try{history.replaceState(null,'','#'+v)}catch{}scrollTo({top:0,behavior:'instant'})};
+const explora=v=>{calla();document.body.className='';ve(VS.includes(v)?v:'camino')};
+/* ---- Ficha ---- */
+const ficha=t=>{const g3=[['Hereda de',v=>v.k==='>'&&v.sale],['Influye en',v=>v.k==='>'&&!v.sale],['Discute con',v=>v.k==='!'],['Resuena con',v=>v.k==='~']];
+ $('c-ficha').innerHTML=`<div class="fam"><span class="dot" style="--c:${F[t.f][1]}"></span>${F[t.f][0]}</div><h2 id="c-ft" tabindex="-1">${t.n}</h2><p class="aut">${t.a}<br>${fecha(t)}, <button class="enl" data-l="${t.l.i}">${t.l.n}</button></p><p class="tesis">${t.d}</p>${leer(t)}<button class="btn" data-g="${t.id}">${est.cam[t.id]?'Seguir con esta guía':'Tomar como guía'}</button>`+g3.map(([l,q])=>{const v=t.v.filter(q);return v.length?`<h3>${l}</h3><div class="ts">${v.map(x=>chip(x.o)).join('')}</div>`:''}).join('')};
+const elige=(id,h=1)=>{ficha(T[id]);const d=$('c-fd');if(!d.open)d.showModal();d.scrollTop=0;$('c-ft').focus({preventScroll:true});if(h)try{history.replaceState(null,'','#'+id)}catch{}};
+$('c-fd').addEventListener('close',()=>{try{history.replaceState(null,'','#'+va)}catch{}});$('c-cierra').onclick=()=>$('c-fd').close();$('c-fd').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+addEventListener('click',e=>{const b=e.target.closest('[data-g],[data-id],[data-v]');if(!b)return;if(b.dataset.g)return guia(b.dataset.g);if(b.dataset.id)return elige(b.dataset.id);if(b.dataset.v==='inicio')return inicio();if(VS.includes(b.dataset.v)){if(document.body.className==='entra')explora(b.dataset.v);else ve(b.dataset.v)}});
+const porHash=()=>{const h=location.hash.slice(1);if(VS.includes(h)){document.body.className='';ve(h,0);return 1}if(Object.hasOwn(T,h)){document.body.className='';ve('biblioteca',0);elige(h,0);return 1}};
+addEventListener('hashchange',porHash);
+if(!porHash()){document.body.className='entra';bienv();abre();intro()}else abre();
+window.UMBRAL={N,T,V,rival,sigu,GF,salta:x=>{hT=x},PZM,agenda,monta,nota,PR,RS,perfil,afines,motivo,otras};
+
 }</script>
 </body></html>
